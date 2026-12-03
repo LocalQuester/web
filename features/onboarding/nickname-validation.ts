@@ -2,7 +2,7 @@ export const NICKNAME_MAX_LENGTH = 10;
 export const NICKNAME_MIN_LENGTH = 2;
 
 // 현대 한글 음절과 자모만 허용하며 원문자와 한글 채움 문자는 제외합니다.
-const allowedCharacters = /^[가-힣ㄱ-ㅎㅏ-ㅣ\u1100-\u1112\u1161-\u1175\u11A8-\u11C2A-Za-z0-9]+$/u;
+const allowedCharacters = /^[가-힣ㄱ-ㅎㅏ-ㅣ\u1100-\u1112\u1161-\u1175\u11A8-\u11C2a-z0-9]+$/u;
 
 const segmenter = new Intl.Segmenter('ko', { granularity: 'grapheme' });
 
