@@ -22,10 +22,10 @@ test('닉네임 상태를 구분한다', () => {
   assert.equal(validateNickname('홍  길  동.'), 'invalid-characters');
   assert.equal(validateNickname('닉네임😀'), 'invalid-characters');
   assert.equal(validateNickname('관리자'), 'unavailable-word');
-  assert.equal(validateNickname('ADMIN'), 'unavailable-word');
+  assert.equal(validateNickname('ADMIN'), 'invalid-characters');
   assert.equal(validateNickname('씨발'), 'unavailable-word');
   assert.equal(validateNickname('minju'), 'valid');
-  assert.equal(validateNickname('한글12AB'), 'valid');
+  assert.equal(validateNickname('한글12ab'), 'valid');
 });
 
 test('중복 예시는 실제 DB 확인과 분리한다', () => {
@@ -51,7 +51,16 @@ test('한글 원문자와 보이지 않는 한글 채움 문자는 거부한다'
 });
 
 test('정상 한글 음절과 자모, 영문, 숫자는 계속 허용한다', () => {
-  for (const value of ['한글12AB', 'ㄱㄴ', 'ㅏㅐ', '가나', 'A\u1100', 'A\u1161', 'A\u11A8']) {
+  for (const value of ['한글12ab', 'ㄱㄴ', 'ㅏㅐ', '가나', 'a\u1100', 'a\u1161', 'a\u11A8']) {
     assert.equal(validateNickname(value), 'valid', JSON.stringify(value));
+  }
+});
+test('영문 대문자는 자동 변환하지 않고 거부하며 소문자와 한글 자모는 허용한다', () => {
+  for (const value of ['MINJU', 'Minju', 'minJu', '한글A', 'aB']) {
+    assert.equal(validateNickname(value), 'invalid-characters');
+    assert.equal(limitNickname(value), value);
+  }
+  for (const value of ['minju', '한글12ab', 'ㄱㄴ', 'ㅏㅐ', 'ㅇㅇ']) {
+    assert.equal(validateNickname(value), 'valid');
   }
 });
