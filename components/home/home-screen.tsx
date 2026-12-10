@@ -99,7 +99,7 @@ export function HomeScreen({ preview = false }: HomeScreenProps) {
           <MainTab onAction={notify} />
         </div>
         <div hidden={tab !== 'ai'}>
-          <AiCourseTab onAction={notify} />
+          <AiCourseTab />
         </div>
         {notice && <p className={styles.notice} role="status">{notice}</p>}
         {!preview && (
