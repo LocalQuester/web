@@ -3,16 +3,26 @@ import { getApiUrl } from '../../../../lib/api-url';
 import { readCoursePreferences, readRecommendedCourse } from '../../../../lib/course-recommendation';
 
 const responseHeaders = { 'Cache-Control': 'no-store' };
+const loopbackHosts = ['localhost', '127.0.0.1', '[::1]'];
 
 function errorResponse(status: number, error: string) {
   return Response.json({ error }, { status, headers: responseHeaders });
 }
 
 export async function POST(request: Request) {
-  const token = (await cookies()).get('lq_session')?.value;
-  if (!token) return errorResponse(401, 'unauthorized');
+  const preview = request.headers.get('x-localquester-preview') === 'home';
+  if (preview && (process.env.NODE_ENV !== 'development' || !loopbackHosts.includes(new URL(request.url).hostname))) {
+    return errorResponse(404, 'not_found');
+  }
 
+  const token = preview
+    ? process.env.HOME_PREVIEW_SESSION_TOKEN?.trim()
+    : (await cookies()).get('lq_session')?.value;
   const apiUrl = getApiUrl();
+  if (preview && (!token || !apiUrl || !loopbackHosts.includes(new URL(apiUrl).hostname))) {
+    return errorResponse(503, 'preview_not_configured');
+  }
+  if (!token) return errorResponse(401, 'unauthorized');
   if (!apiUrl) return errorResponse(503, 'recommendations_unavailable');
 
   const preferences = readCoursePreferences(await request.json().catch(() => null));
