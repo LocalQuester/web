@@ -15,7 +15,7 @@ type Recommendation =
   | { status: 'success'; course: RecommendedCourse }
   | { status: 'error'; message: string; signIn?: boolean };
 
-export function AiCourseTab() {
+export function AiCourseTab({ preview }: { preview: boolean }) {
   const [purpose, setPurpose] = useState('힐링 + 사진 + 로컬푸드');
   const [company, setCompany] = useState('친구 2명');
   const [transport, setTransport] = useState('자차');
@@ -31,14 +31,29 @@ export function AiCourseTab() {
     try {
       const response = await fetch('/api/courses/recommendations', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          ...(preview && { 'x-localquester-preview': 'home' }),
+        },
         body: JSON.stringify({ purpose: purpose.trim(), companions: company, transport, budget }),
       });
       if (response.status === 401) {
-        setRecommendation({ status: 'error', message: '코스를 추천받으려면 로그인해 주세요.', signIn: true });
+        setRecommendation({
+          status: 'error',
+          message: preview ? '시연용 세션이 만료됐어요. 로컬 세션 설정을 확인해 주세요.' : '코스를 추천받으려면 로그인해 주세요.',
+          signIn: !preview,
+        });
         return;
       }
-      const course = response.ok ? readRecommendedCourse(await response.json()) : null;
+      const payload = await response.json();
+      if (preview && payload?.error === 'preview_not_configured') {
+        setRecommendation({
+          status: 'error',
+          message: '실제 추천을 받으려면 로컬 API 주소와 시연용 세션을 설정해 주세요.',
+        });
+        return;
+      }
+      const course = response.ok ? readRecommendedCourse(payload) : null;
       if (!course) throw new Error('Course recommendation unavailable');
       setRecommendation({ status: 'success', course });
     } catch {
