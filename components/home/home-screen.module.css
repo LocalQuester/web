@@ -1,0 +1,313 @@
+@font-face { font-family: 'Home Pretendard'; src: url('pretendard/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 402px;
+  height: 100dvh;
+  max-height: 874px;
+  min-height: 620px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+  color: #2f3a33;
+  font-family: 'Home Pretendard', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 0 16px rgba(15, 45, 25, .025);
+}
+
+.statusBar {
+  height: 54px;
+  flex: 0 0 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0 0;
+  width: min(100%, 393px);
+  margin-inline: auto;
+  color: #101412;
+  font: 600 17px/22px Arial, sans-serif;
+}
+.statusBar > span { width: 35.75%; text-align: center; }
+.statusIcons { margin-right: 8.3%; display: flex; align-items: center; gap: 5px; }
+
+.header {
+  display: flex;
+  flex: 0 0 60px;
+  align-items: center;
+  justify-content: center;
+  line-height: 28px;
+  color: #27312b;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* MAIN / AI 북마크 탭: 두 배경 도형이 겹치지 않도록 한 겹으로 구성 */
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 0 0 48px;
+  height: 48px;
+  margin-top: 22px;
+  isolation: isolate;
+  background: #f1f3f2;
+  box-shadow: 0 -2px 9px rgba(23, 32, 27, 0.035);
+}
+
+/* 활성 탭의 흰색 면만 하나의 도형으로 표현합니다. */
+.tabs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* 사선 모서리가 탭 내부에서만 끝나므로 삼각형 겹침이 생기지 않습니다. */
+.tabsMain { background: url('/figma/home/tab-base.svg') center / 100% 48px no-repeat; box-shadow: none; }
+.tabsMain::before {
+  inset: -8px 0 -2px;
+  background: url('/figma/home/tab-active.svg') center / 100% 58px no-repeat;
+}
+.tabsMain::after {
+  content: '';
+  position: absolute;
+  inset: -16px 0 0;
+  pointer-events: none;
+  background: url('/figma/home/tab-top-shadow.svg') center top / 101.24% 64px no-repeat;
+  clip-path: inset(0 0 calc(100% - 8px));
+}
+.tabsMain .leftTab::before {
+  content: '';
+  position: absolute;
+  left: 94.5%;
+  top: 0;
+  width: 18%;
+  height: 100%;
+  background: url('/figma/home/tab-diagonal-shadow.svg') 52% center / 1122% 64px no-repeat;
+  pointer-events: none;
+}
+.tabsAi {
+  background: url('/figma/home/ai-tab-base.svg') center / 100% 48px no-repeat;
+  box-shadow: none;
+}
+.tabsAi::before {
+  inset: -8px 0 -2px;
+  background: url('/figma/home/ai-tab-active.svg') center / 100% 58px no-repeat;
+}
+.tabsAi::after {
+  content: '';
+  position: absolute;
+  inset: -16px 0 auto;
+  height: 8px;
+  pointer-events: none;
+  background: url('/figma/home/ai-tab-top-shadow.svg') left 2px / 101.24% 68px no-repeat;
+}
+.tabsAi .rightTab::before {
+  content: '';
+  position: absolute;
+  left: -11.44%;
+  width: 17.91%;
+  height: 100%;
+  pointer-events: none;
+  background: url('/figma/home/ai-tab-diagonal-shadow.svg') 48.5% center / 1119.44% 64px no-repeat;
+}
+.tabsAi + .content { padding-bottom: 0; }
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #87918b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+}
+.tab.activeTab span { transform: translateY(-4px); }
+.tab.activeTab {
+  color: #27312b;
+  font-weight: 500;
+}
+.tab span {
+  position: relative;
+  width: 100%;
+  text-align: center;
+}
+/* 피그마 기준 활성 탭 하단의 가늘고 짧은 선: 2px × 탭 너비의 50% */
+.tab.activeTab::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: #27312b;
+}
+.tab:focus-visible, .infoCard:focus-visible { outline: 2px solid #2f7d50; outline-offset: -3px; }
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 30px 17px 110px;
+}
+
+.hero {
+  box-sizing: border-box;
+  min-height: 242px;
+  padding: 19px 21.6px 20px;
+  border: 1.2px solid #dbead8;
+  border-radius: 20px;
+  background: linear-gradient(166.54deg, #f3ffeb 8%, #fff8ef 92%);
+}
+.hero h1 {
+  margin: 0;
+  font-size: 26.4px;
+  font-weight: 700;
+  letter-spacing: .24px;
+  line-height: 33px;
+  color: #2f3a33;
+}
+.heroDescription {
+  margin: 10px 0 14.4px;
+  max-width: 303.6px;
+  color: #5f6c63;
+  font-size: 15.6px;
+  line-height: 23.4px;
+  word-break: normal;
+}
+.guide { display: flex; align-items: center; gap: 14px; }
+.guideFace {
+  position: relative;
+  width: 62.4px;
+  height: 62.4px;
+  flex: 0 0 62.4px;
+  background: url('/figma/home/guide-face.svg') center / contain no-repeat;
+}
+.smile { position: absolute; left: 24px; top: 31.2px; width: 14.4px; height: 8.4px; border: 2.4px solid #6e7b73; border-top: 0; border-radius: 0 0 9.6px 9.6px; }
+.guideCopy { min-width: 0; }
+.guideCopy strong { display: block; font-size: 19.2px; font-weight: 700; line-height: 26.4px; }
+.guideCopy p { margin: 0; font-size: 14.4px; color: #5f6c63; line-height: 1.5; word-break: keep-all; }
+
+.mainCta { transform: translateX(1px); margin-top: 20px; }
+.infoCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.infoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+  min-height: 112px;
+  padding: 19.2px;
+  border: 1.2px solid #deeadf;
+  border-radius: 26.4px;
+  background: #fff;
+  color: #2f3a33;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.infoCard strong { font-size: 18px; font-weight: 700; }
+.infoCard span { color: #66736a; font-size: 13.2px; line-height: 20.88px; word-break: keep-all; }
+
+.aiCard {
+  box-sizing: border-box;
+  min-height: 395px;
+  padding: 19px 18px;
+  border: 1.2px solid #d9e9dc;
+  border-radius: 20px;
+  background: linear-gradient(169deg, #fafffd 6%, #f4fff4 94%);
+}
+.aiCard h1 { margin: 0 0 13px 6px; font-size: 21px; line-height: 1.4; font-weight: 700; }
+.preferences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.fullRow { grid-column: 1 / -1; }
+.inputShell {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 50px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1.2px solid #e0ece2;
+  border-radius: 20px;
+  background: #fff;
+}
+.inputShell input, .inputShell select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #2f3a33;
+  font: inherit;
+  font-size: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  text-overflow: ellipsis;
+}
+.purposePrefix {
+  flex-shrink: 0;
+  padding-inline-start: 14px;
+  color: #2f3a33;
+  font-size: 14px;
+}
+.purposePrefix + input { padding-inline-start: 4px; }
+.inputShell:focus-within { outline: 2px solid #2f7d50; }
+.emptyShell { pointer-events: none; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.aiResult {
+  box-sizing: border-box;
+  margin-top: 14px;
+  min-height: 124px;
+  padding: 13px 16px;
+  border: 1.2px dashed #bfdcc8;
+  border-radius: 20px;
+  background: #f8fff9;
+  color: #42554a;
+}
+.aiResult strong { font-size: 18px; font-weight: 600; }
+.aiResult p { margin: 5px 0 0; font-size: 14px; line-height: 1.4; word-break: keep-all; }
+.extension {
+  box-sizing: border-box;
+  margin-top: 20px;
+  min-height: 70px;
+  padding: 12px 18px;
+  border: 1.2px solid #d2e4f8;
+  border-radius: 20px;
+  background: #edf5ff;
+}
+.extension strong { font-size: 18px; font-weight: 700; }
+.extension p { margin: 5px 0 0; color: #66736a; font-size: 13px; line-height: 1.4; word-break: keep-all; }
+.aiCta { margin-top: 20px; }
+.notice { margin: 12px 0 0; color: #2f7d50; font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 390px) {
+  .hero h1 { font-size: 23px; }
+  .heroDescription { font-size: 13px; }
+  .infoCards { gap: 10px; }
+  .infoCard { padding: 15px 12px; }
+  .infoCard strong { font-size: 16px; }
+  .infoCard span { font-size: 12px; }
+  .aiCard h1 { font-size: 19px; }
+  .inputShell input, .inputShell select { padding: 0 11px; font-size: 12px; }
+  .aiResult p { font-size: 12px; }
+}
+
+.battery { position: relative; width: 25px; height: 13px; padding: 1px; border: 1px solid #aaa; border-radius: 4.3px; }
+.battery::before { content: ''; display: block; height: 100%; border-radius: 2.5px; background: #101010; }
+.battery::after { content: ''; position: absolute; left: calc(100% + 2px); top: 4px; width: 1.33px; height: 4px; background: url('/figma/home/battery-cap.svg') center / contain no-repeat; }
