@@ -20,10 +20,10 @@ export function AiCourseTab({ onAction }: TabProps) {
         <h1>어떤 여행을 좋아하세요?</h1>
         <div className={styles.preferences}>
           <label className={`${styles.inputShell} ${styles.fullRow}`}>
-            <span className={styles.visuallyHidden}>여행 목적</span>
+            <span className={styles.purposePrefix} aria-hidden="true">목적:</span>
             <input
-              value={`목적: ${purpose}`}
-              onChange={(e) => setPurpose(e.target.value.replace(/^목적:\s*/, ''))}
+              value={purpose}
+              onChange={(e) => setPurpose(e.target.value)}
               aria-label="여행 목적"
             />
           </label>

@@ -260,7 +260,14 @@
   -webkit-appearance: none;
   text-overflow: ellipsis;
 }
-.inputShell:focus-within { outline: 2px solid #78b190; }
+.purposePrefix {
+  flex-shrink: 0;
+  padding-inline-start: 14px;
+  color: #2f3a33;
+  font-size: 14px;
+}
+.purposePrefix + input { padding-inline-start: 4px; }
+.inputShell:focus-within { outline: 2px solid #2f7d50; }
 .emptyShell { pointer-events: none; }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .aiResult {
