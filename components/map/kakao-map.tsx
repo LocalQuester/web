@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 
 type KakaoMaps = {
@@ -16,6 +16,12 @@ declare global {
 export function KakaoMap({ appKey }: { appKey: string }) {
   const container = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  useEffect(() => {
+    if (status !== 'loading') return;
+    const timeout = window.setTimeout(() => setStatus('error'), 10000);
+    return () => window.clearTimeout(timeout);
+  }, [status]);
 
   function initialize() {
     if (!window.kakao?.maps || !container.current) { setStatus('error'); return; }

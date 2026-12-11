@@ -38,3 +38,4 @@ body { display: flex; justify-content: center; min-height: 100dvh; }
 .map-message { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(85%, 300px); margin: 0; padding: 14px; border-radius: 10px; background: #fff; color: #526158; text-align: center; box-shadow: 0 2px 12px #17201b1a; }
 
 @media (max-height: 600px) { .login-screen { overflow: visible; padding: 80px 0 32px; } .login-brand, .login-actions { position: relative; top: auto; left: auto; transform: none; margin-inline: auto; } .login-actions { margin-top: 80px; } }
+@media (max-height: 480px) { .app-screen { overflow-y: auto; } }
