@@ -1,0 +1,24 @@
+/* Figma: 수집 진입 (801:1600), 402 × 874 기준. 카드는 AR 메뉴(ar-menu.module.css)와 같은 모양 */
+.screen { display: flex; flex-direction: column; height: 100dvh; min-height: 0; padding-top: max(54px, env(safe-area-inset-top)); }
+.header { position: relative; flex-shrink: 0; height: 60px; display: flex; align-items: center; justify-content: center; }
+.back { position: absolute; top: 16px; left: 16px; display: inline-flex; width: 28px; height: 28px; }
+.back:focus-visible, .card:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
+.headerTitle { margin: 0; color: #27312b; font-size: 20px; font-weight: 500; line-height: 1.4; }
+
+/* 작은 폰에서는 카드 목록만 스크롤된다 */
+.menu { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; padding: 13px 16px 22px; }
+.card { position: relative; flex-shrink: 0; display: block; height: 204px; overflow: hidden; border-radius: 20px; text-decoration: none; }
+.light { background: #eaf5ee; }
+.medium { background: #b8e5cb; }
+.deep { background: #2f7d50; }
+
+.text { position: absolute; top: 26px; left: 24px; width: 250px; display: flex; flex-direction: column; gap: 8px; }
+.title { margin: 0; color: #27312b; font-size: 24px; font-weight: 600; line-height: 1.4; }
+.description { margin: 0; color: #3d5447; font-size: 13px; font-weight: 400; line-height: 1.4; }
+.deep .title { color: #fff; }
+.deep .description { color: rgba(255, 255, 255, .85); }
+
+.arrow { position: absolute; left: 24px; bottom: 24px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #fff; }
+
+/* 일러스트(물결 배경 포함): 카드 오른쪽 아래 180 × 184 */
+.illust { position: absolute; right: 0; bottom: 0; display: block; }

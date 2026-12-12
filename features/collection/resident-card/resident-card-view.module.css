@@ -1,0 +1,42 @@
+/* Figma: 선택한 주민증 (734:1802), 314 × 268. 안쪽 좌표는 테두리(1.2) 안쪽 기준 */
+.card {
+  position: absolute; left: 20px; top: 26px; width: 314px; height: 268px; margin: 0; overflow: hidden;
+  border: 1.2px solid #c5e0cf; border-radius: 24px; box-shadow: 0 12px 26.4px #4364501f;
+  background:
+    radial-gradient(443.15px 347.93px at 282.6px 0, rgb(173 223 183 / 25%) 0%, rgb(87 112 92 / 12.5%) 21%, rgb(0 0 0 / 0%) 42%),
+    linear-gradient(167.12deg, #fff 7.735%, #f2fbf4 92.265%);
+}
+
+/* DIGITAL RESIDENT ID 알약 (734:1804, 734:1805) */
+.badge { position: absolute; left: 86.8px; top: 29.8px; display: flex; align-items: center; justify-content: center; width: 138px; height: 30px; margin: 0; border: 1.2px solid #d4e4da; border-radius: 999px; background: #f6fcf8; color: #426152; font-size: 12px; font-weight: 200; line-height: normal; white-space: nowrap; }
+
+/* 캐릭터 칸 (734:1821, 채우기 없음) + 캐릭터 자리 (734:1824) */
+.portrait { position: absolute; left: 12.8px; top: 73.8px; width: 128.757px; height: 164.3px; border-radius: 27.6px; }
+.character { position: absolute; left: 12.09px; top: 6.77px; width: 104.85px; height: 150.759px; object-fit: contain; pointer-events: none; }
+/* 도트 퀘스터는 흐리지 않게 */
+.pixel { image-rendering: pixelated; }
+.lock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+/* 갤러리 사진: 칸을 꽉 채우고 모서리를 둥글게 자른다 */
+.photoFrame { overflow: hidden; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* 캐릭터 칸 오른쪽 아래 잎 (734:1823): 49.773 × 52.076 상자 가운데에서 55° 돌린다 */
+/* 제목 위 새싹 (734:1826). 제목이 두 줄이라 Figma보다 한 줄(17.28) 위로 올린다 */
+.sprout { position: absolute; left: 153.6px; top: 75.62px; width: 24.986px; height: 13.2px; object-fit: cover; }
+
+.title { position: absolute; left: 155.4px; top: 94.95px; margin: 0; color: #365243; font-size: 14.4px; font-weight: 700; line-height: 17.28px; letter-spacing: .24px; white-space: nowrap; }
+
+/* 이름·발급일·최근 방문일 (734:1809) */
+.info { position: absolute; left: 155.4px; top: 130.83px; margin: 0; color: #68766d; font-size: 10.8px; line-height: 1.65; }
+.info div { display: flex; gap: 5px; }
+.info dt { color: #5f6c63; }
+.info dd { margin: 0; }
+
+/* 연필 버튼 (746:3): 닉네임·캐릭터를 함께 고친다. 32 × 32, 누르는 영역은 44로 넓힌다 */
+.edit { position: absolute; left: 252.8px; top: 205.8px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1.2px solid #d0ead7; border-radius: 16px; background: #fff; filter: drop-shadow(0 3px 4px #1a4d301a); cursor: pointer; }
+.edit::before { content: ''; position: absolute; inset: -6px; }
+.edit:focus-visible { outline: 2px solid #2f7d50; outline-offset: 2px; }
+
+/* 아직 못 받은 지역: 회색으로 */
+.locked { background: linear-gradient(167.12deg, #fff 7.735%, #f1f4f2 92.265%); border-color: #dee7e1; }
+.locked .portrait { background: #eef1ef; }
+.locked .title { color: #7a8a80; }
