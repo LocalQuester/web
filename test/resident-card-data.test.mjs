@@ -4,7 +4,7 @@ import { STAMP_GOAL, isResidentCardUnlocked } from '../features/collection/stamp
 import {
   formatCardDate, initialEntryIndex, issuedCount, lastVisitDate, parseResidentCards, residentCardEntries, todayString, withResidentCard,
 } from '../features/collection/resident-card/resident-card-data.ts';
-import { getCourseRegions, getCurrentCourseRegionId } from '../features/collection/resident-card/regions.ts';
+import { getCourseRegions, getCurrentCourseRegionId, stampRegionName } from '../features/collection/resident-card/regions.ts';
 
 const regions = [
   { id: 'a', province: '전남', name: '영암군' },
@@ -71,4 +71,11 @@ test('코스 지역은 인구감소지역 92곳이고, 개발 중에는 테스�
   assert.equal(new Set(list.map(region => region.id)).size, 92);
   assert.equal(getCourseRegions().find(region => region.id === getCurrentCourseRegionId())?.name, '성북구 (테스트)');
   assert.ok(list.some(region => region.name === '강원 고성군') && list.some(region => region.name === '경남 고성군'));
+});
+
+test('스탬프 지역 이름은 겹치는 이름만 시·도를 붙인다', () => {
+  assert.equal(stampRegionName('dev-11080'), '성북구');
+  assert.equal(stampRegionName('32400'), '강원 고성군');
+  assert.equal(stampRegionName('32380'), '양구군');
+  assert.equal(stampRegionName('없는-id'), undefined);
 });

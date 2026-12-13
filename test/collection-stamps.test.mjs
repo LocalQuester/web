@@ -35,3 +35,9 @@ test('10개를 다 모으면 더 찍히지 않는다', () => {
   const full = Array.from({ length: STAMP_GOAL }, (_, i) => ({ id: `s${i}`, region: '목포시', date: '2026-12-07' }));
   assert.equal(withStamp(full, { id: 'extra', region: '목포시', date: '2026-12-07' }).length, STAMP_GOAL);
 });
+
+test('스탬프는 지역마다 10개까지 모은다', () => {
+  const full = Array.from({ length: STAMP_GOAL }, (_, i) => ({ id: `s${i}`, region: '성북구', date: '2026-12-07' }));
+  assert.equal(parseStamps(JSON.stringify(full.concat({ id: 'n', region: '노원구', date: '2026-12-07' }))).length, STAMP_GOAL + 1);
+  assert.equal(withStamp(full, { id: 'n', region: '노원구', date: '2026-12-07' }).length, STAMP_GOAL + 1);
+});

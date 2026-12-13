@@ -1,7 +1,11 @@
 // 내가 모은 스탬프 목록. 서버(api)가 생기기 전까지는 이 브라우저(localStorage)에 저장한다.
 // 서버가 붙으면 readStamps/addStamp 안쪽만 API 호출로 바꾸면 되고, 화면 코드는 그대로 쓴다.
-import { useEffect, useSyncExternalStore } from 'react';
-import { parseStamps, withStamp, type Stamp } from './stamp-data';
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { DEFAULT_REGION_ID, getCurrentCourseRegionId, stampRegionName } from '../resident-card/regions';
+
+/** 화면 그리기용. 서버 렌더는 localStorage를 못 읽으니 기본 지역으로 그리고, 브라우저에서 다시 맞춘다 */
+export const useCurrentCourseRegionId = () => useSyncExternalStore(() => () => {}, getCurrentCourseRegionId, () => DEFAULT_REGION_ID);
+import { STAMP_GOAL, parseStamps, withStamp, type Stamp } from './stamp-data';
 
 const STORAGE_KEY = 'lq:stamps';
 const CHANGE_EVENT = 'lq:stamps-change';
@@ -74,4 +78,16 @@ function subscribe(onChange: () => void) {
 export function useStamps() {
   useEffect(() => { void syncStamps(); }, []);
   return useSyncExternalStore(subscribe, readStamps, () => EMPTY);
+}
+
+/** 지금 여행 지역의 스탬프만. 여행 지역을 바꾸면 스탬프판이 새로 시작되고, 다른 지역 기록은 서버에 그대로 남는다 */
+export function useCurrentRegionStamps() {
+  const stamps = useStamps();
+  const region = stampRegionName(useCurrentCourseRegionId());
+  return useMemo(() => filterRegionStamps(stamps, region), [stamps, region]);
+}
+
+/** region(stampRegionName 값) 지역의 스탬프만 */
+export function filterRegionStamps(stamps: readonly Stamp[], region: string | undefined) {
+  return stamps.filter(stamp => stamp.region === region).slice(0, STAMP_GOAL);
 }

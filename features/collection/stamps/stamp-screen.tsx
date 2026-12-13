@@ -9,7 +9,7 @@ import { CtaButton } from '../../../components/ui/cta-button';
 import { issueResidentCard } from '../resident-card/resident-card-store';
 import { getCurrentCourseRegionId } from '../resident-card/regions';
 import { STAMP_GOAL, STAMP_SLOTS, formatStampDate, isResidentCardUnlocked, stampCountMessage, type Stamp } from './stamp-data';
-import { useStamps } from './stamp-store';
+import { useCurrentRegionStamps } from './stamp-store';
 import styles from './stamp-screen.module.css';
 
 const ASSETS = '/figma/collection/stamps';
@@ -43,11 +43,11 @@ function EmptyStamp({ number }: { number: number }) {
 
 export function StampScreen({ newStampId }: { newStampId: string | null }) {
   const router = useRouter();
-  const stamps = useStamps();
+  const stamps = useCurrentRegionStamps();
   // 10개를 다 모으면 지금 코스 지역의 디지털 주민증을 바로 발급한다(이미 받았으면 그대로)
   const full = isResidentCardUnlocked(stamps.length);
   useEffect(() => {
-    if (full) issueResidentCard(getCurrentCourseRegionId(), stamps.length);
+    if (full) void issueResidentCard(getCurrentCourseRegionId(), stamps.length);
   }, [full, stamps.length]);
 
   return <div className={`mobile-shell ${styles.screen}`}>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiUrl } from '../../../../lib/api-url';
 import type { ScanResult } from '../../../../features/collection/receipt/receipt-api';
+import { getCourseRegions, stampRegionName } from '../../../../features/collection/resident-card/regions';
 
 // 영수증 스캔 중계: 웹 화면 → 여기 → api 서버(/receipts/scan) → CLOVA OCR.
 // OCR 비밀 키는 api 서버에만 있다. 여기서는 사진 확인과 로그인 토큰 전달만 한다.
@@ -32,14 +33,17 @@ const MOCK_RECEIPTS = [
   },
 ];
 
-/** 개발용 가짜 응답. api 서버가 아직 없을 때 화면을 확인하려고 쓴다 (?mock=fail|region|duplicate) */
-async function mockScan(kind: string | null) {
+/** 개발용 가짜 응답. api 서버가 아직 없을 때 화면을 확인하려고 쓴다 (?mock=fail|region|duplicate). region이 있으면 그 지역 가게로 바꾼다 */
+async function mockScan(kind: string | null, region: string | null) {
   await new Promise(resolve => setTimeout(resolve, 1800));
   if (kind === 'fail') return reply({ ok: false, reason: 'unreadable' }, 422);
   if (kind === 'region') return reply({ ok: false, reason: 'out-of-region' }, 422);
   if (kind === 'duplicate') return reply({ ok: false, reason: 'duplicate' }, 409);
   const date = new Date().toISOString().slice(0, 10);
-  const receipt = MOCK_RECEIPTS[Math.floor(Date.now() / 1000) % MOCK_RECEIPTS.length];
+  const sample = MOCK_RECEIPTS[Math.floor(Date.now() / 1000) % MOCK_RECEIPTS.length];
+  const place = getCourseRegions().find(r => stampRegionName(r.id) === region);
+  // 예: '전라남도 목포시 영산로 98' → '서울 성북구 영산로 98'
+  const receipt = place && region ? { ...sample, address: `${place.province} ${region.split(' ').pop()} ${sample.address.split(' ').slice(2).join(' ')}` } : sample;
   return NextResponse.json({ ok: true, stamp: { id: `mock-${Date.now()}`, region: '', date }, ...receipt }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
@@ -51,8 +55,10 @@ export async function POST(request: NextRequest) {
   }
 
   const mock = request.nextUrl.searchParams.get('mock');
+  const region = request.nextUrl.searchParams.get('region');
+  const mockRegion = region?.split(',')[0].trim() || null;
   const apiUrl = getApiUrl();
-  if (isDevelopment && (mock !== null || !apiUrl)) return mockScan(mock);
+  if (isDevelopment && (mock !== null || !apiUrl)) return mockScan(mock, mockRegion);
   if (!apiUrl) return reply({ ok: false, reason: 'server' }, 503);
 
   const token = request.cookies.get('lq_session')?.value;
@@ -62,7 +68,6 @@ export async function POST(request: NextRequest) {
   body.append('image', image, 'receipt.jpg');
   try {
     const target = new URL('/receipts/scan', apiUrl);
-    const region = request.nextUrl.searchParams.get('region');
     if (region) target.searchParams.set('region', region);
     const response = await fetch(target, {
       method: 'POST',
@@ -72,7 +77,7 @@ export async function POST(request: NextRequest) {
       signal: AbortSignal.timeout(30_000),
     });
     // api에 아직 기능이 없으면(404) 개발 중에는 가짜 응답으로 대신한다
-    if (response.status === 404 && isDevelopment) return mockScan(null);
+    if (response.status === 404 && isDevelopment) return mockScan(null, mockRegion);
     const result = await response.json().catch(() => ({ ok: false, reason: 'server' }));
     return NextResponse.json(result, { status: response.status, headers: { 'Cache-Control': 'no-store' } });
   } catch {

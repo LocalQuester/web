@@ -13,7 +13,7 @@ import { captureVideoFrame, loadImageFile, type ReceiptImage } from './receipt-i
 import { ReceiptPaper } from './receipt-paper';
 import { INITIAL_FRAME, type PhotoFrame } from './photo-frame';
 import { renderReceiptPng } from './receipt-paper-image';
-import { getCourseRegions, getCurrentCourseRegionId } from '../resident-card/regions';
+import { receiptRegionParam } from '../resident-card/regions';
 import styles from './receipt-scan-screen.module.css';
 
 const ASSETS = '/figma/collection/scan';
@@ -54,6 +54,8 @@ export function ReceiptScanScreen() {
   const [receipt, setReceipt] = useState<ReceiptInfo | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  // 실패 이유별 문구: 중복·지역 외는 따로 알려 주고, 나머지는 공통 문구
+  const [failMessage, setFailMessage] = useState('');
   // 완료 화면: 사진 칸에 넣은 사진과 그 배치, 저장·공유할 영수증 그림(미리 만들어 둔다)
   const [photo, setPhoto] = useState<string | null>(null);
   const [frame, setFrame] = useState<PhotoFrame>(INITIAL_FRAME);
@@ -110,7 +112,7 @@ export function ReceiptScanScreen() {
     const controller = new AbortController();
     // 개발용 가짜 응답 종류 (?mock=fail|region|duplicate)
     const mock = new URLSearchParams(window.location.search).get('mock');
-    const region = getCourseRegions().find(r => r.id === getCurrentCourseRegionId())?.name.replace(' (테스트)', '').split(' ').pop();
+    const region = receiptRegionParam();
     scanReceipt(image.blob, { signal: controller.signal, mock, region })
       .then(result => {
         if (result.ok) {
@@ -120,6 +122,11 @@ export function ReceiptScanScreen() {
           setReceipt(result);
           setPhase('done');
         } else {
+          setFailMessage(
+            result.reason === 'duplicate' ? '이미 사용된 영수증입니다.'
+              : result.reason === 'out-of-region' ? '미션 지역이 아닙니다.'
+              : '영수증 스캔에 실패했습니다.',
+          );
           setPhase('failed');
         }
       })
@@ -245,7 +252,7 @@ export function ReceiptScanScreen() {
       <div className={styles.alert} role="alertdialog" aria-modal="true" aria-labelledby="scan-failed-title" aria-describedby="scan-failed-message">
         <div className={styles.alertContent}>
           <p id="scan-failed-title" className={styles.alertTitle}>스캔 실패</p>
-          <p id="scan-failed-message" className={styles.alertMessage}>영수증 스캔에 실패했습니다.{'\n'}다시 스캔하시겠습니까?</p>
+          <p id="scan-failed-message" className={styles.alertMessage}>{failMessage}{'\n'}다시 스캔하시겠습니까?</p>
         </div>
         <div className={styles.alertActions}>
           <button type="button" className={styles.alertAction} onClick={retry} autoFocus>예</button>

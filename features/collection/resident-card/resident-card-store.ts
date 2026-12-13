@@ -1,7 +1,8 @@
 // 내가 받은 디지털 주민증 목록. 서버(api)가 생기기 전까지는 이 브라우저(localStorage)에 저장한다.
 // 서버가 붙으면 readResidentCards/issueResidentCard 안쪽만 API 호출로 바꾸면 되고, 화면 코드는 그대로 쓴다.
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { isResidentCardUnlocked } from '../stamps/stamp-data';
+import { stampRegionName } from './regions';
 import { parseResidentCards, todayString, withResidentCard, type ResidentCard } from './resident-card-data';
 
 const STORAGE_KEY = 'lq:resident-cards';
@@ -30,21 +31,39 @@ export function readResidentCards(): ResidentCard[] {
   return cached;
 }
 
-/**
- * 스탬프를 다 모았을 때 regionId 지역 주민증을 발급한다.
- * 스탬프가 모자라거나 저장에 실패하면 false, 이미 받은 지역이면 그대로 true
- */
-export function issueResidentCard(regionId: string, stampCount: number) {
-  if (!isResidentCardUnlocked(stampCount)) return false;
-  const current = readResidentCards();
-  const next = withResidentCard(current, { regionId, issuedAt: todayString() });
-  if (next.length === current.length) return true;
+
+export async function syncResidentCards() {
+  const response = await fetch('/api/resident-cards', { cache: 'no-store' }).catch(() => null);
+  if (!response?.ok) return;
+  const { cards } = await response.json();
+  if (!Array.isArray(cards)) return;
+  writeCards(cards);
+}
+
+function writeCards(cards: ResidentCard[]) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
   } catch {
     return false;
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
+  return true;
+}
+
+export async function issueResidentCard(regionId: string, stampCount: number) {
+  if (!isResidentCardUnlocked(stampCount)) return false;
+  const response = await fetch('/api/resident-cards', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ regionId, region: stampRegionName(regionId) }),
+  }).catch(() => null);
+  if (response?.status === 503) {
+    const current = readResidentCards();
+    const next = withResidentCard(current, { regionId, issuedAt: todayString() });
+    return next.length === current.length || writeCards(next);
+  }
+  if (!response?.ok) return false;
+  await syncResidentCards();
   return true;
 }
 
@@ -58,7 +77,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** 화면에서 쓰는 주민증 목록. 저장소가 바뀌면 화면도 자동으로 다시 그려진다 */
 export function useResidentCards() {
+  useEffect(() => { void syncResidentCards(); }, []);
   return useSyncExternalStore(subscribe, readResidentCards, () => EMPTY);
 }

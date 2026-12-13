@@ -54,15 +54,14 @@ export function parseStamps(raw: string | null): Stamp[] {
     if (!Array.isArray(data)) return [];
     return data
       .filter(isStamp)
-      .map(({ id, region, date }) => ({ id, region, date }))
-      .slice(0, STAMP_GOAL);
+      .map(({ id, region, date }) => ({ id, region, date }));
   } catch {
     return [];
   }
 }
 
-/** 이미 받은 스탬프면 그대로, 칸이 다 찼거나 지역이 비어 있으면 그대로, 아니면 끝에 추가 */
+/** 이미 받은 스탬프면 그대로, 그 지역 칸이 다 찼거나 지역이 비어 있으면 그대로, 아니면 끝에 추가 */
 export function withStamp(stamps: readonly Stamp[], stamp: Stamp): Stamp[] {
-  if (stamps.length >= STAMP_GOAL || !isStamp(stamp) || stamps.some(item => item.id === stamp.id)) return [...stamps];
+  if (stamps.filter(item => item.region === stamp.region).length >= STAMP_GOAL || !isStamp(stamp) || stamps.some(item => item.id === stamp.id)) return [...stamps];
   return [...stamps, stamp];
 }

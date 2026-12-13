@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { BottomNav } from '../../../components/ui/bottom-nav';
 import { CtaButton } from '../../../components/ui/cta-button';
 import { isResidentCardUnlocked, STAMP_GOAL } from '../stamps/stamp-data';
-import { useStamps } from '../stamps/stamp-store';
+import { filterRegionStamps, useCurrentCourseRegionId, useStamps } from '../stamps/stamp-store';
 import { EditSheet } from './edit-sheet';
 import { RegionWheel } from './region-wheel';
 import { cardFileName, resolveCardCharacter } from './resident-card-character';
@@ -17,7 +17,7 @@ import { issueResidentCard, useResidentCards } from './resident-card-store';
 import { ResidentCardView } from './resident-card-view';
 import { nearestIndex } from './resident-card-wheel';
 import { useResidentNickname } from './resident-nickname-store';
-import { REGION_CHARACTER, getCourseRegions, getCurrentCourseRegionId } from './regions';
+import { REGION_CHARACTER, getCourseRegions, stampRegionName } from './regions';
 import styles from './resident-card-screen.module.css';
 
 const ASSETS = '/figma/collection/resident-card';
@@ -35,12 +35,14 @@ async function renderCardFile(content: CardContent, fontSource: HTMLElement | nu
 /** 디지털 주민증 화면. Figma: 디지털 주민증 (727:1699) */
 export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   const stamps = useStamps();
+  const currentRegionId = useCurrentCourseRegionId();
+  // 주민증은 지금 여행 지역 스탬프로만 받는다
+  const currentStamps = useMemo(() => filterRegionStamps(stamps, stampRegionName(currentRegionId)), [stamps, currentRegionId]);
   const cards = useResidentCards();
   const nickname = useResidentNickname();
   const { questers, mainId } = useQuesters();
   const choices = useCharacterChoices();
   const entries = useMemo(() => residentCardEntries(getCourseRegions(), cards), [cards]);
-  const currentRegionId = getCurrentCourseRegionId();
 
   // 사용자가 돌리기 전에는 ?region= 지역(없으면 가장 최근에 받은 주민증)을 가운데에 둔다.
   // 저장된 주민증은 화면이 뜬 뒤에 읽히므로, 처음 자리는 그때그때 계산한다
@@ -56,7 +58,7 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   const placeholder = entry ? REGION_CHARACTER.card : '';
   const character = resolveCardCharacter(entry ? choices[entry.region.id] : undefined, questers, mainId, placeholder);
   const defaultCharacter = resolveCardCharacter(undefined, questers, mainId, placeholder);
-  const lastVisit = entry?.card ? lastVisitDate(entry.region.name, stamps, entry.card.issuedAt) : null;
+  const lastVisit = entry?.card ? lastVisitDate(stampRegionName(entry.region.id) ?? entry.region.name, stamps, entry.card.issuedAt) : null;
 
   // 저장·공유할 그림 내용. 받은 주민증일 때만 있다
   const plateRef = useRef<HTMLElement>(null);
@@ -76,7 +78,7 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
     return () => { cancelled = true; };
   }, [contentKey]);
 
-  const unlocked = isResidentCardUnlocked(stamps.length);
+  const unlocked = isResidentCardUnlocked(currentStamps.length);
   // 지금 코스 지역이고 스탬프를 다 모았으면 이 화면에서도 바로 받을 수 있다
   const canIssueHere = Boolean(entry && !entry.card && entry.region.id === currentRegionId && unlocked);
 
@@ -84,7 +86,7 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   let lockedMessage = '';
   if (entry && !entry.card && !canIssueHere) {
     lockedMessage = entry.region.id === currentRegionId
-      ? `스탬프 ${STAMP_GOAL}개를 모으면 받을 수 있어요. (${stamps.length}/${STAMP_GOAL})`
+      ? `스탬프 ${STAMP_GOAL}개를 모으면 받을 수 있어요. (${currentStamps.length}/${STAMP_GOAL})`
       : '이 지역 여행 코스에서 스탬프를 모으면 받을 수 있어요.';
   }
 
@@ -128,8 +130,8 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
 
       <div className={styles.actionArea}>
         {canIssueHere && entry ? (
-          <CtaButton className={styles.issue} onClick={() => {
-            if (!issueResidentCard(entry.region.id, stamps.length)) setNotice('주민증을 받지 못했어요. 잠시 후 다시 시도해 주세요.');
+          <CtaButton className={styles.issue} onClick={async () => {
+            if (!(await issueResidentCard(entry.region.id, currentStamps.length))) setNotice('주민증을 받지 못했어요. 잠시 후 다시 시도해 주세요.');
           }}>디지털 주민증 받기</CtaButton>
         ) : (
           // 주민증 버튼 (744:1576). 못 받은 지역은 누를 수 없다

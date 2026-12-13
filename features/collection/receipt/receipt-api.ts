@@ -125,7 +125,10 @@ export async function scanReceipt(image: Blob, { signal, mock, region }: { signa
   const query = params.size ? `?${params}` : '';
   try {
     const response = await fetch(`/api/receipts/scan${query}`, { method: 'POST', body: form, signal });
-    return parseScanResult(await response.json().catch(() => null));
+    const result = parseScanResult(await response.json().catch(() => null));
+    // 주소에서는 '고성군'까지만 읽힌다. 요청한 지역이면 서버와 같은 이름('강원 고성군')으로 맞춘다
+    if (result.ok && region?.split(' ').pop() === result.stamp.region) result.stamp.region = region;
+    return result;
   } catch (error) {
     if (signal?.aborted) throw error;
     return { ok: false, reason: 'network' };
