@@ -1,0 +1,37 @@
+.screen { display: flex; flex-direction: column; height: 100dvh; min-height: 0; padding-top: max(54px, env(safe-area-inset-top)); }
+.header { position: relative; z-index: 1; flex-shrink: 0; height: 60px; }
+.back { position: absolute; top: 17px; left: 16px; display: inline-flex; width: 28px; height: 28px; }
+.back:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
+
+.content { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+.stage { position: relative; flex: 1; min-height: 0; align-self: stretch; container-type: size; pointer-events: none; }
+
+.art { --side: min(360px, 100cqh); position: absolute; left: 50%; top: calc((100cqh - var(--side)) * 46 / 78); width: var(--side); height: var(--side); transform: translateX(-50%); }
+.art img { position: absolute; display: block; height: auto; }
+.glow { left: -11.667%; top: -10.556%; width: 123.333%; }
+.visual { position: absolute; inset: 0; }
+.rings { left: 4.724%; top: 3.89%; width: 91.944%; }
+.pin { left: 33.978%; top: 31.801%; width: 32.047%; }
+.checking { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(.94); opacity: .75; } }
+@media (prefers-reduced-motion: reduce) { .checking { animation: none; } }
+
+.message { flex-shrink: 0; box-sizing: border-box; width: 354px; max-width: calc(100% - 32px); min-height: 123px; padding-bottom: 24px; text-align: center; }
+.message p { margin: 0; }
+.caption { color: #6b7c72; font-size: 18px; line-height: 28px; }
+.resultTitle { color: #27312b; font-size: 18px; font-weight: 600; line-height: 28px; }
+.detail { margin-top: 4px; color: #6b7c72; font-size: 15px; line-height: 22px; word-break: keep-all; }
+
+.cta { flex-shrink: 0; width: 368px; max-width: calc(100% - 16px); margin-bottom: 52px; }
+
+.backdrop { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; }
+.alert { width: 270px; overflow: hidden; border-radius: 14px; background: #f2f2f2cc; backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px); color: #000; text-align: center; }
+.alertContent { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-bottom: .5px solid #545458a6; }
+.alertContent p { margin: 0; }
+.alertTitle { font-size: 18px; font-weight: 600; line-height: 1.5; }
+.alertBody { font-size: 13px; line-height: normal; }
+.alertActions { display: flex; height: 44px; }
+.alertActions button { flex: 1; border: 0; background: none; color: #0a84ff; font: inherit; font-size: 17px; letter-spacing: -.408px; line-height: 22px; cursor: pointer; }
+.alertActions button + button { border-left: .5px solid #545458a6; }
+.alertActions button:focus-visible { outline: 2px solid #0a84ff; outline-offset: -4px; }
+.alertNo { font-weight: 600; }
