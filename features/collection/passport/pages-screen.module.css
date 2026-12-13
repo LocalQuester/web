@@ -1,0 +1,26 @@
+.screen { display: flex; flex-direction: column; height: 100dvh; min-height: 0; padding-top: max(54px, env(safe-area-inset-top)); }
+.header { position: relative; flex-shrink: 0; height: 60px; display: flex; align-items: center; justify-content: center; }
+.back { position: absolute; top: 16px; left: 16px; display: inline-flex; width: 28px; height: 28px; }
+.back:focus-visible, .frame:focus-visible, .pager button:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
+.headerTitle { margin: 0; color: #27312b; font-size: 20px; font-weight: 500; line-height: 1.4; }
+
+.content { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 0 21px; }
+
+.frame { width: 354px; margin: 0 auto; border-radius: 20px; }
+.page { position: relative; width: 354px; height: 560px; margin: 0 auto; overflow: hidden; border: 1px solid #e4ddcd; border-radius: 20px; box-shadow: 0 6px 18px #17211c14; touch-action: pan-y; user-select: none; animation: turn .25s ease-out; }
+@keyframes turn { from { opacity: 0; transform: translateX(12px); } }
+.paper { object-fit: cover; pointer-events: none; }
+.label { position: absolute; left: 0; width: 100%; margin: 0; color: #9c947f; font-size: 12px; font-weight: 600; line-height: normal; text-align: center; }
+.stamps { margin: 0; padding: 0; list-style: none; }
+.empty { position: absolute; top: 50%; left: 0; width: 100%; margin: 0; color: #9c947f; font-size: 14px; text-align: center; }
+
+.fresh { animation: stamp-in .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes stamp-in { from { opacity: 0; scale: 1.8; } }
+@media (prefers-reduced-motion: reduce) { .page, .fresh { animation: none; } }
+
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
+.pager button { margin: -8px; padding: 8px; border: 0; background: none; color: #b0bdb4; font: inherit; font-size: 18px; font-weight: 600; line-height: normal; cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.dots { display: flex; align-items: center; gap: 6px; }
+.dots span { width: 6px; height: 6px; border-radius: 50%; background: #c9d6cd; }
+.dots .activeDot { width: 8px; height: 8px; background: #2f7d50; }

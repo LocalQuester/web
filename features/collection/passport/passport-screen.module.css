@@ -1,0 +1,21 @@
+.screen { display: flex; flex-direction: column; height: 100dvh; min-height: 0; padding-top: max(54px, env(safe-area-inset-top)); }
+.header { position: relative; flex-shrink: 0; height: 60px; display: flex; align-items: center; justify-content: center; }
+.back { position: absolute; top: 16px; left: 16px; display: inline-flex; width: 28px; height: 28px; }
+.close { position: absolute; top: 18px; right: 20px; display: inline-flex; width: 24px; height: 24px; }
+.back:focus-visible, .close:focus-visible, .passport:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
+.headerTitle { margin: 0; color: #27312b; font-size: 20px; font-weight: 500; line-height: 1.4; }
+
+.content { flex: 1; min-height: 0; overflow-y: auto; container-type: size; --card-h: calc(100cqw * 560 / 402); padding-bottom: 21px; background: linear-gradient(141.64deg, #f8f3ff 8.49%, #f7fffa 56.64%, #fff5ef 91.51%); }
+
+.passport { position: relative; display: block; width: calc(var(--card-h) * 354 / 560); margin-top: 10px; aspect-ratio: 354 / 560; margin-inline: auto; container-type: inline-size; --px: calc(100cqw / 354); overflow: hidden; border-radius: 5.65% / 3.571%; filter: drop-shadow(0 6px 9px #17211c14); color: #fff; text-decoration: none; transition: transform .15s; }
+.passport:active { transform: scale(.98); }
+.passport > * { position: absolute; display: block; }
+.layer { max-width: none; }
+
+.brand { left: calc(34 * var(--px)); top: calc(204 * var(--px)); width: calc(240 * var(--px)); line-height: normal; }
+.brandTop { font-size: calc(19.2 * var(--px)); font-weight: 200; letter-spacing: calc(5 * var(--px)); }
+.brandBottom { font-size: calc(24 * var(--px)); font-weight: 600; }
+.number { left: calc(34.6 * var(--px)); top: calc(277.2 * var(--px)); font-size: calc(12 * var(--px)); font-weight: 200; line-height: normal; }
+.owner { left: calc(34.6 * var(--px)); top: calc(295.2 * var(--px)); font-size: calc(19.2 * var(--px)); font-weight: 600; line-height: normal; }
+
+.content .cta { display: block; width: calc(100% - 34px); margin: 22px auto 0; }
