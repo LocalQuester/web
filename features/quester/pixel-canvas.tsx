@@ -6,6 +6,8 @@ import styles from './quester.module.css';
 
 const SCALE = 10;
 
+const gridPath = (n: number) => Array.from({ length: n - 1 }, (_, i) => `M${i + 1} 0V${n}M0 ${i + 1}H${n}`).join('');
+
 export function PixelCanvas({ grid, color, mirror, showGrid, label, onStrokeStart, onChange }: {
   grid: PixelGrid; color: PixelColor; mirror: boolean; showGrid: boolean; label: string;
   onStrokeStart: () => void; onChange: (grid: PixelGrid) => void;
@@ -74,6 +76,8 @@ export function PixelCanvas({ grid, color, mirror, showGrid, label, onStrokeStar
       onPointerCancel={end}
       onLostPointerCapture={end}
     />
-    {showGrid && <div className={styles.gridLines} style={{ backgroundSize: `${100 / grid.size}% ${100 / grid.size}%` }} aria-hidden="true" />}
+    {showGrid && <svg className={styles.gridLines} viewBox={`0 0 ${grid.size} ${grid.size}`} preserveAspectRatio="none" aria-hidden="true">
+      <path d={gridPath(grid.size)} stroke="#e6ebe8" strokeWidth={0.5} vectorEffect="non-scaling-stroke" fill="none" />
+    </svg>}
   </div>;
 }
