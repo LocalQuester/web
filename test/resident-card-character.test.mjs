@@ -55,11 +55,9 @@ test('주민증 캐릭터: 고른 것 → 메인 퀘스터 → 기본 캐릭터'
   const fallback = '/fallback.png';
   assert.deepEqual(resolveCardCharacter(undefined, [], null, fallback), { kind: 'placeholder', src: fallback });
   assert.deepEqual(resolveCardCharacter(undefined, questers, 'q2', fallback), { kind: 'quester', src: PNG2 });
-  // 메인 퀘스터를 정하지 않았거나(별 선택은 선택 사항) 지워졌으면 기본 캐릭터
   assert.deepEqual(resolveCardCharacter(undefined, questers, null, fallback), { kind: 'placeholder', src: fallback });
   assert.deepEqual(resolveCardCharacter(undefined, questers, 'gone', fallback), { kind: 'placeholder', src: fallback });
   assert.deepEqual(resolveCardCharacter({ kind: 'quester', id: 'q1' }, questers, 'q2', fallback), { kind: 'quester', src: PNG });
-  // 고른 퀘스터가 지워졌으면 메인 퀘스터로
   assert.deepEqual(resolveCardCharacter({ kind: 'quester', id: 'gone' }, questers, 'q2', fallback), { kind: 'quester', src: PNG2 });
   assert.deepEqual(resolveCardCharacter({ kind: 'image', src: 'data:image/jpeg;base64,a' }, questers, 'q2', fallback), { kind: 'photo', src: 'data:image/jpeg;base64,a' });
 });
@@ -83,7 +81,6 @@ test('저장 공간 부족 오류를 알아본다', () => {
 test('저장 파일 이름과 그라디언트 방향', () => {
   assert.equal(cardFileName('양구군'), 'localquester-양구군-주민증.png');
   assert.equal(cardFileName('a/b c'), 'localquester-abc-주민증.png');
-  // 180deg = 위에서 아래로
   const down = cssGradientLine(180, 0, 0, 100, 50);
   assert.ok(Math.abs(down.x0 - 50) < 1e-9 && Math.abs(down.y0) < 1e-9 && Math.abs(down.y1 - 50) < 1e-9);
 });

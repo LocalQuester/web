@@ -55,7 +55,6 @@ test('CLOVA 영수증 필드(storeInfo.addresses)의 주소도 읽는다', () =>
 test('스캔 성공 응답의 스탬프 지역은 영수증 가게 주소의 시·군이다', () => {
   const ok = parseScanResult({ ok: true, stamp: { id: 's1', region: '', date: '2026-12-07' }, storeName: '식당', address: '강원특별자치도 양구군 양구읍 중앙로 45' });
   assert.deepEqual(ok, { ok: true, stamp: { id: 's1', region: '양구군', date: '2026-12-07' }, storeName: '식당', address: '강원특별자치도 양구군 양구읍 중앙로 45', items: [] });
-  // 주소가 서버 지역 이름보다 먼저다 (목포시로 고정돼 있던 값을 덮어쓴다)
   const fromAddress = parseScanResult({ ok: true, stamp: { id: 's2', region: '목포시', date: '2026-12-07' }, address: '경상남도 창원시 의창구 1' });
   assert.equal(fromAddress.ok && fromAddress.stamp.region, '창원시');
 });

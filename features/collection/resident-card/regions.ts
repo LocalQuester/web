@@ -1,20 +1,13 @@
-// 디지털 주민증 원판에 놓을 인구감소지역 92곳 (행정안전부 고시, 2026.10.20. 시행, 5년 지정)
-//   https://www.mois.go.kr/frt/sub/a06/b06/populationDecline/screen.do
-//   인구감소지역 89곳 + 인구활력지역 3곳(영광군, 부산 동구, 대구 서구, 지정은 유지).
-// id: 통계청 시군구 코드(2018), 디지털 여권과 같다. 군위군은 2023년 대구로 옮겼지만 2018 코드(37310)를 쓴다.
-// 이름이 다른 시·도와 겹치는 곳은 앞에 시·도를 붙인다 (예: 강원 고성군).
 
 
 export type CourseRegion = {
   id: string;
   province: string;
-  /** 화면에 보이는 이름 */
   name: string;
 };
 
 const ASSETS = '/figma/collection/resident-card';
 
-/** 기본 캐릭터 그림 (Figma 802:2099 위치 핀). card: 주민증 안 큰 그림 / disc: 원판 가운데 동그란 그림 */
 export const REGION_CHARACTER = { card: `${ASSETS}/character-default.png`, disc: `${ASSETS}/disc-default.png` };
 
 const COURSE_REGIONS: readonly CourseRegion[] = [
@@ -112,23 +105,18 @@ const COURSE_REGIONS: readonly CourseRegion[] = [
   { id: '38400', province: '경남', name: '합천군' },
 ];
 
-// TODO(배포 전 삭제): 개발용 테스트 지역. 개발 중에만 서울 성북구·노원구를 쓴다 (id는 디지털 여권과 같다).
-// 지금 코스 지역은 성북구이고, 노원구로 시험하려면 콘솔에서 localStorage.setItem('lq:dev-region', 'dev-11110')
 const DEV_REGIONS: CourseRegion[] = process.env.NODE_ENV !== 'production' ? [
   { id: 'dev-11080', province: '서울', name: '성북구 (테스트)' },
   { id: 'dev-11110', province: '서울', name: '노원구 (테스트)' },
 ] : [];
 
-// TODO: AI 여행 코스 기능이 지금 코스 지역을 정한다. 그 전까지는 양구군으로 둔다
 const CURRENT_REGION_ID = '32380';
 export const DEFAULT_REGION_ID = DEV_REGIONS[0]?.id ?? CURRENT_REGION_ID;
 
-/** 원판 순서대로 놓인 코스 지역 목록 */
 export function getCourseRegions(): readonly CourseRegion[] {
   return DEV_REGIONS.length ? [...DEV_REGIONS, ...COURSE_REGIONS] : COURSE_REGIONS;
 }
 
-/** 지금 진행 중인 여행 코스의 지역. 스탬프를 다 모으면 이 지역 주민증을 받는다 */
 export function getCurrentCourseRegionId(): string {
   if (!DEV_REGIONS.length) return CURRENT_REGION_ID;
   const picked = typeof window === 'undefined' ? null : window.localStorage.getItem('lq:dev-region');
@@ -138,7 +126,6 @@ export function getCurrentCourseRegionId(): string {
 
 const baseName = (region: CourseRegion) => region.name.replace(' (테스트)', '').split(' ').pop();
 
-/** 스탬프·서버에서 쓰는 지역 이름. 이름이 겹치는 곳만 시·도를 남긴다 (예: '성북구 (테스트)' → '성북구', '강원 고성군' → '강원 고성군') */
 export function stampRegionName(id: string) {
   const region = getCourseRegions().find(r => r.id === id);
   if (!region) return undefined;
@@ -146,7 +133,6 @@ export function stampRegionName(id: string) {
   return getCourseRegions().filter(r => baseName(r) === base).length > 1 ? region.name.replace(' (테스트)', '') : base;
 }
 
-/** 영수증 스캔 때 서버에 보내는 지역: 지금 여행 지역 하나 (여러 곳을 동시에 여행하지 않는다) */
 export function receiptRegionParam() {
   return stampRegionName(getCurrentCourseRegionId());
 }

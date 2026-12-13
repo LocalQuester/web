@@ -26,7 +26,6 @@ test('칸 거리는 원을 따라 더 가까운 쪽으로 잰다', () => {
   assert.equal(relativeOffset(0, 4, 5), 1);
   assert.equal(relativeOffset(3, 0, 5), -2);
   assert.ok(Math.abs(relativeOffset(2, 1.5, 5) - 0.5) < 1e-9);
-  // 위치가 몇 바퀴 돌아도 같다
   assert.equal(relativeOffset(1, 10, 5), 1);
   assert.equal(relativeOffset(1, -10, 5), 1);
 });
@@ -48,7 +47,6 @@ test('손을 떼면 관성만큼 더 가서 가장 가까운 칸에 멈춘다', 
   assert.equal(snapTarget(2.3), 2);
   assert.equal(snapTarget(2.3, 0.004), 3);
   assert.equal(snapTarget(2.3, -0.004), 1);
-  // 아주 세게 튕겨도 세 칸까지만
   assert.equal(snapTarget(0, 10), 3);
   assert.equal(snapTarget(0, -10), -3);
 });

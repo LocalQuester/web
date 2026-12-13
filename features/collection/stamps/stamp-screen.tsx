@@ -14,7 +14,6 @@ import styles from './stamp-screen.module.css';
 
 const ASSETS = '/figma/collection/stamps';
 
-/** 모은 스탬프: 초록 배지 + 별 + 흰 핀, 위쪽에 날짜를 원을 따라 둥글게 (모든 칸이 Figma 첫 스탬프와 같은 자리) */
 function CollectedStamp({ stamp }: { stamp: Stamp }) {
   const arcId = useId();
   return <>
@@ -22,7 +21,6 @@ function CollectedStamp({ stamp }: { stamp: Stamp }) {
     <Image className={styles.star} src={`${ASSETS}/stamp-star.svg`} alt="" width={8} height={8} unoptimized />
     <Image className={styles.pinBody} src={`${ASSETS}/stamp-pin-body.svg`} alt="" width={27} height={37} unoptimized />
     <Image className={styles.pinDot} src={`${ASSETS}/stamp-pin-dot.svg`} alt="" width={19} height={19} unoptimized />
-    {/* Figma: 날짜 글자 경로 = 칸 안 (1.93, 10.5)의 66 × 55 타원 윗부분 */}
     <svg className={styles.date} viewBox="0 0 70 70" aria-hidden="true">
       <path id={arcId} d="M1.93 38A33 27.5 0 0 1 67.93 38" fill="none" />
       <text><textPath href={`#${arcId}`} startOffset="50%">{formatStampDate(stamp.date)}</textPath></text>
@@ -30,7 +28,6 @@ function CollectedStamp({ stamp }: { stamp: Stamp }) {
   </>;
 }
 
-/** 아직 못 모은 칸: 회색 배지 + 칸 번호 */
 function EmptyStamp({ number }: { number: number }) {
   return <>
     <Image className={styles.emptyBadge} src={`${ASSETS}/empty-badge.svg`} alt="" width={70} height={69.9905} unoptimized />
@@ -44,7 +41,6 @@ function EmptyStamp({ number }: { number: number }) {
 export function StampScreen({ newStampId }: { newStampId: string | null }) {
   const router = useRouter();
   const stamps = useCurrentRegionStamps();
-  // 10개를 다 모으면 지금 코스 지역의 디지털 주민증을 바로 발급한다(이미 받았으면 그대로)
   const full = isResidentCardUnlocked(stamps.length);
   useEffect(() => {
     if (full) void issueResidentCard(getCurrentCourseRegionId(), stamps.length);
@@ -59,7 +55,6 @@ export function StampScreen({ newStampId }: { newStampId: string | null }) {
     </header>
 
     <main className={styles.content}>
-      {/* Figma: 스탬프 (512:1246) */}
       <p className={styles.description}>{STAMP_GOAL}번 인증하면 디지털 주민증을 받아요</p>
 
       <div className={styles.board}>

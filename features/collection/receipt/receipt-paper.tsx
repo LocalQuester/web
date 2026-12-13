@@ -10,16 +10,13 @@ type Props = {
   onPhoto: (file: File) => void; onFrame: Dispatch<SetStateAction<PhotoFrame>>; ref?: Ref<HTMLElement>;
 };
 
-/** 스캔한 영수증을 감열지 영수증 모양으로 (Figma 806:1632). 사진 칸에는 사용자가 고른 사진을 넣는다. 못 읽은 항목은 줄째 뺀다 */
 export function ReceiptPaper({ receipt, photo, frame, onPhoto, onFrame, ref }: Props) {
   const { storeName, items, total, tax, bizNum, address } = receipt;
-  // 사진 가로세로비 ÷ 칸 가로세로비
   const [aspect, setAspect] = useState(1);
   const slotRef = useRef<HTMLDivElement>(null);
   const rect = photoRect(frame, aspect);
   const gestures = usePhotoFrameGestures(slotRef, !!photo, aspect, onFrame);
 
-  // 그림자는 톱니 모양(mask) 바깥에 있어야 보여서 한 겹 감싼다
   return <div className={styles.shadow}><article ref={ref} className={styles.paper} aria-label="스캔한 영수증">
     <h2 className={styles.heading}>RECEIPT</h2>
     <hr className={styles.dots} />

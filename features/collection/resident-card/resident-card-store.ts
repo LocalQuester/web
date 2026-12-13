@@ -1,5 +1,3 @@
-// 내가 받은 디지털 주민증 목록. 서버(api)가 생기기 전까지는 이 브라우저(localStorage)에 저장한다.
-// 서버가 붙으면 readResidentCards/issueResidentCard 안쪽만 API 호출로 바꾸면 되고, 화면 코드는 그대로 쓴다.
 import { useEffect, useSyncExternalStore } from 'react';
 import { isResidentCardUnlocked } from '../stamps/stamp-data';
 import { stampRegionName } from './regions';
@@ -9,7 +7,6 @@ const STORAGE_KEY = 'lq:resident-cards';
 const CHANGE_EVENT = 'lq:resident-cards-change';
 const EMPTY: ResidentCard[] = [];
 
-// 같은 글자면 같은 배열을 돌려줘야 React가 쓸데없이 다시 그리지 않는다
 let cachedRaw: string | null = null;
 let cached: ResidentCard[] = EMPTY;
 
@@ -68,7 +65,6 @@ export async function issueResidentCard(regionId: string, stampCount: number) {
 }
 
 function subscribe(onChange: () => void) {
-  // 다른 탭에서 바뀐 것(storage)과 이 탭에서 바뀐 것(CHANGE_EVENT) 모두 듣는다
   window.addEventListener('storage', onChange);
   window.addEventListener(CHANGE_EVENT, onChange);
   return () => {

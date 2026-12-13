@@ -1,13 +1,12 @@
-// 완료 화면의 영수증(receipt-paper)을 같은 배치로 <canvas>에 그려 PNG로. 이 기기 안에서만 그린다
 import type { ReceiptInfo } from './receipt-api';
 import { photoRect, relativeAspect, SLOT_ASPECT, type PhotoFrame } from './photo-frame';
 
-const W = 300;            // 영수증 폭
-const PAD = 22;           // 좌우 안쪽 여백
+const W = 300;
+const PAD = 22;
 const INNER = W - PAD * 2;
 const GAP = 10;
 const TOOTH = { w: 10, h: 7 };
-const MARGIN = 20;        // 그림 둘레 여백
+const MARGIN = 20;
 const SCALE = 3;
 const INK = '#27312b';
 
@@ -20,7 +19,6 @@ async function loadImage(src: string) {
   return image;
 }
 
-/** max 폭에 맞게 줄을 나눈다. 띄어쓰기에서 먼저 끊고, 한 낱말이 너무 길면 글자에서 끊는다 */
 function wrap(ctx: Ctx, text: string, max: number) {
   const lines = [''];
   for (const char of text) {
@@ -33,7 +31,6 @@ function wrap(ctx: Ctx, text: string, max: number) {
   return lines;
 }
 
-/** 위아래 톱니 모양 종이 */
 function paperPath(ctx: Ctx, height: number) {
   ctx.beginPath();
   ctx.moveTo(0, TOOTH.h);
@@ -43,7 +40,6 @@ function paperPath(ctx: Ctx, height: number) {
   ctx.closePath();
 }
 
-/** 내용을 위에서부터 놓는다. draw가 false면 높이만 잰다 */
 function layout(ctx: Ctx, receipt: ReceiptInfo, photo: HTMLImageElement | null, frame: PhotoFrame, font: string, draw: boolean) {
   const { storeName, items, total, tax, bizNum, address } = receipt;
   let y = 21;
@@ -64,7 +60,6 @@ function layout(ctx: Ctx, receipt: ReceiptInfo, photo: HTMLImageElement | null, 
     }
     y += Math.max(leftLines.length, rightLines.length) * lh + GAP;
   };
-  // 점선: 지름 3.5 점, 8 간격
   const dots = () => {
     if (draw) {
       ctx.fillStyle = INK;
@@ -75,7 +70,6 @@ function layout(ctx: Ctx, receipt: ReceiptInfo, photo: HTMLImageElement | null, 
 
   text('RECEIPT', undefined, 22, true, 4);
   dots();
-  // 사진 칸 (4:3). 사진은 화면에서 맞춘 배치(frame) 그대로. 사진이 없으면 빈 칸
   const ph = INNER / SLOT_ASPECT;
   if (draw) {
     ctx.fillStyle = '#eef2ef';
@@ -105,7 +99,6 @@ function layout(ctx: Ctx, receipt: ReceiptInfo, photo: HTMLImageElement | null, 
   return y - GAP + 25;
 }
 
-/** 영수증을 PNG로. photo는 사진 칸에 넣은 사진 주소, frame은 그 배치, font는 화면과 같은 글꼴 */
 export async function renderReceiptPng(receipt: ReceiptInfo, photo: string | null, frame: PhotoFrame, font: string): Promise<Blob> {
   const image = photo ? await loadImage(photo) : null;
   await document.fonts?.ready;
@@ -119,7 +112,6 @@ export async function renderReceiptPng(receipt: ReceiptInfo, photo: string | nul
   ctx.fillStyle = '#f3f8f4';
   ctx.fillRect(0, 0, W + MARGIN * 2, height + MARGIN * 2);
   ctx.translate(MARGIN, MARGIN);
-  // 종이 + 그림자 (drop-shadow 0 4 8)
   ctx.save();
   ctx.shadowColor = 'rgb(23 33 28 / 12%)';
   ctx.shadowOffsetY = 4 * SCALE;

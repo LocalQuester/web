@@ -5,7 +5,6 @@ import { limitNickname, nicknameCharacters, NICKNAME_MAX_LENGTH } from './nickna
 import { nicknameMessages, type NicknameStatus } from './nickname-status';
 import styles from './nickname.module.css';
 
-/** 닉네임 입력칸 + 글자 수 + 안내 문구. 한글 조합 중에는 오류를 보여 주지 않는다 */
 export function NicknameField({ id, value, status, isComposing, onValueChange, onComposingChange, ...inputProps }: {
   id: string;
   value: string;
@@ -19,7 +18,6 @@ export function NicknameField({ id, value, status, isComposing, onValueChange, o
 
   function completeInput(input: HTMLInputElement) {
     const limited = limitNickname(input.value);
-    // 같은 값으로 상태가 유지되어도 실제 입력창의 초과 문자를 즉시 제거합니다.
     if (input.value !== limited) input.value = limited;
     onValueChange(limited);
   }

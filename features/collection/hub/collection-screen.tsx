@@ -21,7 +21,6 @@ const cards: MenuCard[] = [
   { id: 'resident-card', title: '디지털 주민증', description: ['스탬프 10개로 받은', '지역 주민증을 확인해요'], tone: 'deep', href: '/collection/resident-card' },
 ];
 
-/** Figma: 수집 진입 (영수증 인증 · 디지털 주민증) (801:1600) */
 export function CollectionScreen() {
   return <div className={`mobile-shell ${styles.screen}`}>
     <header className={styles.header}>

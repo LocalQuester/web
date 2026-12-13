@@ -13,11 +13,6 @@ import { renderFramedPhoto } from './resident-card-image';
 import { saveResidentNickname } from './resident-nickname-store';
 import styles from './edit-sheet.module.css';
 
-/**
- * 주민증 연필 버튼으로 여는 수정 시트. Figma에 화면이 없어 온보딩 닉네임 입력칸을 그대로 쓴다.
- * 닉네임과 이 지역 캐릭터(기본 · 내 퀘스터 · 갤러리 사진)를 함께 고치고, 저장을 눌러야 둘 다 반영된다.
- * 갤러리 사진은 주민증 캐릭터 칸 모양 안에서 옮기고 확대해 맞춘 뒤 잘라 둔다
- */
 export function EditSheet({ nickname: current, regionId, regionName, choice, questers, mainId, defaultSrc, onClose }: {
   nickname: string;
   regionId: string;
@@ -25,7 +20,6 @@ export function EditSheet({ nickname: current, regionId, regionName, choice, que
   choice: CharacterChoice | undefined;
   questers: readonly StoredQuester[];
   mainId: string | null;
-  /** 고르지 않았을 때 보이는 캐릭터 (메인 퀘스터, 없으면 지역 기본 캐릭터) */
   defaultSrc: { src: string; pixel: boolean };
   onClose: () => void;
 }) {
@@ -33,13 +27,10 @@ export function EditSheet({ nickname: current, regionId, regionName, choice, que
   const fileRef = useRef<HTMLInputElement>(null);
   const [nickname, setNickname] = useState(current);
   const [isComposing, setIsComposing] = useState(false);
-  // 저장 전까지 고른 캐릭터. null은 기본
   const [draft, setDraft] = useState<CharacterChoice | null>(choice ?? null);
-  // 맞추는 중인 갤러리 사진 (Blob 주소)
   const [picked, setPicked] = useState<{ url: string; png: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  // 내 지금 닉네임은 중복으로 치지 않고, 그대로 두면 검사하지 않는다 (캐릭터만 바꿀 수 있게)
   const status = nicknameStatus(nickname, current);
   const canSave = !isComposing && !busy && (nickname === current || status === 'valid');
   const selected = selectedChoiceKey(draft ?? undefined, questers);
@@ -68,7 +59,6 @@ export function EditSheet({ nickname: current, regionId, regionName, choice, que
 
   function pickFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
-    // 같은 사진을 다시 골라도 change가 일어나도록 비운다
     event.target.value = '';
     if (!file) return;
     setError('');
@@ -99,7 +89,6 @@ export function EditSheet({ nickname: current, regionId, regionName, choice, que
     aria-labelledby="edit-sheet-title"
     onCancel={event => { event.preventDefault(); onClose(); }}
     onClick={event => {
-      // 시트 바깥(어두운 배경)을 누르면 닫는다
       if (event.target === event.currentTarget) onClose();
     }}
   >
@@ -155,7 +144,6 @@ export function EditSheet({ nickname: current, regionId, regionName, choice, que
   </dialog>;
 }
 
-/** 갤러리 사진 맞추기: 주민증 캐릭터 칸과 같은 모양(2배 크기) 안에서 끌어 옮기고, 두 손가락·휠로 확대한다 */
 function PhotoCrop({ src, busy, onApply, onCancel }: {
   src: string; busy: boolean; onApply: (frame: PhotoFrame) => void; onCancel: () => void;
 }) {

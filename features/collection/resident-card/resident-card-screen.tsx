@@ -25,18 +25,15 @@ const ASSETS = '/figma/collection/resident-card';
 type CardContent = Omit<CardImageData, 'fontFamily'>;
 type Prepared = { key: string; file: File };
 
-/** 화면과 같은 글꼴로 주민증 그림을 만들어 파일로 */
 async function renderCardFile(content: CardContent, fontSource: HTMLElement | null) {
   const fontFamily = fontSource ? getComputedStyle(fontSource).fontFamily : 'sans-serif';
   const blob = await renderResidentCardPng({ ...content, fontFamily });
   return new File([blob], cardFileName(content.regionName), { type: 'image/png' });
 }
 
-/** 디지털 주민증 화면. Figma: 디지털 주민증 (727:1699) */
 export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   const stamps = useStamps();
   const currentRegionId = useCurrentCourseRegionId();
-  // 주민증은 지금 여행 지역 스탬프로만 받는다
   const currentStamps = useMemo(() => filterRegionStamps(stamps, stampRegionName(currentRegionId)), [stamps, currentRegionId]);
   const cards = useResidentCards();
   const nickname = useResidentNickname();
@@ -44,8 +41,6 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   const choices = useCharacterChoices();
   const entries = useMemo(() => residentCardEntries(getCourseRegions(), cards), [cards]);
 
-  // 사용자가 돌리기 전에는 ?region= 지역(없으면 가장 최근에 받은 주민증)을 가운데에 둔다.
-  // 저장된 주민증은 화면이 뜬 뒤에 읽히므로, 처음 자리는 그때그때 계산한다
   const [position, setPosition] = useState<number | null>(null);
   const wheelPosition = position ?? initialEntryIndex(entries, regionId);
   const entry = entries[nearestIndex(wheelPosition, entries.length)];
@@ -54,20 +49,17 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   const [notice, setNotice] = useState('');
   const [working, setWorking] = useState(false);
 
-  // 지역마다 고른 캐릭터 → 메인 퀘스터 → 기본 캐릭터
   const placeholder = entry ? REGION_CHARACTER.card : '';
   const character = resolveCardCharacter(entry ? choices[entry.region.id] : undefined, questers, mainId, placeholder);
   const defaultCharacter = resolveCardCharacter(undefined, questers, mainId, placeholder);
   const lastVisit = entry?.card ? lastVisitDate(stampRegionName(entry.region.id) ?? entry.region.name, stamps, entry.card.issuedAt) : null;
 
-  // 저장·공유할 그림 내용. 받은 주민증일 때만 있다
   const plateRef = useRef<HTMLElement>(null);
   const content: CardContent | null = entry?.card
     ? { regionName: entry.region.name, nickname, issuedAt: entry.card.issuedAt, lastVisit, character }
     : null;
   const contentKey = content ? JSON.stringify(content) : '';
 
-  // 공유 창은 버튼을 누른 직후에 열어야 하는 브라우저(Safari)가 있어서, 그림을 미리 만들어 둔다
   const [prepared, setPrepared] = useState<Prepared | null>(null);
   useEffect(() => {
     if (!contentKey) return;
@@ -79,10 +71,8 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   }, [contentKey]);
 
   const unlocked = isResidentCardUnlocked(currentStamps.length);
-  // 지금 코스 지역이고 스탬프를 다 모았으면 이 화면에서도 바로 받을 수 있다
   const canIssueHere = Boolean(entry && !entry.card && entry.region.id === currentRegionId && unlocked);
 
-  // 못 받은 지역을 골랐을 때 버튼 아래 안내
   let lockedMessage = '';
   if (entry && !entry.card && !canIssueHere) {
     lockedMessage = entry.region.id === currentRegionId
@@ -90,7 +80,6 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
       : '이 지역 여행 코스에서 스탬프를 모으면 받을 수 있어요.';
   }
 
-  /** 이미지 저장 / 공유하기. 그림은 이 기기 안에서만 만들고, 서버로 보내지 않는다 */
   async function exportCard(kind: 'save' | 'share') {
     if (!content || working) return;
     setWorking(true);
@@ -117,7 +106,6 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
     </header>
 
     <main className={styles.content}>
-      {/* 주민증 받침판 (734:1801) */}
       <section ref={plateRef} className={styles.plate} aria-label="선택한 주민증">
         {entry && <ResidentCardView
           entry={entry}
@@ -134,7 +122,6 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
             if (!(await issueResidentCard(entry.region.id, currentStamps.length))) setNotice('주민증을 받지 못했어요. 잠시 후 다시 시도해 주세요.');
           }}>디지털 주민증 받기</CtaButton>
         ) : (
-          // 주민증 버튼 (744:1576). 못 받은 지역은 누를 수 없다
           <div className={styles.actions}>
             <button type="button" className={styles.save} disabled={!entry?.card || working} onClick={() => exportCard('save')}>
               <Image src={`${ASSETS}/save.svg`} alt="" width={18} height={18} unoptimized />

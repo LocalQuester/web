@@ -16,7 +16,6 @@ test('실패 이유가 있으면 그대로, 모양이 이상한 응답은 서버
 
 
 
-// CLOVA 영수증 OCR 응답 (api가 그대로 넘겨 준 모양)
 const clova = {
   ok: true,
   stamp: { id: 's1', date: '2026-12-07' },

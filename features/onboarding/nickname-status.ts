@@ -1,4 +1,3 @@
-// 닉네임 입력 상태와 안내 문구. 온보딩과 디지털 주민증 닉네임 수정이 같은 규칙·문구를 쓴다.
 import { isDemoNicknameTaken } from './nickname-demo';
 import { validateNickname, type NicknameValidation } from './nickname-validation';
 
@@ -14,7 +13,6 @@ export const nicknameMessages: Record<NicknameStatus, string> = {
   valid: '✓ 사용 가능한 닉네임이에요.',
 };
 
-/** 규칙 검사 + 중복 확인(지금은 예시 목록). keepNickname은 내 현재 닉네임이라 중복으로 치지 않는다 */
 export function nicknameStatus(value: string, keepNickname?: string): NicknameStatus {
   const validation = validateNickname(value);
   const isMine = keepNickname !== undefined && value.normalize('NFC') === keepNickname.normalize('NFC');

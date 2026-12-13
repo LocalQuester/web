@@ -1,7 +1,6 @@
-/* Figma: 수집-영수증 완료 (영수증 형태) 806:1632. 감열지 영수증 300 폭, 위아래 톱니(10 × 7) */
 .shadow { width: 300px; max-width: calc(100% - 30px); margin: 0 auto; filter: drop-shadow(0 4px 8px rgba(23, 33, 28, .12)); }
 .paper {
-  --tooth: 35.54deg; /* 폭 10 · 높이 7인 톱니의 반각 */
+  --tooth: 35.54deg;
   display: flex; flex-direction: column; gap: 10px; padding: 21px 22px 25px; background: #fefefe; color: #27312b;
   font-family: NanumGothicCoding, 'Nanum Gothic Coding', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.4;
   mask:
@@ -10,11 +9,9 @@
 }
 .paper p, .heading { margin: 0; }
 .heading { font-size: 22px; font-weight: 700; letter-spacing: 4px; text-align: center; }
-/* 점선: 지름 3.5 점, 8 간격 */
 .dots { flex-shrink: 0; height: 3.5px; margin: 0; border: 0; background: radial-gradient(circle closest-side, #27312b 96%, #0000) 0 0 / 8px 3.5px repeat-x; }
 .photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
 .photo:focus-within { outline: 2px solid #2f7d50; outline-offset: 2px; }
-/* 사진을 넣은 뒤: 끌어서 옮기고 두 손가락·휠로 확대 (자리 계산은 photo-frame.ts) */
 .adjust { touch-action: none; cursor: grab; user-select: none; }
 .frame { position: absolute; }
 .frame img { object-fit: cover; }

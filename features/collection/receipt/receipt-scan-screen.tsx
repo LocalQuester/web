@@ -18,14 +18,12 @@ import styles from './receipt-scan-screen.module.css';
 
 const ASSETS = '/figma/collection/scan';
 
-// 영수증 글자는 작아서 최대한 높은 화질을 요청한다(안 되면 가능한 만큼)
 const CAMERA_CONSTRAINTS: MediaTrackConstraints = {
   facingMode: { ideal: 'environment' },
   width: { ideal: 2560 },
   height: { ideal: 1440 },
 };
 
-// 스캔 중 사진 위에서 톡톡 튀는 흰 점들. 자리·크기·박자는 번호로 정해서 서버와 화면이 같다
 const DOTS = Array.from({ length: 30 }, (_, i) => ({
   '--x': `${((i * 61.8034) % 100).toFixed(1)}%`,
   '--y': `${((i * 75.4877) % 100).toFixed(1)}%`,
@@ -34,8 +32,6 @@ const DOTS = Array.from({ length: 30 }, (_, i) => ({
   '--duration': `${0.9 + (i % 3) * 0.25}s`,
 }) as CSSProperties);
 
-// capture: 촬영(2단계) / scanning: 스캔 중(3단계) / done·failed: 결과
-/** 화면의 영수증과 같은 글꼴로 PNG 파일을 만든다 */
 async function renderReceiptFile(receipt: ReceiptInfo, photo: string | null, frame: PhotoFrame, paper: HTMLElement | null) {
   const font = paper ? getComputedStyle(paper).fontFamily : 'monospace';
   return new File([await renderReceiptPng(receipt, photo, frame, font)], `localquester-receipt-${Date.now()}.png`, { type: 'image/png' });
@@ -49,14 +45,11 @@ export function ReceiptScanScreen() {
   const [phase, setPhase] = useState<Phase>('capture');
   const [camera, setCamera] = useState<Camera>('starting');
   const [image, setImage] = useState<ReceiptImage | null>(null);
-  // 성공해서 새로 받은 스탬프 ID (스탬프 화면에서 강조)와 영수증 내용
   const [newStampId, setNewStampId] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<ReceiptInfo | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
-  // 실패 이유별 문구: 중복·지역 외는 따로 알려 주고, 나머지는 공통 문구
   const [failMessage, setFailMessage] = useState('');
-  // 완료 화면: 사진 칸에 넣은 사진과 그 배치, 저장·공유할 영수증 그림(미리 만들어 둔다)
   const [photo, setPhoto] = useState<string | null>(null);
   const [frame, setFrame] = useState<PhotoFrame>(INITIAL_FRAME);
   const [prepared, setPrepared] = useState<{ photo: string | null; frame: PhotoFrame; file: File } | null>(null);
@@ -67,7 +60,6 @@ export function ReceiptScanScreen() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // 촬영 단계에서만 카메라를 켠다. 다른 단계로 가거나 화면을 떠나면 끈다
   useEffect(() => {
     if (phase !== 'capture') return;
     let stream: MediaStream | null = null;
@@ -92,11 +84,9 @@ export function ReceiptScanScreen() {
     };
   }, [phase]);
 
-  // 새 사진으로 바뀌거나 화면을 떠나면 이전 사진의 임시 주소를 정리한다
   useEffect(() => () => { if (image) URL.revokeObjectURL(image.url); }, [image]);
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
 
-  // 공유 창은 버튼을 누른 직후에 열어야 하는 브라우저(Safari)가 있어서, 영수증 그림을 미리 만들어 둔다 (사진을 움직이는 동안은 기다린다)
   useEffect(() => {
     if (!receipt) return;
     let cancelled = false;
@@ -106,17 +96,14 @@ export function ReceiptScanScreen() {
     return () => { cancelled = true; clearTimeout(timer); };
   }, [receipt, photo, frame]);
 
-  // 스캔: 사진을 서버로 보낸다
   useEffect(() => {
     if (phase !== 'scanning' || !image) return;
     const controller = new AbortController();
-    // 개발용 가짜 응답 종류 (?mock=fail|region|duplicate)
     const mock = new URLSearchParams(window.location.search).get('mock');
     const region = receiptRegionParam();
     scanReceipt(image.blob, { signal: controller.signal, mock, region })
       .then(result => {
         if (result.ok) {
-          // 스캔 성공 = 스탬프 하나 찍기
           addStamp(result.stamp);
           setNewStampId(result.stamp.id);
           setReceipt(result);
@@ -161,7 +148,6 @@ export function ReceiptScanScreen() {
 
   async function pickFile(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
-    // 같은 사진을 다시 골라도 change가 일어나도록 비운다
     event.target.value = '';
     if (!file || busy) return;
     setBusy(true);
@@ -174,7 +160,6 @@ export function ReceiptScanScreen() {
     }
   }
 
-  /** 이미지 저장 / 공유하기. 그림은 이 기기 안에서만 만들고, 서버로 보내지 않는다 */
   async function exportReceipt(kind: 'save' | 'share') {
     if (!receipt || exporting) return;
     setExporting(true);
@@ -193,7 +178,6 @@ export function ReceiptScanScreen() {
   const fullScreen = phase === 'capture' || phase === 'scanning';
 
   return <div className={`mobile-shell ${styles.screen} ${fullScreen ? styles.fullScreen : ''}`}>
-    {/* Figma: 수집-영수증 촬영 627:1909 / 스캔 중 806:1710 / 완료 806:1632 / 실패 670:1444 */}
     {phase === 'capture' && <video ref={videoRef} className={styles.camera} playsInline muted />}
     {phase === 'scanning' && image && <Image className={styles.camera} src={image.url} alt="" fill unoptimized />}
 
@@ -205,13 +189,11 @@ export function ReceiptScanScreen() {
     </header>
 
     {fullScreen && <div className={styles.frame}>
-      {/* 모서리 가이드: 영수증을 이 안에 맞춰 찍는다 */}
       <span className={`${styles.corner} ${styles.topLeft}`} aria-hidden="true"><Image src={`${ASSETS}/corner-left.svg`} alt="" width={36} height={33.7447} unoptimized /></span>
       <span className={`${styles.corner} ${styles.topRight}`} aria-hidden="true"><Image src={`${ASSETS}/corner-right.svg`} alt="" width={36} height={33.7447} unoptimized /></span>
       <span className={`${styles.corner} ${styles.bottomLeft}`} aria-hidden="true"><Image src={`${ASSETS}/corner-left.svg`} alt="" width={36} height={33.7447} unoptimized /></span>
       <span className={`${styles.corner} ${styles.bottomRight}`} aria-hidden="true"><Image src={`${ASSETS}/corner-right.svg`} alt="" width={36} height={33.7447} unoptimized /></span>
 
-      {/* 스캔 중: OCR이 글자를 찾는 듯 여러 군데서 점이 톡톡 튄다 */}
       {phase === 'scanning' && <div className={styles.dots} aria-hidden="true">
         {DOTS.map((style, index) => <span key={index} className={styles.dot} style={style} />)}
       </div>}
