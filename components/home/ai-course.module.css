@@ -28,27 +28,11 @@
 .slotTitle { color: #286341; font-size: 13px; }
 .itinerary .mealDetails { margin-top: 8px; color: #496452; }
 .page a { color: #235c3b; }
-
 .preferenceField > span { padding-inline-start: 10px; line-height: 18px; }
 .preferenceField textarea { height: 70px; }
-
-.singleDate {
-  position: relative;
-  display: block;
-}
-
-.singleDate > span {
-  position: absolute;
-  inset-inline-start: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.singleDate input:invalid:not(:focus)::-webkit-datetime-edit {
-  opacity: 0;
-}
-
-.singleDate:focus-within > span {
-  display: none;
-}
+.singleDate { position: relative; display: block; }
+.preferenceField > .singleDate { padding-inline-start: 0; width: 100%; min-width: 0; box-sizing: border-box; }
+.singleDate input { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
+.singleDate > span { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.singleDate input:invalid:not(:focus)::-webkit-datetime-edit { opacity: 0; }
+.singleDate:focus-within > span { display: none; }
