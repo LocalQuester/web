@@ -31,3 +31,24 @@
 
 .preferenceField > span { padding-inline-start: 10px; line-height: 18px; }
 .preferenceField textarea { height: 70px; }
+
+.singleDate {
+  position: relative;
+  display: block;
+}
+
+.singleDate > span {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.singleDate input:invalid:not(:focus)::-webkit-datetime-edit {
+  opacity: 0;
+}
+
+.singleDate:focus-within > span {
+  display: none;
+}

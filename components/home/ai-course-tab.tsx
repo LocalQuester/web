@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import {
   maxPreferenceLength,
-  latestTripEnd,
   readRecommendedCourse,
-  tripNights,
   type RecommendedCourse,
 } from '../../lib/course-recommendation';
 import { CtaButton } from '../ui/cta-button';
@@ -34,21 +32,13 @@ export function AiCourseTab({ preview }: { preview: boolean }) {
   const [customCompany, setCustomCompany] = useState('');
   const [transport, setTransport] = useState('자차');
   const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [datesOpen, setDatesOpen] = useState(false);
   const [budget, setBudget] = useState('1인 7만원');
   const [recommendation, setRecommendation] = useState<Recommendation>({ status: 'idle' });
   const loading = recommendation.status === 'loading';
   const party = (company === 'custom' ? customCompany : company).trim();
   const people = company === '혼자' ? 1 : Number(headcount);
-  const nights = tripNights(startDate, endDate);
   const canSubmit = Boolean(purpose.trim() && departure.trim() && departureTime && arrivalTime && party)
-    && Number.isSafeInteger(people) && people >= (company === '혼자' ? 1 : 2) && nights !== null;
-
-  function changeStartDate(date: string) {
-    setStartDate(date);
-    if (tripNights(date, endDate) === null) setEndDate(date);
-  }
+    && Number.isSafeInteger(people) && people >= (company === '혼자' ? 1 : 2) && Boolean(startDate) && arrivalTime > departureTime;
 
   async function requestCourse(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -71,9 +61,9 @@ export function AiCourseTab({ preview }: { preview: boolean }) {
           transport,
           budget,
           budgetBasis: 'per_day',
-          nights,
+          nights: 0,
           startDate,
-          endDate,
+          endDate: startDate,
         }),
       });
       if (response.status === 401) {
@@ -141,37 +131,14 @@ export function AiCourseTab({ preview }: { preview: boolean }) {
               disabled={loading}
             />
           </label>
-          <div className={styles.preferenceField}>
-            <span id="trip-dates-label">여행 기간</span>
-            <button
-              type="button"
-              id="trip-dates-toggle"
-              className={styles.tripDateToggle}
-              aria-labelledby="trip-dates-label trip-dates-toggle"
-              aria-expanded={datesOpen}
-              aria-controls="trip-date-fields"
-              onClick={() => setDatesOpen(open => !open)}
-            >
-              {nights === null ? '달력에서 선택' : `${startDate.slice(5)} ~ ${endDate.slice(5)} · ${nights ? `${nights}박 ${nights + 1}일` : '당일'}`}
-            </button>
-          </div>
-          <fieldset id="trip-date-fields" hidden={!datesOpen} className={`${styles.tripDates} ${styles.fullPreference}`}>
-            <legend>여행 날짜 선택</legend>
-            <div className={styles.tripDateFields}>
-              <label className={styles.preferenceField}>
-                <span>시작일</span>
-                <input type="date" value={startDate} onChange={(e) => changeStartDate(e.target.value)} required disabled={loading} />
-              </label>
-              <label className={styles.preferenceField}>
-                <span>종료일</span>
-                <input type="date" value={endDate} min={startDate || undefined} max={latestTripEnd(startDate)}
-                  onChange={(e) => setEndDate(e.target.value)} required disabled={loading || !startDate} />
-              </label>
-            </div>
-            <p className={styles.tripDateHint}>
-              최대 7일 · {nights === null ? '시작일과 종료일을 선택해 주세요.' : nights === 0 ? '당일치기' : `${nights}박 ${nights + 1}일`}
-            </p>
-          </fieldset>
+          <label className={styles.preferenceField}>
+            <span>여행 날짜</span>
+            <span className={styles.singleDate}>
+              <input type="date" value={startDate} onChange={event => setStartDate(event.target.value)}
+                required disabled={loading} />
+              {!startDate && <span aria-hidden="true">달력에서 선택</span>}
+            </span>
+          </label>
           <label className={styles.preferenceField}>
             <span>출발 시간</span>
             <input
