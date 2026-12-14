@@ -1,3 +1,4 @@
 .content { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 51px; padding: 36px 31px 0 30px; color: #000; }
 .title { margin: 0 0 24px; font-size: 20px; font-weight: 600; line-height: normal; }
 .line { margin: 0; font-size: 15px; font-weight: 300; line-height: normal; word-break: keep-all; }
+.source { margin: auto 0 24px; color: #3d5447; font-size: 13px; font-weight: 400; text-decoration: underline; }

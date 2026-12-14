@@ -50,6 +50,9 @@ export function ArHelpScreen() {
         <h2 className={styles.title}>{section.title}</h2>
         {section.lines.map(line => <p key={line} className={styles.line}>{line}</p>)}
       </section>)}
+      <a className={styles.source} href="https://github.com/LocalQuester/web" target="_blank" rel="noreferrer">
+        오픈소스 라이선스(AGPL-3.0) · 소스 코드 보기
+      </a>
     </div>
   </main>;
 }
