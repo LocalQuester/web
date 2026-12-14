@@ -152,7 +152,7 @@ export function AiCourseTab({ preview }: { preview: boolean }) {
               aria-controls="trip-date-fields"
               onClick={() => setDatesOpen(open => !open)}
             >
-              {nights === null ? '달력에서 선택' : `${startDate.slice(5)} ~ ${endDate.slice(5)}`}
+              {nights === null ? '달력에서 선택' : `${startDate.slice(5)} ~ ${endDate.slice(5)} · ${nights ? `${nights}박 ${nights + 1}일` : '당일'}`}
             </button>
           </div>
           <fieldset id="trip-date-fields" hidden={!datesOpen} className={`${styles.tripDates} ${styles.fullPreference}`}>
