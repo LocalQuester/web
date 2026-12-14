@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { directionAtPoint, orientationLookingAt, projectDirection, rotationFromOrientation } from '../features/ar/guestbook/orientation.ts';
+import { directionAtPoint, directionVector, orientationLookingAt, projectPoint, rotationFromOrientation } from '../features/ar/guestbook/orientation.ts';
 
 const view = { width: 354, height: 676, verticalFov: 63 };
 const near = (actual, expected, tolerance = 0.01) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} ≈ ${expected}`);
+const projectDirection = (rotation, direction, viewport) => projectPoint(rotation, directionVector(direction), viewport);
 
 test('북쪽을 보고 세운 폰에서는 북쪽 수평선 방향이 화면 가운데에 보인다', () => {
   const rotation = rotationFromOrientation({ alpha: 0, beta: 90, gamma: 0 });
@@ -34,7 +35,6 @@ test('화면 점 → 방향 → 화면 점으로 되돌리면 같은 위치가 �
 });
 
 test('화면이 가로로 돌아가도 같은 방향을 보면 같은 메시지가 가운데에 보인다', () => {
-  // 폰을 왼쪽으로 눕히면(screen 90°) 센서 gamma가 바뀌지만 화면 기준 방향은 보정된다
   const rotation = rotationFromOrientation({ alpha: 0, beta: 0, gamma: -90 }, 90);
   const direction = directionAtPoint(rotation, { x: view.width / 2, y: view.height / 2 }, view);
   near(direction.pitch, 0, 0.5);
@@ -48,7 +48,6 @@ test('정면을 맞추면 그 순간 카메라가 보던 방향 앞쪽에 메시
   const center = projectPoint(rotation, frame.center, view);
   near(center.x, view.width / 2, 0.5);
   near(center.depth, CLOUD_DISTANCE * Math.cos(5 * Math.PI / 180), 0.01);
-  // 중심 앞쪽(사용자 쪽, angle 0) 메시지는 뒤쪽(angle 180) 메시지보다 가깝다
   const front = projectPoint(rotation, cloudPoint({ angle: 0, radius: 1, height: 0 }, frame), view);
   const back = projectPoint(rotation, cloudPoint({ angle: 180, radius: 1, height: 0 }, frame), view);
   assert.ok(front.depth < back.depth);
@@ -85,7 +84,6 @@ test('탭한 화면 위치에 메시지를 놓으면 그 시점의 구름에서 
     near(shown.x, tap.x, 0.5);
     near(shown.y, tap.y, 0.5);
   }
-  // 뒤쪽을 탭하면 놓을 수 없다
   assert.equal(cloudPositionAt([-frame.forward[0], -frame.forward[1], 0], frame), null);
 });
 
@@ -112,6 +110,5 @@ test('말풍선이 절반 넘게 겹치면 위아래로 밀어내고, 고정된 
       assert.ok(ratio <= MAX_OVERLAP + 0.02, `${boxes[i].id}-${boxes[j].id}: ${ratio}`);
     }
   }
-  // 안 겹치는 말풍선은 그대로
   assert.equal(declutter([{ id: 'a', x: 0, y: 0, width: 50, height: 20, depth: 5 }, { id: 'b', x: 200, y: 0, width: 50, height: 20, depth: 5 }]).get('a'), 0);
 });
