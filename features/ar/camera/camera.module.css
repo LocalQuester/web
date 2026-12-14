@@ -1,0 +1,313 @@
+.root {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: #27312b;
+  font-family: Pretendard, system-ui, "Noto Sans KR", sans-serif;
+  font-synthesis: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.root button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.root button:disabled { opacity: .5; cursor: not-allowed; }
+.root img { display: block; }
+
+.preview, .canvas, .surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.preview { object-fit: cover; background: #000; }
+.canvas { display: none; pointer-events: none; }
+.gyro .canvas { display: block; }
+.surface { touch-action: none; }
+
+.ar { background: transparent; }
+.ar .preview { display: none; }
+
+.status {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 57px);
+  left: 50%;
+  max-width: calc(100% - 28px);
+  width: max-content;
+  transform: translateX(-50%);
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(23, 32, 27, .6);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: none;
+}
+.status:empty { display: none; }
+
+.top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 21px);
+  left: 0;
+  right: 0;
+  height: 24px;
+}
+
+.modeToggle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100px;
+  height: 24px;
+  display: flex;
+  transform: translateX(-50%);
+  border-radius: 25px;
+  background: #d9d9d9;
+}
+.modeKnob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 49px;
+  height: 22px;
+  border-radius: 25px;
+  background: #fff;
+  transition: transform .18s ease;
+}
+.modeToggle[data-mode="photo"] .modeKnob { transform: translateX(49px); }
+.root .modeToggle button {
+  position: relative;
+  width: 50px;
+  height: 24px;
+  color: #17201b;
+  font-size: 10px;
+  line-height: 24px;
+  text-align: center;
+}
+.root .modeToggle button:first-of-type { padding-left: 1px; }
+
+.close {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+}
+.closeHalf {
+  position: absolute;
+  top: 15px;
+  width: 7px;
+  height: 14px;
+}
+.left { left: 15px; transform: scaleX(-1); }
+.right { left: 22px; }
+.closeHalf img {
+  position: absolute;
+  top: -0.8167px;
+  left: -0.8167px;
+}
+
+.bottom {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 55px);
+  left: 0;
+  right: 0;
+  height: 64px;
+}
+.gallery {
+  position: absolute;
+  top: 12.392px;
+  left: calc(50% - 140px);
+  width: 39.216px;
+  height: 39.216px;
+}
+.shutter {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translateX(-50%);
+}
+.shutter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: #e5484d;
+  transform: translate(-50%, -50%);
+  transition: width .15s, height .15s, border-radius .15s;
+}
+.modeVideo .shutter::after { width: 16px; height: 16px; }
+.recording .shutter::after { width: 18px; height: 18px; border-radius: 4px; }
+
+.captureSheet {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(23, 32, 27, .55);
+}
+.captureCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(100%, 380px);
+  max-height: 100%;
+  padding: 14px;
+  border-radius: 24px;
+  background: #fff;
+}
+.capturePreview {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f2f4f2;
+}
+.capturePreview img, .capturePreview video {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+.captureActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 8px;
+}
+.root .captureActions button {
+  min-height: 46px;
+  border-radius: 14px;
+  background: #2f7d50;
+  color: #fff;
+  font-weight: 700;
+}
+.root .captureActions .secondary {
+  border: 1px solid #d5e4da;
+  background: #fff;
+  color: #2f7d50;
+}
+
+.cutoutSheet {
+  position: fixed;
+  z-index: 6;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);
+  background: #fff;
+  color: #27312b;
+}
+.cutoutHeader {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  margin: 0 -16px 12px;
+}
+.cutoutHeader h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.cutoutBack {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.cutoutStage {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  min-height: 0;
+}
+.cutoutCard { line-height: 0; }
+.cutoutCard canvas {
+  display: block;
+  touch-action: none;
+}
+.cutoutGuide {
+  flex: none;
+  padding: 22px 0 0;
+  text-align: center;
+}
+.cutoutTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.cutoutHint {
+  margin: 12px 0 0;
+  color: #6b7c72;
+  font-size: 14px;
+}
+.cutoutChips {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 53px;
+  margin: 24px 0 28px;
+}
+.root .cutoutChips button { display: grid; }
+.root .cutoutChips button:disabled { opacity: .4; cursor: default; }
+.root .cutoutCta {
+  flex: none;
+  width: 100%;
+  height: 64px;
+  border-radius: 16px;
+  background: #2f7d50;
+  color: #f7faf8;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.processing {
+  position: fixed;
+  z-index: 7;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, .3);
+  color: #27312b;
+  font-weight: 600;
+  font-size: 14px;
+  touch-action: none;
+}
+.processing p { margin: 0; padding: 0 24px; text-align: center; white-space: pre-line; }
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(47, 125, 80, .25);
+  border-top-color: #2f7d50;
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
