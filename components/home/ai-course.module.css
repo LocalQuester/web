@@ -1,0 +1,33 @@
+.page { color: #273b30; }
+.aiCard, .aiResult { margin-top: 15px; border-radius: 24px; padding: 21px 19px; }
+.aiCard { margin: 0; padding: 17px 18px 18px; border-radius: 12px; border: 1px solid #0003; }
+.aiCard h2, .resultHeader h2 { margin: 0 0 16px; font-size: 21px; letter-spacing: -.035em; }
+.preferences, .tripDateFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 10px; }
+.preferences { margin-top: 14px; }
+.fullPreference { grid-column: 1 / -1; }
+.preferenceField { display: grid; align-content: start; gap: 5px; min-width: 0; font-size: 13px; font-weight: 650; }
+.preferenceField :is(input, select, textarea, button) { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid #0003; border-radius: 12px; background-color: #fbfdfc; color: #24392c; font: inherit; font-size: 15px; font-weight: 450; }
+.preferenceField select { appearance: none; padding-right: 31px; background-image: linear-gradient(45deg, transparent 50%, #42674f 50%),linear-gradient(135deg, #42674f 50%, transparent 50%); background-position: calc(100% - 16px) center,calc(100% - 12px) center; background-size: 4px 4px; background-repeat: no-repeat; }
+.preferenceField :focus-visible { outline: 2px solid #2f7d50; outline-offset: 1px; }
+.purposeInput { min-height: 70px; resize: vertical; }
+.tripDateToggle { cursor: pointer; text-align: left; }
+.tripDates { min-width: 0; margin: 0; padding: 12px; border: 0; border-radius: 14px; background: #eaf5ee; }
+.tripDates legend { font-size: 13px; font-weight: 650; }
+.tripDateHint, .resultStatus, .resultError { font-size: 14px; line-height: 1.55; }
+.tripDateHint { margin: 8px 0 0; }
+.aiCta { margin-top: 15px; }
+.aiResult { background: #eaf5ee; }
+.resultStatus, .resultError p { margin: 0; }
+.courseRegion { margin: 0 0 12px; color: #1f5a3a; font-size: 24px; }
+.courseDay { background: white; border-radius: 16px; padding: 14px; margin-top: 10px; }
+.courseDay h4, .courseDay h5 { margin: 0; }
+.itinerary { padding: 0; margin: 0; list-style: none; }
+.itinerary li { display: grid; grid-template-columns: 38px 1fr; gap: 7px; padding: 10px 0; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.itinerary li + li { border-top: 1px solid #e4ece7; }
+.itinerary p { margin: 0; }
+.slotTitle { color: #286341; font-size: 13px; }
+.itinerary .mealDetails { margin-top: 8px; color: #496452; }
+.page a { color: #235c3b; }
+
+.preferenceField > span { padding-inline-start: 10px; line-height: 18px; }
+.preferenceField textarea { height: 70px; }

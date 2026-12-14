@@ -1,53 +1,64 @@
-import { CtaButton } from '../ui/cta-button';
-import styles from './home-screen.module.css';
+import { useState } from 'react';
+import benefits from './tour-benefits.json';
+import styles from './main-tab.module.css';
 
-type TabProps = {
-  onAction: (message: string) => void;
-};
+const assets = '/figma/home/main';
+const tourSite = 'https://korean.visitkorea.or.kr/dgtourcard';
+const filters = [
+  ['주간 TOP10', '인기'], ['즐거운 체험', '체험'],
+  ['다양한 볼거리', '관람'], ['숙박 고민 끝!', '숙박'], ['식도락 여행', '음식'], ['특산물을 찾아서', '쇼핑'],
+];
+export function MainTab({ name, previewRecords = false, onRecommend }: { name: string; previewRecords?: boolean; onRecommend: () => void }) {
+  const [filter, setFilter] = useState('인기');
+  const cards = benefits.filter(card => {
+    if (filter === '인기') return card.weeklyRank !== null;
+    return card.category === filter;
+  });
 
-export function MainTab({ onAction }: TabProps) {
   return (
-    <section id="home-main-panel" role="tabpanel" aria-label="MAIN">
-      <div className={styles.hero}>
-        <h1>인구 소멸 지역 여행,<br />포근하게 시작해요</h1>
-        <p className={styles.heroDescription}>
-          지역 상점/체험 할인, 로컬 미션, AI 추천 루트를 한 번에 관리합니다.
-        </p>
-        <div className={styles.guide}>
-          <div className={styles.guideFace} aria-hidden="true">
-            <span className={styles.smile} />
-          </div>
-          <div className={styles.guideCopy}>
-            <strong>도토리 가이드</strong>
-            <p>&quot;힐링 목적이면 강변 산책 루트가 딱!&quot;</p>
-          </div>
+    <div className={styles.main}>
+      <div className={styles.records} aria-label="여행 기록 목록" tabIndex={previewRecords ? 0 : undefined}>
+        {(previewRecords ? [true, false] : [false]).map((trip, index) => (
+      <section key={index} className={styles.story} aria-label={trip ? "양구 여행 기록" : "여행 기록"}>
+        <h1>{name}님의<span>{trip ? <>사과 향 가득<br />양구 여행</> : <>여행을<br />채워주세요.</>}</span></h1>
+        <p className={styles.distance}>총 이동 {trip ? <strong>74.8</strong> : '-'} km</p>
+        <p className={styles.intro}>{trip ? <>한반도섬을 포함해 총 7곳을 방문하셨네요!<br />지역 특산품 구매에 가장 많은 비용을 사용했어요.</> : <>첫 방문 코스와 영수증으로 남긴 소비 기록이 모여<br />나만의 여행 이야기가 완성돼요.</>}</p>
+        <div className={styles.stats}>
+          <article><h2>방문 코스</h2><img src={assets + '/route.svg'} alt="" width="110" height="82" /><p>{trip ? '7곳' : '- 곳'}</p></article>
+          <article><h2>소비 기록</h2><img src={assets + '/spending.svg'} alt="" width="105" height="72" /><p>{trip ? '5건' : '- 건'}</p></article>
         </div>
+      </section>
+        ))}
       </div>
-
-      <div className={styles.mainCta}>
-        <CtaButton onClick={() => onAction('혜택 지도 화면은 다음 단계에서 연결할 예정이에요.')}>
-          지도에서 혜택 보기
-        </CtaButton>
-      </div>
-
-      <div className={styles.infoCards}>
-        <button
-          type="button"
-          className={styles.infoCard}
-          onClick={() => onAction('연계 관광 화면은 다음 단계에서 연결할 예정이에요.')}
-        >
-          <strong>연계 관광</strong>
-          <span>인근 3개 시/군 묶음 코스<br />체류 시간 +46%</span>
-        </button>
-        <button
-          type="button"
-          className={styles.infoCard}
-          onClick={() => onAction('오늘의 미션 기능은 준비 중이에요.')}
-        >
-          <strong>오늘의 미션</strong>
-          <span>NFC 1회 + 스탬프 2개<br />달성 시 스킨 지급</span>
-        </button>
-      </div>
-    </section>
+      <section aria-label="지역 여행 혜택">
+        <h2 className={styles.sectionTitle}>지금 주목할 로컬 PICK</h2>
+        <div className={styles.filters} role="group" aria-label="혜택 카테고리">
+          {filters.map(([label, value]) => (
+            <button key={value} type="button" className={styles.badge} aria-pressed={filter === value}
+              onClick={() => setFilter(value)}>{label}</button>
+          ))}
+        </div>
+        <div key={filter} className={styles.gallery} role="region" aria-label="지역별 할인 혜택, 좌우로 넘기기" tabIndex={cards.length ? 0 : -1}>
+          {cards.map(({ id, region, name, offer, photo }) => (
+            <a key={id} className={styles.benefitCard} href={tourSite + '/biz/mbrb/mbrbPtcl.do?mbrbId=' + id}>
+              <img src={tourSite + '/upload/mbrb/' + photo} alt="" loading="lazy" width="128" height="177"
+                onError={(event) => { event.currentTarget.hidden = true; }} />
+              <span className={styles.caption}>
+                <small>{region}</small>
+                <strong>{name}</strong>
+                <span>{offer}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+      <section><h2 className={styles.sectionTitle}>이런 곳은 어때요?</h2>
+      <button className={styles.recommend} onClick={onRecommend} type="button">
+        <strong>AI 코스 추천</strong>
+        <span>어떤 여행을 원하세요?<br />취향에 맞는 곳을 추천해 드려요</span>
+        <i><img src={assets + '/arrow.svg'} width="16" height="16" alt="" /></i>
+      </button>
+      </section>
+    </div>
   );
 }

@@ -1,0 +1,173 @@
+[
+  {
+    "category": "체험",
+    "region": "강원 평창",
+    "name": "발왕산 관광케이블카",
+    "offer": "케이블카 탑승권 30% 할인",
+    "id": "799761cb-a73a-4642-8994-45549b4f0bcc",
+    "photo": "08/a4/4d/a3/15/08431045-a40f-4d8a-a313-15295bd7b1ac.JPG",
+    "weeklyRank": 1
+  },
+  {
+    "category": "관람",
+    "region": "충북 영동",
+    "name": "레인보우힐링센터",
+    "offer": "입장요금 7,000원 (3,000원 할인)",
+    "id": "3de7d937-1812-11ef-b16c-0242ac130002",
+    "photo": "2e/d4/44/af/1a/2ebce07d-d452-4445-af6d-1ac0bb97496f.jpg",
+    "weeklyRank": 2
+  },
+  {
+    "category": "관람",
+    "region": "충북 영동",
+    "name": "영동와인터널",
+    "offer": "입장요금 2,000원 할인",
+    "id": "3dda2b70-1812-11ef-b16c-0242ac130002",
+    "photo": "76/10/40/89/c4/76d29dfd-1079-405b-8955-c4a007776be1.jpg",
+    "weeklyRank": 3
+  },
+  {
+    "category": "관람",
+    "region": "충북 제천",
+    "name": "의림지 역사박물관",
+    "offer": "대인 무료입장",
+    "id": "8fa6f77f-b725-4409-a412-b1fb75814354",
+    "photo": "5a/64/48/aa/88/5a368e11-64a6-4841-aacf-8893714a519a.bmp",
+    "weeklyRank": 4
+  },
+  {
+    "category": "체험",
+    "region": "경북 울진",
+    "name": "호텔덕구온천",
+    "offer": "온천장, 스파월드 할인",
+    "id": "1cd782ae-f825-45b2-8454-39162b1b2c74",
+    "photo": "2026/04/24/1cd782ae-f825-45b2-8454-39162b1b2c74/e0e3ef93-b3f4-47e0-b629-3103fa19c2cc_1777009046878",
+    "weeklyRank": 5
+  },
+  {
+    "category": "체험",
+    "region": "강원 정선",
+    "name": "가리왕산케이블카",
+    "offer": "가리왕산 케이블카",
+    "id": "4d48c462-ed46-11ed-8f10-0242ac130002",
+    "photo": "b1/b9/43/98/ef/b1314a6b-b9c0-433d-98aa-ef46a7c600f6.jpg",
+    "weeklyRank": 6
+  },
+  {
+    "category": "체험",
+    "region": "충북 제천",
+    "name": "청풍호반 케이블카",
+    "offer": "탑승료 2,000원 할인",
+    "id": "ba44e71b-db1b-402d-a5a0-c4011786e902",
+    "photo": "12/91/46/9e/24/122b47ac-9181-4638-9e67-249e632712e2.jpg",
+    "weeklyRank": 7
+  },
+  {
+    "category": "관람",
+    "region": "경북 안동",
+    "name": "하회마을",
+    "offer": "관람료 20% 할인",
+    "id": "4cc36b22-180a-11ef-b16c-0242ac130002",
+    "photo": "e9/dc/47/80/7f/e987bed9-dccb-47fb-8014-7f884eef6065.jpg",
+    "weeklyRank": 8
+  },
+  {
+    "category": "체험",
+    "region": "충남 보령",
+    "name": "대천해수욕장 스카이바이크",
+    "offer": "2~4인 탑승료 4,000~8,000원 할인",
+    "id": "efcf69ff-c18e-4685-81a1-9bd7053f3511",
+    "photo": "2026/04/21/efcf69ff-c18e-4685-81a1-9bd7053f3511/701431fd-6985-4905-9b52-84e193bcac0c_1776773455880",
+    "weeklyRank": 9
+  },
+  {
+    "category": "관람",
+    "region": "충북 단양",
+    "name": "다누리 아쿠아리움",
+    "offer": "입장료 50% 할인",
+    "id": "53a5bca7-ed46-11ed-8f10-0242ac130002",
+    "photo": "ed/83/4a/a2/37/ed4dbd8d-834f-4a03-a25d-37e28f3ea469.JPG",
+    "weeklyRank": 10
+  },
+  {
+    "category": "숙박",
+    "region": "경기 연천",
+    "name": "한탄강 관광지",
+    "offer": "숙박료 20% 할인",
+    "id": "a2d6d73f-1e90-425c-a061-09c06d85d43b",
+    "photo": "f8/35/49/8f/9d/f8f1b4a6-35e2-49e6-8ffd-9d700b319752.jpg",
+    "weeklyRank": null
+  },
+  {
+    "category": "숙박",
+    "region": "경기 연천",
+    "name": "재인폭포 오토캠핑장",
+    "offer": "숙박료 20% 할인",
+    "id": "4bb930d6-5975-4b99-9518-f7979ddb5a66",
+    "photo": "6a/71/4f/82/8b/6ad34544-717c-4fcf-8242-8b8cb241a1bf.jpg",
+    "weeklyRank": null
+  },
+  {
+    "category": "숙박",
+    "region": "충북 옥천",
+    "name": "전통문화체험관",
+    "offer": "한옥숙박 환급 · 음식체험 감면",
+    "id": "10ac8103-454e-46f7-814f-5358b7451747",
+    "photo": "38/05/45/8b/d8/38cf8fce-05c7-458c-8bcd-d8b8858f3297.JPG",
+    "weeklyRank": null
+  },
+  {
+    "category": "음식",
+    "region": "충북 제천",
+    "name": "부성당",
+    "offer": "음료·수제베이커리 제품 5% 할인",
+    "id": "18889139-ac3b-410c-9622-afeaa2c3db93",
+    "photo": "1f/24/44/89/e7/1f5bf4d4-246b-4413-89b0-e7ddadacf2ef.jpg",
+    "weeklyRank": null
+  },
+  {
+    "category": "음식",
+    "region": "장흥군",
+    "name": "오차현",
+    "offer": "5% 할인",
+    "id": "b1d8c83b-180f-11ef-b16c-0242ac130002",
+    "photo": "1b/92/4b/9a/bf/1b393ee9-9221-4bb8-9a2b-bfaed157e1b3.jpg",
+    "weeklyRank": null
+  },
+  {
+    "category": "음식",
+    "region": "충북 제천",
+    "name": "약선재",
+    "offer": "결제금액 10% 할인",
+    "id": "36f262f3-6dd9-4e5b-88ee-a5d011d00955",
+    "photo": "bf/60/4a/87/c1/bf01cf8d-60eb-4abe-87d5-c13d87bda5ae.jpg",
+    "weeklyRank": null
+  },
+  {
+    "category": "쇼핑",
+    "region": "경남 거창",
+    "name": "거창푸드종합센터",
+    "offer": "대상 품목 1만원당 1,000원 할인",
+    "id": "53867c9d-ed46-11ed-8f10-0242ac130002",
+    "photo": "7c/8c/44/8b/1b/7cc6397b-8cc2-44bf-8b1e-1bd3a28bc56c.jpg",
+    "weeklyRank": null
+  },
+  {
+    "category": "쇼핑",
+    "region": "충북 영동",
+    "name": "영동와인터널 와인판매장",
+    "offer": "영동와인 구매 시 1,000원 할인",
+    "id": "cd5d2b57-ddaa-4652-9844-f3f6f16bec64",
+    "photo": "2026/10/21/cd5d2b57-ddaa-4652-9844-f3f6f16bec64/33984690-0b26-4a25-85f3-b549f7aac3dd_1792541955381",
+    "weeklyRank": null
+  },
+  {
+    "category": "쇼핑",
+    "region": "경남 함양",
+    "name": "솔송주 문화관",
+    "offer": "5만원 이상 구매 시 지정 도자기 잔 2개 제공 (1인 1회)",
+    "id": "765b5485-552d-451b-8a14-004ae58bd240",
+    "photo": "2026/04/14/765b5485-552d-451b-8a14-004ae58bd240/9a257205-7768-4295-a4e4-8685151e2d03_1776147176638",
+    "weeklyRank": null
+  }
+]

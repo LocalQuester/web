@@ -12,5 +12,6 @@ export default async function Home() {
     headers: { authorization: `Bearer ${token}` }, cache: 'no-store',
   }).catch(() => null);
   if (!result?.ok) redirect('/login');
-  return <HomeScreen />;
+  const { user } = await result.json();
+  return <HomeScreen displayName={user?.nickname || user?.displayName} />;
 }

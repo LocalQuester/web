@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
       body: JSON.stringify(preferences),
       cache: 'no-store',
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(35000)]),
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(65000)]),
     });
 
     if (response.status === 401) return errorResponse(401, 'unauthorized');
@@ -43,9 +43,11 @@ export async function POST(request: Request) {
     if (!response.ok) return errorResponse(502, 'recommendation_failed');
 
     const course = readRecommendedCourse(await response.json());
-    if (!course) return errorResponse(502, 'recommendation_failed');
+    if (!course || course.days.length !== (preferences.nights ?? 0) + 1) {
+      return errorResponse(502, 'recommendation_failed');
+    }
 
-    return Response.json({ course }, { headers: responseHeaders });
+    return Response.json({ course: { ...course.days[0], ...course } }, { headers: responseHeaders });
   } catch (error) {
     if (error instanceof Error && error.name === 'TimeoutError') {
       return errorResponse(504, 'recommendation_timeout');
