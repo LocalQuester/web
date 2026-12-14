@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { BottomNav } from '../../../components/ui/bottom-nav';
 import { CtaButton } from '../../../components/ui/cta-button';
-import { usePassportStamps } from './passport-store';
+import { usePassportNumber, usePassportStamps } from './passport-store';
 import styles from './passport-screen.module.css';
 
 const COVER = '/figma/passport/cover';
@@ -23,6 +23,7 @@ const px = (box: Record<string, number>) =>
 export function PassportScreen({ displayName }: { displayName: string | null }) {
   const router = useRouter();
   const stamps = usePassportStamps();
+  const number = usePassportNumber();
 
   return <div className={`mobile-shell ${styles.screen}`}>
     <header className={styles.header}>
@@ -40,7 +41,7 @@ export function PassportScreen({ displayName }: { displayName: string | null }) 
         {LAYERS.map(({ src, ...box }) =>
           <Image key={src} className={styles.layer} src={`${COVER}/${src}.svg`} alt="" width={box.width} height={box.height} unoptimized style={px(box)} />)}
         <span className={styles.brand}><span className={styles.brandTop}>LOCALQUESTER</span><br /><span className={styles.brandBottom}>PASSPORT</span></span>
-        <span className={styles.number}>KR-LOCAL-{new Date().getFullYear()}-00001</span>
+        <span className={styles.number}>{number ?? '발급 전'}</span>
         <span className={styles.owner}>{displayName ?? '탐험가'} 님</span>
       </Link>
 
