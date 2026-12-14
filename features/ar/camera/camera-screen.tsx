@@ -47,7 +47,7 @@ export function CameraScreen() {
         processing: setProcessing,
         capture: (blob, mimeType) => setCapture({
           url: URL.createObjectURL(blob),
-          file: new File([blob], captureFileName(mimeType), { type: blob.type || mimeType }),
+          file: new File([blob], captureFileName(mimeType), { type: (blob.type || mimeType).split(';')[0] }),
           video: !mimeType.startsWith('image/'),
         }),
         cutout: (source) => new Promise((resolve) => setCutout({ source, resolve })),
