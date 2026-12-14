@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePassportStamps } from '../../features/collection/passport/passport-store';
 import benefits from './tour-benefits.json';
 import styles from './main-tab.module.css';
 
@@ -8,10 +9,12 @@ const filters = [
   ['주간 TOP10', '인기'], ['즐거운 체험', '체험'],
   ['다양한 볼거리', '관람'], ['숙박 고민 끝!', '숙박'], ['식도락 여행', '음식'], ['특산물을 찾아서', '쇼핑'],
 ];
-export function MainTab({ name, records, previewRecords = false, onRecommend }: { name: string; records?: { receipts: number | null; regions: number | null }; previewRecords?: boolean; onRecommend: (trigger: HTMLButtonElement) => void }) {
+export function MainTab({ name, records, previewRecords = false, onRecommend }: { name: string; records?: { receipts: number | null }; previewRecords?: boolean; onRecommend: (trigger: HTMLButtonElement) => void }) {
   const [filter, setFilter] = useState('인기');
-  const hasRecords = Boolean(records?.receipts || records?.regions);
-  const unavailable = records && (records.receipts === null || records.regions === null);
+  const passport = usePassportStamps();
+  const regions = records ? passport.length : undefined;
+  const hasRecords = Boolean(records?.receipts || regions);
+  const unavailable = records?.receipts === null;
   const cards = benefits.filter(card => {
     if (filter === '인기') return card.weeklyRank !== null;
     return card.category === filter;
@@ -26,8 +29,8 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
         <p className={styles.distance}>총 이동 {trip ? <strong>74.8</strong> : '-'} km</p>
         <p className={styles.intro}>{trip ? <>한반도섬을 포함해 총 7곳을 방문하셨네요!<br />지역 특산품 구매에 가장 많은 비용을 사용했어요.</> : hasRecords ? '여행 중 남긴 방문과 소비 기록이에요.' : unavailable ? '여행 기록을 모두 불러오지 못했어요.' : <>첫 방문 코스와 영수증으로 남긴 소비 기록이 모여<br />나만의 여행 이야기가 완성돼요.</>}</p>
         <div className={styles.stats}>
-          <article><h2>{records ? '방문 지역' : '방문 코스'}</h2><img src={assets + '/route.svg'} alt="" width="110" height="82" /><p>{trip ? '7곳' : records?.regions ? `${records.regions}곳` : '- 곳'}</p></article>
-          <article><h2>소비 기록</h2><img src={assets + '/spending.svg'} alt="" width="105" height="72" /><p>{trip ? '5건' : records?.receipts ? `${records.receipts}건` : '- 건'}</p></article>
+          <article><h2>{records ? '방문 지역' : '방문 코스'}</h2><img src={assets + '/route.svg'} alt="" width="110" height="82" /><p>{trip ? '7곳' : regions !== undefined ? `${regions}곳` : '- 곳'}</p></article>
+          <article><h2>소비 기록</h2><img src={assets + '/spending.svg'} alt="" width="105" height="72" /><p>{trip ? '5건' : records?.receipts != null ? `${records.receipts}건` : '- 건'}</p></article>
         </div>
       </section>
         ))}

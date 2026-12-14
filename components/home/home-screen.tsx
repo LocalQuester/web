@@ -11,7 +11,7 @@ type HomeTab = 'main' | 'ai' | 'notifications';
 type HomeScreenProps = {
   preview?: boolean;
   previewRecords?: boolean;
-  records?: { receipts: number | null; regions: number | null };
+  records?: { receipts: number | null };
   displayName?: string | null;
 };
 
