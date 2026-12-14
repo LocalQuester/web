@@ -1,0 +1,78 @@
+/* Figma: AR 방명록 (624:1336), 402 × 874 기준 */
+.screen { position: relative; display: flex; flex-direction: column; height: 100dvh; min-height: 0; padding-top: max(54px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.header { position: relative; flex-shrink: 0; height: 60px; display: flex; align-items: center; justify-content: center; }
+.back { position: absolute; top: 16px; left: 16px; display: inline-flex; width: 28px; height: 28px; }
+.back:focus-visible, .swatch:focus-visible, .start:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
+.headerTitle { margin: 0; color: #27312b; font-size: 20px; font-weight: 500; line-height: 1.4; }
+
+/* 카메라 카드: 354 × 676, 모서리 16.8 */
+.stage { position: relative; flex: 1; min-height: 0; margin: 19px 24px 0; overflow: hidden; border-radius: 16.8px; background: #17201b; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.camera { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bubbles { position: absolute; inset: 0; pointer-events: none; }
+
+/* 말풍선: anchor가 가리키는 점에 꼬리 끝이 오도록 위로 올린다 */
+.anchor { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.bubble { position: relative; pointer-events: auto; cursor: pointer; max-width: 200px; width: max-content; padding: 9.6px 14px; border-radius: 36px; font-size: 12px; font-weight: 400; line-height: 16.8px; text-align: center; word-break: keep-all; overflow-wrap: anywhere; transform: translate(-19px, calc(-100% - 9.6px)); }
+.tail { position: absolute; left: 16.8px; bottom: -9.6px; width: 7.2px; height: 9.6px; -webkit-mask: url('/figma/ar/guestbook/bubble-tail.svg') no-repeat center / 100% 100%; mask: url('/figma/ar/guestbook/bubble-tail.svg') no-repeat center / 100% 100%; }
+
+.start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 22px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #27312b; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.start:disabled { cursor: default; opacity: .8; }
+
+/* 정면 맞추기: 가운데 조준 표시 + 안내 + 버튼 (나중에 NFC 태깅으로 대체) */
+.align { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.align .start { position: static; transform: none; margin-top: 150px; }
+.crosshair { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; transform: translate(-50%, -50%); border: 2px dashed rgba(255, 255, 255, .85); border-radius: 12px; }
+.alignText { position: absolute; top: 18%; margin: 0; padding: 8px 14px; border-radius: 12px; background: rgba(23, 32, 27, .6); color: #fff; font-size: 13px; line-height: 1.5; text-align: center; }
+.recenter { position: absolute; top: 12px; right: 12px; z-index: 20000; padding: 6px 11px; border: 0; border-radius: 999px; background: rgba(23, 32, 27, .55); color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.recenter:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.notice { position: absolute; z-index: 20000; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 7px 12px; border-radius: 999px; background: rgba(23, 32, 27, .6); color: #fff; font-size: 12px; line-height: 1.45; text-align: center; pointer-events: none; }
+
+/* 컬러팔레트: 27.6 정사각형 9개, 모서리 6, 테두리 1.2 */
+.palette { flex-shrink: 0; display: flex; justify-content: space-between; padding: 20px 22px 0; }
+.swatch { position: relative; width: 27.6px; height: 27.6px; padding: 0; overflow: hidden; border: 1.2px solid #dbe7df; border-radius: 6px; cursor: pointer; }
+.swatch.selected { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #2f7d50; }
+.custom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.custom:focus-within { outline: 2px solid #2f7d50; outline-offset: 3px; }
+.customChip { position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 4px; }
+.colorInput { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+
+/* 30자를 넘는 말풍선: 잘라서 "더보기" 표시 (탭하면 전체 내용 창) */
+.more { font-weight: 600; opacity: .7; }
+
+/* 작성창: 카메라 카드 아래쪽. 색은 아래 팔레트에서 고른다 */
+.composer { position: absolute; z-index: 30000; left: 10px; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .95); user-select: text; }
+.draftPreview { display: flex; justify-content: center; padding-top: 4px; }
+.draftBubble { transform: none; margin-bottom: 9.6px; outline: 1px solid rgba(39, 49, 43, .12); }
+.input { width: 100%; padding: 10px 12px; border: 1.2px solid #dbe7df; border-radius: 10px; color: #27312b; font: inherit; font-size: 14px; line-height: 1.5; resize: none; }
+.input:focus { outline: none; border-color: #2f7d50; }
+.composerFooter { display: flex; align-items: center; gap: 8px; }
+.counter { margin-right: auto; color: #7a8a80; font-size: 12px; }
+.cancel, .submit { padding: 8px 16px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.cancel { background: #eaf5ee; color: #27312b; }
+.submit { background: #2f7d50; color: #fff; }
+.submit:disabled { cursor: default; opacity: .45; }
+.cancel:focus-visible, .submit:focus-visible { outline: 2px solid #2f7d50; outline-offset: 2px; }
+
+/* NFC 태깅 안내창 (691:1590): 뒤의 카메라 카드는 흐리게, 가운데에 알림창 */
+.blocked { filter: blur(2px); pointer-events: none; }
+.blocked::after { content: ''; position: absolute; inset: 0; z-index: 40000; background: rgba(255, 255, 255, .65); }
+.dialog { position: absolute; z-index: 50000; left: 50%; top: 50%; width: 270px; transform: translate(-50%, -50%); overflow: hidden; border-radius: 14px; background: rgba(242, 242, 242, .8); -webkit-backdrop-filter: blur(11px); backdrop-filter: blur(11px); }
+.dialogContent { display: flex; flex-direction: column; gap: 4px; padding: 16px; color: #000; text-align: center; }
+.dialogTitle { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.5; }
+.dialogBody { margin: 0; font-size: 13px; font-weight: 400; line-height: normal; }
+.dialogActions { display: flex; height: 44px; border-top: .5px solid rgba(84, 84, 88, .65); }
+.dialogAction { flex: 1; padding: 11px 0; border: 0; background: none; color: #0a84ff; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 17px; font-weight: 400; line-height: 22px; letter-spacing: -.408px; cursor: pointer; }
+.dialogStrong { font-weight: 600; }
+.dialogAction + .dialogAction { border-left: .5px solid rgba(84, 84, 88, .65); }
+.dialogAction:focus-visible { outline: 2px solid #0a84ff; outline-offset: -2px; }
+
+/* 말풍선 전체 내용 창: 카메라 카드 위에 어둡게 깔고 가운데 카드 */
+.viewer { position: absolute; inset: 0; z-index: 30000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(23, 32, 27, .45); }
+.viewerCard { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 280px; padding: 22px 20px 16px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); user-select: text; }
+.viewerBadge { padding: 3px 10px; border-radius: 999px; background: #fff; color: #000; font-size: 12px; font-weight: 600; }
+.viewerText { margin: 0; max-height: 50vh; overflow-y: auto; font-size: 16px; line-height: 1.6; text-align: center; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-wrap; }
+.viewerActions { display: flex; gap: 8px; }
+.viewerEdit { padding: 8px 22px; border: 0; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.viewerEdit:focus-visible { outline: 2px solid #2f7d50; outline-offset: 2px; }
+.viewerClose { padding: 8px 22px; border: 0; border-radius: 999px; background: rgba(23, 32, 27, .75); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.viewerClose:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
