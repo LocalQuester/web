@@ -12,5 +12,19 @@ export default async function Home() {
     headers: { authorization: `Bearer ${token}` }, cache: 'no-store',
   }).catch(() => null);
   if (!result?.ok) redirect('/login');
-  return <HomeScreen />;
+  const { user } = await result.json();
+  async function receiptCount() {
+    try {
+      const response = await fetch(new URL('/stamps', apiUrl!), {
+        headers: { authorization: `Bearer ${token}` }, cache: 'no-store', signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return Array.isArray(data.stamps) ? data.stamps.length as number : null;
+    } catch {
+      return null;
+    }
+  }
+  const receipts = await receiptCount();
+  return <HomeScreen records={{ receipts }} displayName={user?.nickname || user?.displayName} />;
 }

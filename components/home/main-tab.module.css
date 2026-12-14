@@ -1,0 +1,52 @@
+.main { display: grid; gap: 30px; }
+.main h1, .main h2, .main p { margin: 0; }
+.story { flex: 0 0 calc(100% - 32px); min-width: 0; scroll-snap-align: center; background: #eaf5ee; border: 1px solid transparent; border-radius: 20px; padding: 25px 21px 26px; color: #1f5a3a; }
+.story h1 { margin-left: 0; font-size: 46px; line-height: 1.04; font-weight: 800; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.story h1 span { display: block; color: rgb(47 125 80 / 45%); }
+.story .distance { margin-top: 49px; font-weight: 600; font-size: 15px; text-align: right; color: #39815a; }
+.story .intro { margin: 22px 0; color: #4d5d53; font-size: 13px; line-height: 1.5; }
+.stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.stats article { display: flex; flex-direction: column; height: 186px; border-radius: 20px; background: #fff; padding: 16px; }
+.stats article + article { background: #2f7d50; color: white; }
+.stats h2 { font-size: 18px; font-weight: 600; }
+.stats img { align-self: center; margin-top: 16px; max-width: 100%; object-fit: contain; }
+.stats p { margin-top: auto; text-align: right; font-size: 26px; font-weight: 300; }
+.recommend { position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 201px; border: 0; border-radius: 20px; padding: 26px 24px 24px; color: #27312b; width: 100%; background: #b8e5cb url('/figma/home/main/travel-log.svg') right bottom / min(49%,180px) auto no-repeat; text-align: left; font: inherit; cursor: pointer; }
+.recommend strong { font-size: 24px; font-weight: 600; }
+.recommend span { margin-top: 8px; color: #3d5447; font-size: 13px; line-height: 1.4; }
+.recommend i { margin-top: auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: white; }
+.main > section { min-width: 0; }
+.gallery { margin-top: 10px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.benefitCard { position: relative; flex: 0 0 128px; height: 177px; overflow: hidden; border-radius: 5px; scroll-snap-align: start; background: #315743; color: white; text-decoration: none; }
+.benefitCard img { width: 100%; height: 100%; object-fit: cover; }
+.benefitCard:focus-visible { outline: 3px solid #89e5ac; outline-offset: -3px; }
+.caption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 9px; background: linear-gradient(transparent 25%, rgb(0 0 0 / 86%)); word-break: keep-all; }
+.caption small, .caption span { font-size: 11px; line-height: 1.35; }
+.caption strong { font-size: 15px; line-height: 1.25; }
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 20px;
+  background: #dedede;
+  color: #404540;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  cursor: pointer;
+}
+.badge[aria-pressed="true"] { background: #2e7d4f; color: white; }
+
+.records { display: flex; gap: 20px; overflow-x: auto; padding-block: 1px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.records::before, .records::after { content: ""; flex: 0 0 0; }
+.records { column-gap: 16px; }
+.main .sectionTitle { font-size: 20px; line-height: 28px; margin-bottom: 14px; letter-spacing: -.035em; }
+.distance strong { font-size: 46px; line-height: 18px; }
