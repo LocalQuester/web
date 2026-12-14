@@ -13,5 +13,18 @@ export default async function Home() {
   }).catch(() => null);
   if (!result?.ok) redirect('/login');
   const { user } = await result.json();
-  return <HomeScreen displayName={user?.nickname || user?.displayName} />;
+  async function stampCount(path: string) {
+    try {
+      const response = await fetch(new URL(path, apiUrl!), {
+        headers: { authorization: `Bearer ${token}` }, cache: 'no-store', signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return Array.isArray(data.stamps) ? data.stamps.length as number : null;
+    } catch {
+      return null;
+    }
+  }
+  const [receipts, regions] = await Promise.all([stampCount('/stamps'), stampCount('/passport')]);
+  return <HomeScreen records={{ receipts, regions }} displayName={user?.nickname || user?.displayName} />;
 }
