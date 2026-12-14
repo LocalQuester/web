@@ -13,9 +13,9 @@ export default async function Home() {
   }).catch(() => null);
   if (!result?.ok) redirect('/login');
   const { user } = await result.json();
-  async function stampCount(path: string) {
+  async function receiptCount() {
     try {
-      const response = await fetch(new URL(path, apiUrl!), {
+      const response = await fetch(new URL('/stamps', apiUrl!), {
         headers: { authorization: `Bearer ${token}` }, cache: 'no-store', signal: AbortSignal.timeout(5000),
       });
       if (!response.ok) return null;
@@ -25,6 +25,6 @@ export default async function Home() {
       return null;
     }
   }
-  const [receipts, regions] = await Promise.all([stampCount('/stamps'), stampCount('/passport')]);
-  return <HomeScreen records={{ receipts, regions }} displayName={user?.nickname || user?.displayName} />;
+  const receipts = await receiptCount();
+  return <HomeScreen records={{ receipts }} displayName={user?.nickname || user?.displayName} />;
 }
