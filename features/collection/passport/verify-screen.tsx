@@ -46,7 +46,7 @@ export function VerifyScreen({ mock }: { mock: Coords | null }) {
     const regions = await loadPassportRegions().catch(() => null);
     if (!regions) return setStatus({ kind: 'unavailable' });
     const verdict = judgeLocation(coords, regions, stamps.map((stamp) => stamp.regionId));
-    if (verdict.kind === 'success' && !addPassportStamp({ regionId: verdict.region.id, regionName: verdict.region.name, collectedAt: new Date().toISOString() })) {
+    if (verdict.kind === 'success' && !await addPassportStamp({ regionId: verdict.region.id, regionName: verdict.region.name, collectedAt: new Date().toISOString() })) {
       return setStatus({ kind: 'unavailable' });
     }
     setStatus(verdict);
