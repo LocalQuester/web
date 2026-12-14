@@ -6,6 +6,8 @@ const ENTITY_TYPES: XRHitTestTrackableType[] = ['plane', 'point'];
 export type CameraView = XRView & { camera?: { width: number; height: number } };
 export type CameraBinding = XRWebGLBinding & { getCameraImage(camera: object): WebGLTexture };
 
+export class NoOverlayError extends Error {}
+
 export const viewProjection = (view: XRView) => multiply(view.projectionMatrix, view.transform.inverse.matrix);
 
 export async function startXRSession({ renderer, scene, root, canSelect, onEnd, onFirstPlace, onNoFloorAtTouch, onFrame }: {
@@ -20,6 +22,10 @@ export async function startXRSession({ renderer, scene, root, canSelect, onEnd, 
     optionalFeatures: ['dom-overlay', 'local-floor', 'camera-access'],
     domOverlay: { root },
   });
+  if (!session.domOverlayState) {
+    await session.end().catch(() => {});
+    throw new NoOverlayError('AR 화면에 버튼을 표시할 수 없어요.');
+  }
   session.addEventListener('end', onEnd, { once: true });
   try {
     session.updateRenderState({ baseLayer: new XRWebGLLayer(session, gl, { alpha: true, antialias: true }) });

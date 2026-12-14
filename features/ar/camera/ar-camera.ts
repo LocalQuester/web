@@ -4,7 +4,7 @@ import { backgroundWorkerFailed, decodeToCanvas, makeCharacter, stopBackgroundWo
 import { composeGyroFrame, requestOrientationPermission, startGyro } from './gyro';
 import { placeCharacter } from './math';
 import { createRenderer, type Renderer, type Scene } from './renderer';
-import { startXRSession, viewProjection, type CameraBinding, type CameraView } from './xr-session';
+import { NoOverlayError, startXRSession, viewProjection, type CameraBinding, type CameraView } from './xr-session';
 import { readMainQuesterId, readQuesters } from '../../quester/quester-store';
 
 export type Phase = 'preview' | 'ar' | 'gyro';
@@ -95,6 +95,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
       const stream = await navigator.mediaDevices.getUserMedia({ video: CAMERA_CONSTRAINTS, audio: false });
       if (disposed || xr || startingAR || previewStream) return stream.getTracks().forEach((track) => track.stop());
       previewStream = stream;
+      void stream.getVideoTracks()[0]?.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] }).catch(() => {});
       video.srcObject = stream;
     } catch (error) {
       console.warn('카메라 미리보기를 시작하지 못했어요.', error);
@@ -145,6 +146,11 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
       ui.phase('ar');
       if (!scene.placed && !preparing) ui.status(FINDING_FLOOR, true);
     } catch (error) {
+      if (error instanceof NoOverlayError) {
+        arSupported = false;
+        startingAR = false;
+        return startGyroMode();
+      }
       ui.status(`AR 시작 실패: ${error instanceof Error ? error.message : error}`);
     } finally {
       startingAR = false;
@@ -164,7 +170,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
   }
 
   function startGyroMode() {
-    if (gyro) return;
+    if (gyro || disposed) return;
     const permission = requestOrientationPermission();
     try {
       gyro = startGyro({ renderer: ensureRenderer(), scene, canvas, video, onFrame: captureGyroFrame });
@@ -197,12 +203,13 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
     const camera = view.camera;
     cameraSize = binding && camera ? { width: camera.width, height: camera.height } : null;
     if (!pendingPhoto && !recorder) return;
-    if (!binding || !camera) {
+    if (!binding) {
       if (pendingPhoto) ui.status(NO_CAMERA_ACCESS);
       pendingPhoto = false;
       recorder?.stop();
       return;
     }
+    if (!camera) return;
     const { width, height } = captureSize(camera.width, camera.height, !pendingPhoto);
     const image = renderer!.captureXR(binding.getCameraImage(camera), viewProjection(view), scene, time, width, height);
     Object.assign(frameCanvas, { width, height }).getContext('2d')!.putImageData(image, 0, 0);

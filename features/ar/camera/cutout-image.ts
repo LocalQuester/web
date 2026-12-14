@@ -61,6 +61,7 @@ let workerFailed = false;
 let jobId = 0;
 export const backgroundWorkerFailed = () => workerFailed;
 const WORKER_START_TIMEOUT = 10_000;
+const WORKER_IDLE_TIMEOUT = 90_000;
 
 export function stopBackgroundWorker() {
   worker?.terminate();
@@ -74,18 +75,26 @@ function removeInWorker(blob: Blob, progress: Progress) {
     const current = worker;
     const id = ++jobId;
     const timer = workerReady ? 0 : setTimeout(() => fail('배경 제거 워커가 응답하지 않아요.'), WORKER_START_TIMEOUT);
+    let idle: ReturnType<typeof setTimeout> | undefined;
+    const waitForProgress = () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => fail('배경을 지우는 데 너무 오래 걸려요. 다시 시도해 주세요.', false), WORKER_IDLE_TIMEOUT);
+    };
     const cleanup = () => {
       clearTimeout(timer);
+      clearTimeout(idle);
       current.removeEventListener('message', onMessage);
       current.removeEventListener('error', onError);
       current.removeEventListener('messageerror', onError);
     };
-    const fail = (message: string) => {
+    const reset = () => {
       cleanup();
       current.terminate();
-      worker = null;
-      workerReady = false;
-      workerFailed = true;
+      if (worker === current) [worker, workerReady] = [null, false];
+    };
+    const fail = (message: string, broken = true) => {
+      reset();
+      if (broken) workerFailed = true;
       reject(new Error(message));
     };
     const onMessage = ({ data }: MessageEvent) => {
@@ -94,16 +103,21 @@ function removeInWorker(blob: Blob, progress: Progress) {
         return clearTimeout(timer);
       }
       if (data.id !== id) return;
+      waitForProgress();
       if (data.type === 'progress') return progress(data.key, data.current, data.total);
-      cleanup();
-      if (data.type === 'done') resolve(data.blob);
-      else reject(new Error(data.message));
+      if (data.type === 'done') {
+        cleanup();
+        return resolve(data.blob);
+      }
+      reset();
+      reject(new Error(data.message));
     };
     const onError = (event: Event) => fail((event as ErrorEvent).message || '배경 제거 워커를 시작하지 못했어요.');
     current.addEventListener('message', onMessage);
     current.addEventListener('error', onError);
     current.addEventListener('messageerror', onError);
     current.postMessage({ id, blob });
+    waitForProgress();
   });
 }
 
