@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { isResidentCardUnlocked } from '../stamps/stamp-data';
 import { stampRegionName } from './regions';
-import { parseResidentCards, todayString, withResidentCard, type ResidentCard } from './resident-card-data';
+import { parseResidentCards, withResidentCard, type ResidentCard } from './resident-card-data';
 
 const STORAGE_KEY = 'lq:resident-cards';
 const CHANGE_EVENT = 'lq:resident-cards-change';
@@ -9,6 +9,8 @@ const EMPTY: ResidentCard[] = [];
 
 let cachedRaw: string | null = null;
 let cached: ResidentCard[] = EMPTY;
+let syncSeq = 0;
+let appliedSeq = 0;
 
 function readRaw() {
   try {
@@ -30,10 +32,12 @@ export function readResidentCards(): ResidentCard[] {
 
 
 export async function syncResidentCards() {
+  const seq = ++syncSeq;
   const response = await fetch('/api/resident-cards', { cache: 'no-store' }).catch(() => null);
   if (!response?.ok) return;
   const { cards } = await response.json();
-  if (!Array.isArray(cards)) return;
+  if (seq < appliedSeq || !Array.isArray(cards)) return;
+  appliedSeq = seq;
   writeCards(cards);
 }
 
@@ -54,12 +58,10 @@ export async function issueResidentCard(regionId: string, stampCount: number) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ regionId, region: stampRegionName(regionId) }),
   }).catch(() => null);
-  if (response?.status === 503) {
-    const current = readResidentCards();
-    const next = withResidentCard(current, { regionId, issuedAt: todayString() });
-    return next.length === current.length || writeCards(next);
-  }
   if (!response?.ok) return false;
+  const { card } = await response.json().catch(() => ({}));
+  appliedSeq = ++syncSeq;
+  if (card) writeCards(withResidentCard(readResidentCards(), card));
   await syncResidentCards();
   return true;
 }

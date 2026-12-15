@@ -9,7 +9,7 @@ type MenuCard = {
   title: string;
   description: [string, string];
   tone: Tone;
-  href?: string;
+  href: string;
 };
 
 const cards: MenuCard[] = [
@@ -58,18 +58,9 @@ export function ArMenuScreen() {
       </Link>
     </header>
     <nav className={styles.menu} aria-label="AR 메뉴">
-      {cards.map(card => {
-        const className = `${styles.card} ${styles[card.tone]}`;
-        if (!card.href) {
-          return <div key={card.id} className={`${className} ${styles.disabled}`} aria-disabled="true">
-            <CardContent card={card} />
-            <span className={styles.soon}>준비 중</span>
-          </div>;
-        }
-        return <Link key={card.id} className={className} href={card.href}>
-          <CardContent card={card} />
-        </Link>;
-      })}
+      {cards.map(card => <Link key={card.id} className={`${styles.card} ${styles[card.tone]}`} href={card.href}>
+        <CardContent card={card} />
+      </Link>)}
     </nav>
   </main>;
 }

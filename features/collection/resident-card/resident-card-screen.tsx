@@ -39,7 +39,7 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
   const nickname = useResidentNickname();
   const { questers, mainId } = useQuesters();
   const choices = useCharacterChoices();
-  const entries = useMemo(() => residentCardEntries(getCourseRegions(), cards), [cards]);
+  const entries = useMemo(() => residentCardEntries(getCourseRegions(), cards, stampRegionName), [cards]);
 
   const [position, setPosition] = useState<number | null>(null);
   const wheelPosition = position ?? initialEntryIndex(entries, regionId);

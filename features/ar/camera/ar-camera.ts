@@ -47,6 +47,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
   let gyro: ReturnType<typeof startGyro> | null = null;
   let startingAR = false;
   let closeRequested = false;
+  let closing = false;
   let disposed = false;
   let mode: 'photo' | 'video' = 'photo';
   let pendingPhoto = false;
@@ -196,7 +197,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
 
   function takePhoto(frame: HTMLCanvasElement) {
     pendingPhoto = false;
-    canvasToBlob(frame, 'image/jpeg', 0.92).then((blob) => ui.capture(blob, 'image/jpeg'), () => ui.status('사진을 만들지 못했어요.'));
+    canvasToBlob(frame, 'image/jpeg', 0.92).then((blob) => { if (!disposed && !closing) ui.capture(blob, 'image/jpeg'); }, () => ui.status('사진을 만들지 못했어요.'));
   }
 
   function captureXRFrame(view: CameraView, time: number, binding: CameraBinding | null) {
@@ -239,7 +240,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
       recorder = startRecorder(width, height, audio, (blob, type) => {
         recorder = null;
         ui.recording(false);
-        if (blob && !disposed) ui.capture(blob, type);
+        if (blob && !disposed && !closing) ui.capture(blob, type);
       });
     } catch (error) {
       audio?.getTracks().forEach((track) => track.stop());
@@ -311,7 +312,9 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
   const onBeforeXRSelect = (event: Event) => {
     if (!surface.contains(event.target as Node) || pinch || performance.now() < suppressSelectUntil) event.preventDefault();
   };
+  const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) closing = false; };
   root.addEventListener('beforexrselect', onBeforeXRSelect);
+  window.addEventListener('pageshow', onPageShow);
   loadCharacter(readMainQuesterImage() ?? DEFAULT_CHARACTER, '캐릭터 PNG를 불러오지 못했어요.');
   startPreview();
   checkSupport();
@@ -335,6 +338,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
       return true;
     },
     close() {
+      closing = true;
       if (xr) {
         closeRequested = true;
         try {
@@ -380,6 +384,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
     dispose() {
       disposed = true;
       root.removeEventListener('beforexrselect', onBeforeXRSelect);
+      window.removeEventListener('pageshow', onPageShow);
       gyro?.stop();
       xr?.end().catch(() => {});
       recorder?.stop();

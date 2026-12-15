@@ -105,13 +105,15 @@ const COURSE_REGIONS: readonly CourseRegion[] = [
   { id: '38400', province: '경남', name: '합천군' },
 ];
 
-const DEV_REGIONS: CourseRegion[] = process.env.NODE_ENV !== 'production' ? [
+export const isActiveDevRegion = (id: string) => process.env.NODE_ENV !== 'production' || id === process.env.NEXT_PUBLIC_DEMO_REGION_ID;
+
+const DEV_REGIONS: CourseRegion[] = [
   { id: 'dev-11080', province: '서울', name: '성북구 (테스트)' },
   { id: 'dev-11110', province: '서울', name: '노원구 (테스트)' },
-] : [];
+].filter((r) => isActiveDevRegion(r.id));
 
 const CURRENT_REGION_ID = '32380';
-export const DEFAULT_REGION_ID = DEV_REGIONS[0]?.id ?? CURRENT_REGION_ID;
+export const DEFAULT_REGION_ID = DEV_REGIONS.find(r => r.id === process.env.NEXT_PUBLIC_DEMO_REGION_ID)?.id ?? DEV_REGIONS[0]?.id ?? CURRENT_REGION_ID;
 
 export function getCourseRegions(): readonly CourseRegion[] {
   return DEV_REGIONS.length ? [...DEV_REGIONS, ...COURSE_REGIONS] : COURSE_REGIONS;
@@ -124,13 +126,8 @@ export function getCurrentCourseRegionId(): string {
 }
 
 
-const baseName = (region: CourseRegion) => region.name.replace(' (테스트)', '').split(' ').pop();
-
 export function stampRegionName(id: string) {
-  const region = getCourseRegions().find(r => r.id === id);
-  if (!region) return undefined;
-  const base = baseName(region);
-  return getCourseRegions().filter(r => baseName(r) === base).length > 1 ? region.name.replace(' (테스트)', '') : base;
+  return getCourseRegions().find(r => r.id === id)?.name.replace(' (테스트)', '');
 }
 
 export function receiptRegionParam() {

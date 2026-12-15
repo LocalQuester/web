@@ -27,6 +27,7 @@
 
 .cta { display: block; width: 368px; max-width: calc(100% - 34px); min-height: 56px; margin: 49px auto 0; padding: 12px 24px; font-size: 18px; }
 .earned { display: flex; align-items: center; justify-content: center; width: 368px; max-width: calc(100% - 34px); min-height: 56px; margin: 49px auto 0; border-radius: 16px; background: #eaf5ee; color: #2f7d50; font-size: 18px; font-weight: 600; }
+.notice { margin: 12px 0 0; color: #c0392b; font-size: 14px; text-align: center; }
 
 .fresh { animation: stamp-in .6s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes stamp-in { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } to { opacity: 1; transform: none; } }

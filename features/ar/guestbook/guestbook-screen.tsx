@@ -6,7 +6,10 @@ import { useEffect, useRef, useState } from 'react';
 import { declutter, type ScreenBox } from './declutter';
 import { cloudPoint, cloudPositionAt, depthStyle, makeCloudFrame, CLOUD_PERIOD_SECONDS, MIN_RADIUS, type CloudFrame } from './cloud';
 import { createGuestbookMessage, editGuestbookMessage, loadGuestbook } from './guestbook-api';
-import { MAX_LENGTH, PALETTE, bubbleColors, previewText, sampleMessages, type GuestbookMessage } from './guestbook-data';
+import { MAX_LENGTH, PALETTE, bubbleColors, previewText, type GuestbookMessage } from './guestbook-data';
+import { getCurrentCoords } from '../../collection/passport/locate';
+import { judgeLocation } from '../../collection/passport/passport-geo';
+import { loadPassportRegions } from '../../collection/passport/regions';
 import {
   cameraYaw, currentScreenAngle, directionAtPoint, directionVector, orientationLookingAt, projectPoint, requestOrientationPermission,
   rotationFromOrientation, subscribeOrientation, type Direction, type Orientation,
@@ -31,12 +34,13 @@ const SAVE_ERRORS = {
   'daily-limit': '한 장소에는 하루 3개까지 남길 수 있어요',
   'forbidden-word': '사용할 수 없는 단어가 들어 있어요',
   failed: '저장하지 못했어요. 잠시 후 다시 시도해 주세요',
+  unauthorized: '로그인이 필요해요',
 };
 
 type Gate = 'ask' | 'waiting' | null;
 
 export function GuestbookScreen({ spotId }: { spotId: string | null }) {
-  const [messages, setMessages] = useState<GuestbookMessage[]>(sampleMessages);
+  const [messages, setMessages] = useState<GuestbookMessage[]>([]);
   const [viewingId, setViewingId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftRay, setDraftRay] = useState<number[] | null>(null);
@@ -48,6 +52,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   const [control, setControl] = useState<Control>('sensor');
   const [hasReading, setHasReading] = useState(false);
   const [notice, setNotice] = useState('');
+  const [placeNotice, setPlaceNotice] = useState('');
   const [color, setColor] = useState<string>(PALETTE[0]);
   const [saving, setSaving] = useState(false);
 
@@ -86,8 +91,13 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   }, []);
 
   useEffect(() => {
+    if (!spotId) return;
     let active = true;
-    void loadGuestbook(spotId).then(list => { if (active && list) setMessages(list); });
+    void loadGuestbook(spotId).then(list => {
+      if (!active) return;
+      if (list) setMessages(list);
+      else setPlaceNotice('방명록을 불러오지 못했어요');
+    });
     return () => { active = false; };
   }, [spotId]);
 
@@ -241,6 +251,20 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   function closeGate() {
     setGate(null);
     void start();
+    void browseRegion();
+  }
+
+  async function browseRegion() {
+    setPlaceNotice('현재 위치를 확인하고 있어요…');
+    const [located, regions] = await Promise.all([getCurrentCoords(), loadPassportRegions().catch(() => null)]);
+    if (!located.ok || !regions) return setPlaceNotice('위치를 확인할 수 없어요');
+    const verdict = judgeLocation(located.coords, regions, []);
+    if (verdict.kind === 'inaccurate') return setPlaceNotice('위치가 정확하지 않아 방명록을 불러올 수 없어요');
+    if (verdict.kind === 'outside') return setPlaceNotice('인구감소지역에 가면 그 지역 방명록을 볼 수 있어요');
+    setPlaceNotice('');
+    const list = await loadGuestbook(verdict.region.id);
+    if (list) setMessages(list);
+    else setPlaceNotice('방명록을 불러오지 못했어요');
   }
 
   function realign() {
@@ -294,8 +318,8 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
       setSaving(true);
       const result = await editGuestbookMessage(editingId, text, color);
       setSaving(false);
-      if (!result.ok && result.reason !== 'offline') return showFlash(SAVE_ERRORS[result.reason]);
-      setMessages(list => list.map(message => message.id === editingId ? (result.ok ? result.message : { ...message, text, color }) : message));
+      if (!result.ok) return showFlash(SAVE_ERRORS[result.reason]);
+      setMessages(list => list.map(message => message.id === editingId ? result.message : message));
       bubbleSizes.current.delete(editingId);
       setEditingId(null);
       setDraftText('');
@@ -310,12 +334,12 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
     setSaving(true);
     const result = await createGuestbookMessage(spotId, text, color, position);
     setSaving(false);
-    if (!result.ok && result.reason !== 'offline') return showFlash(SAVE_ERRORS[result.reason]);
+    if (!result.ok) return showFlash(SAVE_ERRORS[result.reason]);
     lastWriteRef.current = Date.now();
-    setMessages(list => [...list, result.ok ? result.message : { id: `local-${Date.now()}`, text, color, mine: true, ...position }]);
+    setMessages(list => [...list, result.message]);
     setDraftRay(null);
     setDraftText('');
-    showFlash(result.ok ? '방명록을 남겼어요!' : '방명록을 남겼어요! 아직은 이 기기에서만 보여요');
+    showFlash('방명록을 남겼어요!');
   }
 
   function onPointerDown(event: React.PointerEvent) {
@@ -464,7 +488,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
         </div>
       </div>}
 
-      {(flash || notice || hint) && <p className={styles.notice}>{flash || notice || hint}</p>}
+      {(flash || placeNotice || notice || hint) && <p className={styles.notice}>{flash || placeNotice || notice || hint}</p>}
     </div>
 
     {gate && <div className={styles.dialog} role="alertdialog" aria-labelledby="nfc-title" aria-describedby="nfc-body">

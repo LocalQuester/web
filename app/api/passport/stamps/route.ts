@@ -4,7 +4,8 @@ import { getApiUrl } from '../../../../lib/api-url';
 export async function POST(request: NextRequest) {
   const apiUrl = getApiUrl();
   const token = request.cookies.get('lq_session')?.value;
-  if (!apiUrl || !token) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
+  if (!apiUrl) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
+  if (!token) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   const response = await fetch(new URL('/passport/stamps', apiUrl), {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },

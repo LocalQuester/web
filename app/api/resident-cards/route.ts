@@ -4,7 +4,8 @@ import { getApiUrl } from '../../../lib/api-url';
 async function forward(request: NextRequest, init: RequestInit = {}) {
   const apiUrl = getApiUrl();
   const token = request.cookies.get('lq_session')?.value;
-  if (!apiUrl || !token) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
+  if (!apiUrl) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
+  if (!token) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   const response = await fetch(new URL('/resident-cards', apiUrl), {
     ...init,
     headers: { authorization: `Bearer ${token}`, ...(init.body ? { 'content-type': 'application/json' } : {}) },
