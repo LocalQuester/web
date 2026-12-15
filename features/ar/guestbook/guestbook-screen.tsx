@@ -6,7 +6,10 @@ import { useEffect, useRef, useState } from 'react';
 import { declutter, type ScreenBox } from './declutter';
 import { cloudPoint, cloudPositionAt, depthStyle, makeCloudFrame, CLOUD_PERIOD_SECONDS, MIN_RADIUS, type CloudFrame } from './cloud';
 import { createGuestbookMessage, editGuestbookMessage, loadGuestbook } from './guestbook-api';
-import { MAX_LENGTH, PALETTE, bubbleColors, previewText, sampleMessages, type GuestbookMessage } from './guestbook-data';
+import { MAX_LENGTH, PALETTE, bubbleColors, previewText, type GuestbookMessage } from './guestbook-data';
+import { getCurrentCoords } from '../../collection/passport/locate';
+import { judgeLocation } from '../../collection/passport/passport-geo';
+import { loadPassportRegions } from '../../collection/passport/regions';
 import {
   cameraYaw, currentScreenAngle, directionAtPoint, directionVector, orientationLookingAt, projectPoint, requestOrientationPermission,
   rotationFromOrientation, subscribeOrientation, type Direction, type Orientation,
@@ -37,7 +40,7 @@ const SAVE_ERRORS = {
 type Gate = 'ask' | 'waiting' | null;
 
 export function GuestbookScreen({ spotId }: { spotId: string | null }) {
-  const [messages, setMessages] = useState<GuestbookMessage[]>(sampleMessages);
+  const [messages, setMessages] = useState<GuestbookMessage[]>([]);
   const [viewingId, setViewingId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftRay, setDraftRay] = useState<number[] | null>(null);
@@ -49,6 +52,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   const [control, setControl] = useState<Control>('sensor');
   const [hasReading, setHasReading] = useState(false);
   const [notice, setNotice] = useState('');
+  const [placeNotice, setPlaceNotice] = useState('');
   const [color, setColor] = useState<string>(PALETTE[0]);
   const [saving, setSaving] = useState(false);
 
@@ -87,6 +91,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   }, []);
 
   useEffect(() => {
+    if (!spotId) return;
     let active = true;
     void loadGuestbook(spotId).then(list => { if (active && list) setMessages(list); });
     return () => { active = false; };
@@ -242,6 +247,19 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   function closeGate() {
     setGate(null);
     void start();
+    void browseRegion();
+  }
+
+  async function browseRegion() {
+    setPlaceNotice('현재 위치를 확인하고 있어요…');
+    const [located, regions] = await Promise.all([getCurrentCoords(), loadPassportRegions().catch(() => null)]);
+    if (!located.ok || !regions) return setPlaceNotice('위치를 확인할 수 없어요');
+    const verdict = judgeLocation(located.coords, regions, []);
+    if (verdict.kind === 'inaccurate') return setPlaceNotice('위치가 정확하지 않아 방명록을 불러올 수 없어요');
+    if (verdict.kind === 'outside') return setPlaceNotice('인구감소지역에 가면 그 지역 방명록을 볼 수 있어요');
+    setPlaceNotice('');
+    const list = await loadGuestbook(verdict.region.id);
+    if (list) setMessages(list);
   }
 
   function realign() {
@@ -465,7 +483,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
         </div>
       </div>}
 
-      {(flash || notice || hint) && <p className={styles.notice}>{flash || notice || hint}</p>}
+      {(flash || placeNotice || notice || hint) && <p className={styles.notice}>{flash || placeNotice || notice || hint}</p>}
     </div>
 
     {gate && <div className={styles.dialog} role="alertdialog" aria-labelledby="nfc-title" aria-describedby="nfc-body">

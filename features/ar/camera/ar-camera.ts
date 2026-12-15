@@ -312,7 +312,9 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
   const onBeforeXRSelect = (event: Event) => {
     if (!surface.contains(event.target as Node) || pinch || performance.now() < suppressSelectUntil) event.preventDefault();
   };
+  const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) closing = false; };
   root.addEventListener('beforexrselect', onBeforeXRSelect);
+  window.addEventListener('pageshow', onPageShow);
   loadCharacter(readMainQuesterImage() ?? DEFAULT_CHARACTER, '캐릭터 PNG를 불러오지 못했어요.');
   startPreview();
   checkSupport();
@@ -382,6 +384,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
     dispose() {
       disposed = true;
       root.removeEventListener('beforexrselect', onBeforeXRSelect);
+      window.removeEventListener('pageshow', onPageShow);
       gyro?.stop();
       xr?.end().catch(() => {});
       recorder?.stop();

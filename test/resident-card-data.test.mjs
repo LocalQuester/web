@@ -4,7 +4,9 @@ import { STAMP_GOAL, isResidentCardUnlocked } from '../features/collection/stamp
 import {
   formatCardDate, initialEntryIndex, issuedCount, lastVisitDate, parseResidentCards, residentCardEntries, todayString, withResidentCard,
 } from '../features/collection/resident-card/resident-card-data.ts';
-import { getCourseRegions, getCurrentCourseRegionId, isActiveDevRegion, stampRegionName } from '../features/collection/resident-card/regions.ts';
+
+delete process.env.NEXT_PUBLIC_DEMO_REGION_ID;
+const { getCourseRegions, getCurrentCourseRegionId, isActiveDevRegion, stampRegionName } = await import('../features/collection/resident-card/regions.ts');
 
 const regions = [
   { id: '36410', province: '전남', name: '영암군' },

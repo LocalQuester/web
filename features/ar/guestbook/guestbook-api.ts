@@ -5,8 +5,8 @@ export type SaveResult =
   | { ok: true; message: GuestbookMessage }
   | { ok: false; reason: 'unauthorized' | 'daily-limit' | 'forbidden-word' | 'failed' | 'cooldown' };
 
-export async function loadGuestbook(spot: string | null): Promise<GuestbookMessage[] | null> {
-  const response = await fetch(`/api/guestbook${spot ? `?spot=${encodeURIComponent(spot)}` : ''}`, { cache: 'no-store' }).catch(() => null);
+export async function loadGuestbook(spot: string): Promise<GuestbookMessage[] | null> {
+  const response = await fetch(`/api/guestbook?spot=${encodeURIComponent(spot)}`, { cache: 'no-store' }).catch(() => null);
   if (response?.status === 503 || response?.status === 401) return null;
   const body = response?.ok ? await response.json().catch(() => null) : null;
   return Array.isArray(body?.messages) ? body.messages : [];
