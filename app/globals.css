@@ -21,5 +21,13 @@ body { display: flex; justify-content: center; min-height: 100dvh; }
 .home-screen h1 { font-size: 24px; }
 .home-screen p { color: #526158; }
 .home-screen button { background: #317e56; border: 0; color: white; border-radius: 8px; padding: 12px 18px; }
+.app-screen { display: flex; flex-direction: column; height: 100dvh; }
+.map-header { flex-shrink: 0; padding: 24px 22px 16px; }
+.map-header h1 { margin: 0; font-size: 24px; }
+.map-header p { margin: 6px 0 0; color: #526158; font-size: 14px; }
+.map-panel { position: relative; flex: 1; min-height: 240px; background: #f1f4f1; }
+.map-canvas { width: 100%; height: 100%; }
+.map-message { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(85%, 300px); margin: 0; padding: 14px; border-radius: 10px; background: #fff; color: #526158; text-align: center; box-shadow: 0 2px 12px #17201b1a; }
 
 @media (max-height: 600px) { .login-screen { overflow: visible; padding: 80px 0 32px; } .login-brand, .login-actions { position: relative; top: auto; left: auto; transform: none; margin-inline: auto; } .login-actions { margin-top: 80px; } }
+@media (max-height: 480px) { .app-screen { overflow-y: auto; } }

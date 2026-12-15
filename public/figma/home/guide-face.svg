@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="62.4" height="62.4" viewBox="0 0 62.4 62.4" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Container">
+<mask id="path-1-inside-1_0_25" fill="white">
+<path d="M0 20C0 8.9543 8.95431 0 20 0H42.4C53.4457 0 62.4 8.95431 62.4 20V42.4C62.4 53.4457 53.4457 62.4 42.4 62.4H20C8.9543 62.4 0 53.4457 0 42.4V20Z"/>
+</mask>
+<path d="M0 20C0 8.9543 8.95431 0 20 0H42.4C53.4457 0 62.4 8.95431 62.4 20V42.4C62.4 53.4457 53.4457 62.4 42.4 62.4H20C8.9543 62.4 0 53.4457 0 42.4V20Z" fill="url(#paint0_linear_0_25)"/>
+<path d="M20 0V1.2H42.4V0V-1.2H20V0ZM62.4 20H61.2V42.4H62.4H63.6V20H62.4ZM42.4 62.4V61.2H20V62.4V63.6H42.4V62.4ZM0 42.4H1.2V20H0H-1.2V42.4H0ZM20 62.4V61.2C9.61704 61.2 1.2 52.783 1.2 42.4H0H-1.2C-1.2 54.1084 8.29156 63.6 20 63.6V62.4ZM62.4 42.4H61.2C61.2 52.783 52.783 61.2 42.4 61.2V62.4V63.6C54.1084 63.6 63.6 54.1084 63.6 42.4H62.4ZM42.4 0V1.2C52.783 1.2 61.2 9.61705 61.2 20H62.4H63.6C63.6 8.29156 54.1084 -1.2 42.4 -1.2V0ZM20 0V-1.2C8.29156 -1.2 -1.2 8.29156 -1.2 20H0H1.2C1.2 9.61704 9.61705 1.2 20 1.2V0Z" fill="#FFD0B2" mask="url(#path-1-inside-1_0_25)"/>
+<circle id="Ellipse 2" cx="22.2" cy="25.8" r="3" fill="#6E7B73"/>
+<circle id="Ellipse 3" cx="40.2" cy="25.8" r="3" fill="#6E7B73"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_25" x1="9.35353" y1="-9.57544e-09" x2="53.0465" y2="62.4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE6C9"/>
+<stop offset="1" stop-color="#FFD2BF"/>
+</linearGradient>
+</defs>
+</svg>

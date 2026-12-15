@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="403" height="64" viewBox="0 0 403 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#236;&#130;&#172;&#236;&#132;&#160; &#234;&#183;&#184;&#235;&#166;&#188;&#236;&#158;&#144; &#237;&#152;&#149;&#237;&#131;&#156;">
+<g id="Vector" filter="url(#filter0_d_0_15)">
+<path d="M179 61C186.333 61 191.333 57.6667 194 51L209 13C211.667 6.33333 218 3 228 3H384C396 3 402 9 402 21V61H179Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_15" x="174" y="0" width="229" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-2"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.12 0 0 0 0 0.17 0 0 0 0 0.14 0 0 0 0.055 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_15"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_15" result="shape"/>
+</filter>
+</defs>
+</svg>

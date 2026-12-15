@@ -1,0 +1,29 @@
+.shadow { width: 300px; max-width: calc(100% - 30px); margin: 0 auto; filter: drop-shadow(0 4px 8px rgba(23, 33, 28, .12)); }
+.paper {
+  --tooth: 35.54deg;
+  display: flex; flex-direction: column; gap: 10px; padding: 21px 22px 25px; background: #fefefe; color: #27312b;
+  font-family: NanumGothicCoding, 'Nanum Gothic Coding', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.4;
+  mask:
+    conic-gradient(from calc(180deg - var(--tooth)) at top, #0000, #000 1deg calc(2 * var(--tooth) - 1deg), #0000 calc(2 * var(--tooth))) top / 10px 51% repeat-x,
+    conic-gradient(from calc(-1 * var(--tooth)) at bottom, #0000, #000 1deg calc(2 * var(--tooth) - 1deg), #0000 calc(2 * var(--tooth))) bottom / 10px 51% repeat-x;
+}
+.paper p, .heading { margin: 0; }
+.heading { font-size: 22px; font-weight: 700; letter-spacing: 4px; text-align: center; }
+.dots { flex-shrink: 0; height: 3.5px; margin: 0; border: 0; background: radial-gradient(circle closest-side, #27312b 96%, #0000) 0 0 / 8px 3.5px repeat-x; }
+.photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.photo:focus-within { outline: 2px solid #2f7d50; outline-offset: 2px; }
+.adjust { touch-action: none; cursor: grab; user-select: none; }
+.frame { position: absolute; }
+.frame img { object-fit: cover; }
+.empty { border: 1.5px dashed #a9b5ad; border-radius: 6px; background: #f6f8f7; color: #6b7a70; }
+.pick, .change { position: absolute; font-family: system-ui, sans-serif; cursor: pointer; }
+.pick { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; }
+.change { right: 6px; bottom: 6px; padding: 4px 9px; border-radius: 999px; background: rgb(23 33 28 / 60%); color: #fff; font-size: 11px; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.store { font-size: 16px; font-weight: 700; text-align: center; }
+.row { display: flex; justify-content: space-between; gap: 12px; overflow-wrap: anywhere; }
+.row span:last-child { text-align: right; }
+.total { font-size: 15px; font-weight: 700; }
+.small { font-size: 12px; }
+.small span:first-child { flex-shrink: 0; }
+.code { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-align: center; }

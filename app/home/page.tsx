@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { HomeScreen } from '../../components/home/home-screen';
 import { getApiUrl } from '../../lib/api-url';
 
 export default async function Home() {
@@ -11,10 +12,19 @@ export default async function Home() {
     headers: { authorization: `Bearer ${token}` }, cache: 'no-store',
   }).catch(() => null);
   if (!result?.ok) redirect('/login');
-  const { user } = await result.json() as { user: { displayName: string | null } };
-  return <main className="mobile-shell home-screen">
-    <h1>{user.displayName ? `${user.displayName}님, 환영합니다` : 'Local Quester에 오신 것을 환영합니다'}</h1>
-    <p>주변 퀘스트를 준비하고 있습니다.</p>
-    <form action="/api/auth/logout" method="post"><button type="submit">로그아웃</button></form>
-  </main>;
+  const { user } = await result.json();
+  async function receiptCount() {
+    try {
+      const response = await fetch(new URL('/stamps', apiUrl!), {
+        headers: { authorization: `Bearer ${token}` }, cache: 'no-store', signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return Array.isArray(data.stamps) ? data.stamps.length as number : null;
+    } catch {
+      return null;
+    }
+  }
+  const receipts = await receiptCount();
+  return <HomeScreen records={{ receipts }} displayName={user?.nickname || user?.displayName} />;
 }
