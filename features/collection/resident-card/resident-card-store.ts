@@ -10,6 +10,7 @@ const EMPTY: ResidentCard[] = [];
 let cachedRaw: string | null = null;
 let cached: ResidentCard[] = EMPTY;
 let syncSeq = 0;
+let appliedSeq = 0;
 
 function readRaw() {
   try {
@@ -35,7 +36,8 @@ export async function syncResidentCards() {
   const response = await fetch('/api/resident-cards', { cache: 'no-store' }).catch(() => null);
   if (!response?.ok) return;
   const { cards } = await response.json();
-  if (seq !== syncSeq || !Array.isArray(cards)) return;
+  if (seq < appliedSeq || !Array.isArray(cards)) return;
+  appliedSeq = seq;
   writeCards(cards);
 }
 
@@ -58,6 +60,7 @@ export async function issueResidentCard(regionId: string, stampCount: number) {
   }).catch(() => null);
   if (!response?.ok) return false;
   const { card } = await response.json().catch(() => ({}));
+  appliedSeq = ++syncSeq;
   if (card) writeCards(withResidentCard(readResidentCards(), card));
   await syncResidentCards();
   return true;

@@ -93,7 +93,11 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   useEffect(() => {
     if (!spotId) return;
     let active = true;
-    void loadGuestbook(spotId).then(list => { if (active && list) setMessages(list); });
+    void loadGuestbook(spotId).then(list => {
+      if (!active) return;
+      if (list) setMessages(list);
+      else setPlaceNotice('방명록을 불러오지 못했어요');
+    });
     return () => { active = false; };
   }, [spotId]);
 
@@ -260,6 +264,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
     setPlaceNotice('');
     const list = await loadGuestbook(verdict.region.id);
     if (list) setMessages(list);
+    else setPlaceNotice('방명록을 불러오지 못했어요');
   }
 
   function realign() {
