@@ -4,7 +4,7 @@ import { STAMP_GOAL, isResidentCardUnlocked } from '../features/collection/stamp
 import {
   formatCardDate, initialEntryIndex, issuedCount, lastVisitDate, parseResidentCards, residentCardEntries, todayString, withResidentCard,
 } from '../features/collection/resident-card/resident-card-data.ts';
-import { getCourseRegions, getCurrentCourseRegionId, stampRegionName } from '../features/collection/resident-card/regions.ts';
+import { getCourseRegions, getCurrentCourseRegionId, isActiveDevRegion, stampRegionName } from '../features/collection/resident-card/regions.ts';
 
 const regions = [
   { id: '36410', province: '전남', name: '영암군' },
@@ -87,4 +87,18 @@ test('스탬프 지역 이름은 지역 표시 이름에서 (테스트)만 뺀�
   assert.equal(stampRegionName('32400'), '강원 고성군');
   assert.equal(stampRegionName('32380'), '양구군');
   assert.equal(stampRegionName('없는-id'), undefined);
+});
+
+test('운영에서는 NEXT_PUBLIC_DEMO_REGION_ID와 같은 테스트 지역만 켠다', () => {
+  const env = { ...process.env };
+  try {
+    process.env.NODE_ENV = 'production';
+    delete process.env.NEXT_PUBLIC_DEMO_REGION_ID;
+    assert.equal(isActiveDevRegion('dev-11110'), false);
+    process.env.NEXT_PUBLIC_DEMO_REGION_ID = 'dev-11110';
+    assert.equal(isActiveDevRegion('dev-11110'), true);
+    assert.equal(isActiveDevRegion('dev-11080'), false);
+  } finally {
+    process.env = env;
+  }
 });

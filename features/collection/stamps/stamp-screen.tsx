@@ -3,11 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { BottomNav } from '../../../components/ui/bottom-nav';
 import { CtaButton } from '../../../components/ui/cta-button';
-import { issueResidentCard } from '../resident-card/resident-card-store';
-import { getCurrentCourseRegionId } from '../resident-card/regions';
+import { issueResidentCard, useResidentCards } from '../resident-card/resident-card-store';
+import { getCurrentCourseRegionId, stampRegionName } from '../resident-card/regions';
 import { STAMP_GOAL, STAMP_SLOTS, formatStampDate, isResidentCardUnlocked, stampCountMessage, type Stamp } from './stamp-data';
 import { useCurrentRegionStamps } from './stamp-store';
 import styles from './stamp-screen.module.css';
@@ -42,6 +42,9 @@ export function StampScreen({ newStampId }: { newStampId: string | null }) {
   const router = useRouter();
   const stamps = useCurrentRegionStamps();
   const full = isResidentCardUnlocked(stamps.length);
+  const regionName = stampRegionName(getCurrentCourseRegionId());
+  const hasCard = useResidentCards().some((card) => card.region === regionName);
+  const [issueFailed, setIssueFailed] = useState(false);
   useEffect(() => {
     if (full) void issueResidentCard(getCurrentCourseRegionId(), stamps.length);
   }, [full, stamps.length]);
@@ -75,9 +78,12 @@ export function StampScreen({ newStampId }: { newStampId: string | null }) {
         </ol>
       </div>
 
-      {full
-        ? <p className={styles.earned} role="status">디지털 주민증을 획득했어요</p>
-        : <CtaButton className={styles.cta} onClick={() => router.replace('/collection/stamps/scan')}>영수증 스캔하기</CtaButton>}
+      {!full
+        ? <CtaButton className={styles.cta} onClick={() => router.replace('/collection/stamps/scan')}>영수증 스캔하기</CtaButton>
+        : hasCard
+          ? <p className={styles.earned} role="status">디지털 주민증을 획득했어요</p>
+          : <CtaButton className={styles.cta} onClick={async () => setIssueFailed(!await issueResidentCard(getCurrentCourseRegionId(), stamps.length))}>디지털 주민증 받기</CtaButton>}
+      {full && !hasCard && issueFailed && <p className={styles.notice} role="alert">주민증 발급에 실패했어요. 잠시 후 다시 시도해 주세요.</p>}
     </main>
 
     <BottomNav />
