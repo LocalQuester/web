@@ -7,9 +7,9 @@ export type SaveResult =
 
 export async function loadGuestbook(spot: string): Promise<GuestbookMessage[] | null> {
   const response = await fetch(`/api/guestbook?spot=${encodeURIComponent(spot)}`, { cache: 'no-store' }).catch(() => null);
-  if (response?.status === 503 || response?.status === 401) return null;
-  const body = response?.ok ? await response.json().catch(() => null) : null;
-  return Array.isArray(body?.messages) ? body.messages : [];
+  if (!response?.ok) return null;
+  const body = await response.json().catch(() => null);
+  return Array.isArray(body?.messages) ? body.messages : null;
 }
 
 async function save(url: string, method: string, payload: object): Promise<SaveResult> {
