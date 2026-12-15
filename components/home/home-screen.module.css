@@ -314,3 +314,16 @@
 
 .bellButton { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 .emptyNotifications { display: grid; place-items: center; min-height: 100%; margin: 0; color: #526158; font-size: 16px; }
+
+@media (max-height: 400px) {
+  .phone {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .mainContent,
+  .aiContent {
+    flex: 1 0 auto;
+    overflow-y: visible;
+  }
+}
