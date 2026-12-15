@@ -1,17 +1,17 @@
 .main { display: grid; gap: 30px; }
 .main h1, .main h2, .main p { margin: 0; }
-.story { flex: 0 0 calc(100% - 32px); min-width: 0; scroll-snap-align: center; background: #eaf5ee; border: 1px solid transparent; border-radius: 20px; padding: 25px 21px 26px; color: #1f5a3a; }
+.story { flex: 0 0 calc(100% - 32px); min-width: 0; scroll-snap-align: center; background: #fff; border: 1px solid #d7ddd9; border-radius: 20px; padding: 25px 21px 26px; color: #1f5a3a; }
 .story h1 { margin-left: 0; font-size: 46px; line-height: 1.04; font-weight: 800; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .story h1 span { display: block; color: rgb(47 125 80 / 45%); }
 .story .distance { margin-top: 49px; font-weight: 600; font-size: 15px; text-align: right; color: #39815a; }
 .story .intro { margin: 22px 0; color: #4d5d53; font-size: 13px; line-height: 1.5; }
 .stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
-.stats article { display: flex; flex-direction: column; height: 186px; border-radius: 20px; background: #fff; padding: 16px; }
+.stats article { display: flex; flex-direction: column; height: 186px; border-radius: 20px; background: #eaf5ee; padding: 16px; }
 .stats article + article { background: #2f7d50; color: white; }
 .stats h2 { font-size: 18px; font-weight: 600; }
 .stats img { align-self: center; margin-top: 16px; max-width: 100%; object-fit: contain; }
 .stats p { margin-top: auto; text-align: right; font-size: 26px; font-weight: 300; }
-.recommend { position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 201px; border: 0; border-radius: 20px; padding: 26px 24px 24px; color: #27312b; width: 100%; background: #b8e5cb url('/figma/home/main/travel-log.svg') right bottom / min(49%,180px) auto no-repeat; text-align: left; font: inherit; cursor: pointer; }
+.recommend { position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 201px; border: 0; border-radius: 20px; padding: 26px 24px 24px; color: #27312b; width: 100%; background: #eaf5ee url('/figma/home/main/travel-log.svg') right bottom / min(49%,180px) auto no-repeat; text-align: left; font: inherit; cursor: pointer; }
 .recommend strong { font-size: 24px; font-weight: 600; }
 .recommend span { margin-top: 8px; color: #3d5447; font-size: 13px; line-height: 1.4; }
 .recommend i { margin-top: auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: white; }
