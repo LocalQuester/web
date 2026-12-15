@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { isResidentCardUnlocked } from '../stamps/stamp-data';
 import { stampRegionName } from './regions';
-import { parseResidentCards, todayString, withResidentCard, type ResidentCard } from './resident-card-data';
+import { parseResidentCards, type ResidentCard } from './resident-card-data';
 
 const STORAGE_KEY = 'lq:resident-cards';
 const CHANGE_EVENT = 'lq:resident-cards-change';
@@ -54,11 +54,6 @@ export async function issueResidentCard(regionId: string, stampCount: number) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ regionId, region: stampRegionName(regionId) }),
   }).catch(() => null);
-  if (response?.status === 503) {
-    const current = readResidentCards();
-    const next = withResidentCard(current, { regionId, issuedAt: todayString() });
-    return next.length === current.length || writeCards(next);
-  }
   if (!response?.ok) return false;
   await syncResidentCards();
   return true;

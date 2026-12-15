@@ -196,7 +196,7 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
 
   function takePhoto(frame: HTMLCanvasElement) {
     pendingPhoto = false;
-    canvasToBlob(frame, 'image/jpeg', 0.92).then((blob) => ui.capture(blob, 'image/jpeg'), () => ui.status('사진을 만들지 못했어요.'));
+    canvasToBlob(frame, 'image/jpeg', 0.92).then((blob) => { if (!disposed) ui.capture(blob, 'image/jpeg'); }, () => ui.status('사진을 만들지 못했어요.'));
   }
 
   function captureXRFrame(view: CameraView, time: number, binding: CameraBinding | null) {

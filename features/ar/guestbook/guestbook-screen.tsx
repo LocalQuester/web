@@ -31,6 +31,7 @@ const SAVE_ERRORS = {
   'daily-limit': '한 장소에는 하루 3개까지 남길 수 있어요',
   'forbidden-word': '사용할 수 없는 단어가 들어 있어요',
   failed: '저장하지 못했어요. 잠시 후 다시 시도해 주세요',
+  unauthorized: '로그인이 필요해요',
 };
 
 type Gate = 'ask' | 'waiting' | null;
@@ -294,8 +295,8 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
       setSaving(true);
       const result = await editGuestbookMessage(editingId, text, color);
       setSaving(false);
-      if (!result.ok && result.reason !== 'offline') return showFlash(SAVE_ERRORS[result.reason]);
-      setMessages(list => list.map(message => message.id === editingId ? (result.ok ? result.message : { ...message, text, color }) : message));
+      if (!result.ok) return showFlash(SAVE_ERRORS[result.reason]);
+      setMessages(list => list.map(message => message.id === editingId ? result.message : message));
       bubbleSizes.current.delete(editingId);
       setEditingId(null);
       setDraftText('');
@@ -310,12 +311,12 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
     setSaving(true);
     const result = await createGuestbookMessage(spotId, text, color, position);
     setSaving(false);
-    if (!result.ok && result.reason !== 'offline') return showFlash(SAVE_ERRORS[result.reason]);
+    if (!result.ok) return showFlash(SAVE_ERRORS[result.reason]);
     lastWriteRef.current = Date.now();
-    setMessages(list => [...list, result.ok ? result.message : { id: `local-${Date.now()}`, text, color, mine: true, ...position }]);
+    setMessages(list => [...list, result.message]);
     setDraftRay(null);
     setDraftText('');
-    showFlash(result.ok ? '방명록을 남겼어요!' : '방명록을 남겼어요! 아직은 이 기기에서만 보여요');
+    showFlash('방명록을 남겼어요!');
   }
 
   function onPointerDown(event: React.PointerEvent) {

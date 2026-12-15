@@ -27,5 +27,3 @@
 .hillFront { left: 0; bottom: 0; }
 .photo { left: 57px; top: 18px; transform: rotate(6deg); }
 
-.disabled { cursor: default; }
-.soon { position: absolute; top: 26px; right: 20px; padding: 3px 9px; border-radius: 999px; background: rgba(39, 49, 43, .1); color: #3d5447; font-size: 11px; line-height: 1.4; }

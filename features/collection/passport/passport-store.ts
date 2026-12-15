@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { parsePassportStamps, withPassportStamp, type PassportStamp } from './passport-data';
+import { parsePassportStamps, type PassportStamp } from './passport-data';
 
 const STORAGE_KEY = 'lq:passport-stamps';
 const NUMBER_KEY = 'lq:passport-number';
@@ -33,6 +33,7 @@ function save(stamps: PassportStamp[], number?: unknown) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stamps));
     if (typeof number === 'string') window.localStorage.setItem(NUMBER_KEY, number);
+    else if (number === null) window.localStorage.removeItem(NUMBER_KEY);
   } catch {
     return false;
   }
@@ -53,11 +54,6 @@ export async function addPassportStamp(stamp: PassportStamp) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ regionId: stamp.regionId, regionName: stamp.regionName }),
   }).catch(() => null);
-  if (response?.status === 503) {
-    const current = readPassportStamps();
-    const next = withPassportStamp(current, stamp);
-    return next !== current && save(next);
-  }
   return saveFromServer(response);
 }
 

@@ -124,13 +124,8 @@ export function getCurrentCourseRegionId(): string {
 }
 
 
-const baseName = (region: CourseRegion) => region.name.replace(' (테스트)', '').split(' ').pop();
-
 export function stampRegionName(id: string) {
-  const region = getCourseRegions().find(r => r.id === id);
-  if (!region) return undefined;
-  const base = baseName(region);
-  return getCourseRegions().filter(r => baseName(r) === base).length > 1 ? region.name.replace(' (테스트)', '') : base;
+  return getCourseRegions().find(r => r.id === id)?.name.replace(' (테스트)', '');
 }
 
 export function receiptRegionParam() {

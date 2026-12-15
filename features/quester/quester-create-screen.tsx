@@ -119,6 +119,7 @@ export function QuesterCreateScreen() {
 
   function toggleLock(card: Card) {
     if (!setQuesterLocked(card.id, !card.locked)) showToast('잠금을 저장하지 못했어요');
+    else if (!card.locked) setEdits(p => ({ ...p, [card.id]: undefined }));
   }
 
   function toggleMain(card: Card) {

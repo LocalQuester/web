@@ -3,6 +3,7 @@ import type { CourseRegion } from './regions';
 
 export type ResidentCard = {
   regionId: string;
+  region: string;
   issuedAt: string;
 };
 
@@ -27,8 +28,8 @@ export function parseResidentCards(raw: string | null): ResidentCard[] {
     const data: unknown = JSON.parse(raw);
     if (!Array.isArray(data)) return [];
     return data
-      .filter((item): item is ResidentCard => Boolean(item) && typeof item.regionId === 'string' && typeof item.issuedAt === 'string')
-      .map(({ regionId, issuedAt }) => ({ regionId, issuedAt }))
+      .filter((item): item is ResidentCard => Boolean(item) && typeof item.regionId === 'string' && typeof item.region === 'string' && typeof item.issuedAt === 'string')
+      .map(({ regionId, region, issuedAt }) => ({ regionId, region, issuedAt }))
       .reduce<ResidentCard[]>((cards, card) => withResidentCard(cards, card), []);
   } catch {
     return [];
@@ -40,8 +41,8 @@ export function withResidentCard(cards: readonly ResidentCard[], card: ResidentC
   return [...cards, card];
 }
 
-export function residentCardEntries(regions: readonly CourseRegion[], cards: readonly ResidentCard[]): ResidentCardEntry[] {
-  return regions.map(region => ({ region, card: cards.find(card => card.regionId === region.id) ?? null }));
+export function residentCardEntries(regions: readonly CourseRegion[], cards: readonly ResidentCard[], stampRegionName: (id: string) => string | undefined): ResidentCardEntry[] {
+  return regions.map(region => ({ region, card: cards.find(card => card.region === stampRegionName(region.id)) ?? null }));
 }
 
 export function issuedCount(entries: readonly ResidentCardEntry[]) {
