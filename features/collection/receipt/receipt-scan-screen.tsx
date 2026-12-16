@@ -166,7 +166,7 @@ export function ReceiptScanScreen() {
     setExportNotice('');
     try {
       const file = prepared?.photo === photo && prepared.frame === frame ? prepared.file : await renderReceiptFile(receipt, photo, frame, paperRef.current);
-      const outcome = kind === 'save' ? await saveCardImage(file) : await shareCardImage(file, '영수증');
+      const outcome = kind === 'save' ? await saveCardImage(file) : await shareCardImage(file);
       if (outcome === 'downloaded') setExportNotice(kind === 'save' ? '영수증 이미지를 저장했어요.' : '이 브라우저는 이미지 공유를 지원하지 않아 이미지로 저장했어요.');
     } catch {
       setExportNotice(kind === 'save' ? '이미지를 저장하지 못했어요.' : '공유하지 못했어요.');
