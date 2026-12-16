@@ -8,6 +8,7 @@ import { captureFileName } from './capture';
 import { CutoutEditor } from './cutout-editor';
 import type { CutoutChoice } from './cutout-image';
 import styles from './camera.module.css';
+import { saveCardImage } from '../../collection/resident-card/resident-card-image';
 
 const ICONS = '/figma/ar/camera';
 type Capture = { url: string; file: File; video: boolean };
@@ -73,10 +74,7 @@ export function CameraScreen() {
   }
 
   function save() {
-    const link = Object.assign(document.createElement('a'), { href: capture!.url, download: capture!.file.name });
-    document.body.append(link);
-    link.click();
-    link.remove();
+    void saveCardImage(capture!.file);
   }
 
   function finishCutout(choice: CutoutChoice | null) {
