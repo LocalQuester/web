@@ -93,7 +93,9 @@ export function createArCamera({ root, canvas, video, surface }: CameraElements,
   async function startPreview() {
     if (disposed || previewStream || xr || startingAR || !navigator.mediaDevices?.getUserMedia) return;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: CAMERA_CONSTRAINTS, audio: false });
+      const stream = await navigator.mediaDevices.getUserMedia({ video: CAMERA_CONSTRAINTS, audio: canRecord() })
+        .catch(() => navigator.mediaDevices.getUserMedia({ video: CAMERA_CONSTRAINTS, audio: false }));
+      stream.getAudioTracks().forEach((track) => { track.stop(); stream.removeTrack(track); });
       if (disposed || xr || startingAR || previewStream) return stream.getTracks().forEach((track) => track.stop());
       previewStream = stream;
       void stream.getVideoTracks()[0]?.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] }).catch(() => {});
