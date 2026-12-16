@@ -4,7 +4,7 @@ import { captureFileName, captureSize } from '../features/ar/camera/capture.ts';
 
 test('사진은 원본 크기, 영상은 너비 720px 이하로 줄이고 둘 다 짝수 크기로 맞춘다', () => {
   assert.deepEqual(captureSize(1081, 1921, false), { width: 1080, height: 1920 });
-  assert.deepEqual(captureSize(1080, 1920, true), { width: 720, height: 1280 });
+  assert.deepEqual(captureSize(1440, 2560, true), { width: 1080, height: 1920 });
   assert.deepEqual(captureSize(481, 853, true), { width: 480, height: 852 });
 });
 

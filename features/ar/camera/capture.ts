@@ -1,4 +1,4 @@
-const VIDEO_MAX_WIDTH = 720;
+const VIDEO_MAX_WIDTH = 1080;
 
 export function captureSize(width: number, height: number, forVideo: boolean) {
   const scale = forVideo ? Math.min(1, VIDEO_MAX_WIDTH / width) : 1;
@@ -29,13 +29,13 @@ export function startRecorder(width: number, height: number, audio: MediaStream 
   const chunks: Blob[] = [];
   const stream = canvas.captureStream(30);
   audio?.getAudioTracks().forEach((track) => stream.addTrack(track));
-  const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+  const recorder = new MediaRecorder(stream, { ...(mimeType && { mimeType }), videoBitsPerSecond: 8_000_000 });
   recorder.addEventListener('dataavailable', (event) => { if (event.data.size) chunks.push(event.data); });
   recorder.addEventListener('stop', () => {
     audio?.getTracks().forEach((track) => track.stop());
     const type = recorder.mimeType || mimeType || 'video/webm';
     onStop(chunks.length ? new Blob(chunks, { type }) : null, type);
   }, { once: true });
-  recorder.start(1000);
+  recorder.start();
   return { canvas, stop: () => { if (recorder.state !== 'inactive') recorder.stop(); } };
 }
