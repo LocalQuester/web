@@ -13,6 +13,7 @@ export default async function Home() {
   }).catch(() => null);
   if (!result?.ok) redirect('/login');
   const { user } = await result.json();
+  if (!user?.nickname) redirect('/onboarding/terms');
   async function receiptCount() {
     try {
       const response = await fetch(new URL('/stamps', apiUrl!), {

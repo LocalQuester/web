@@ -11,6 +11,7 @@ import { PhotoAlert, type PhotoAlertKind } from './photo-alert';
 import { PhotoCropEditor, type PhotoCandidate } from './photo-crop-editor';
 import { loadPhoto, renderCroppedPhoto } from './photo-crop';
 import { validatePhotoFile } from './photo-validation';
+import { renderAvatar } from '../profile/profile-edit';
 import styles from './profile-photo.module.css';
 
 export function ProfilePhotoScreen() {
@@ -75,6 +76,25 @@ export function ProfilePhotoScreen() {
     }
   }
 
+  async function savePhoto() {
+    if (!photo || busy) return;
+    setBusy(true);
+    try {
+      const image = await loadPhoto(photo.url);
+      const response = await fetch('/api/members/me', {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ avatarUrl: renderAvatar(image, { x: 0, y: 0, size: Math.min(image.naturalWidth, image.naturalHeight) }) }),
+      });
+      if (response.ok) { router.push('/onboarding/complete'); return; }
+      if (response.status === 401) { router.replace('/login'); return; }
+      setAlert('failed');
+    } catch {
+      setAlert('failed');
+    }
+    setBusy(false);
+  }
+
   return <main className={`mobile-shell ${styles.screen} ${photo && !candidate ? styles.selectedScreen : ''}`} aria-busy={busy}>
     <input ref={input} className={styles.fileInput} type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-label="프로필 사진 파일 선택" tabIndex={-1} onChange={selectPhoto} />
     {candidate ? <PhotoCropEditor candidate={candidate} busy={busy} onCancel={() => setCandidate(null)} onSave={saveCrop} /> : <>
@@ -97,7 +117,7 @@ export function ProfilePhotoScreen() {
       </section>
       <div className={styles.footer}>
         <button type="button" className={styles.skip} disabled={busy} onClick={() => { setPhoto(null); router.push('/onboarding/complete'); }}>지금은 건너뛸래요</button>
-        <CtaButton disabled={!photo || busy} onClick={() => router.push('/onboarding/complete')}>{photo ? '완료' : '다음'}</CtaButton>
+        <CtaButton disabled={!photo || busy} onClick={() => void savePhoto()}>{photo ? '완료' : '다음'}</CtaButton>
       </div>
     </>}
     {alert && <PhotoAlert key={alert} kind={alert} onClose={() => setAlert(null)} onChoose={choosePhoto} onSettings={() => setAlert('settings')} />}
