@@ -60,11 +60,6 @@ export function HomeScreen({ preview = false, previewRecords, records, displayNa
             <AiCourseTab preview={preview} />
         </div>
         {tab === 'notifications' && <p className={styles.emptyNotifications}>아직 알림이 없어요.</p>}
-        {!preview && tab !== 'notifications' && (
-          <form action="/api/auth/logout" method="post" onSubmit={() => ['lq:stamps', 'lq:resident-cards', 'lq:passport-stamps', 'lq:passport-number'].forEach(key => localStorage.removeItem(key))}>
-            <button type="submit">로그아웃</button>
-          </form>
-        )}
       </main>
 
       {/* 팀에서 이미 만든 공통 하단 내비게이션을 재사용합니다. */}
