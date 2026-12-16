@@ -67,7 +67,7 @@ export function CameraScreen() {
 
   async function share() {
     try {
-      await navigator.share({ files: [capture!.file], title: '로컬 퀘스터 AR' });
+      await navigator.share({ files: [capture!.file] });
     } catch (error) {
       if (error instanceof Error && error.name !== 'AbortError') setStatus(`공유하지 못했어요: ${error.message}`);
     }

@@ -259,10 +259,10 @@ export async function saveCardImage(file: File): Promise<SaveOutcome> {
   return 'downloaded';
 }
 
-export async function shareCardImage(file: File, title: string): Promise<SaveOutcome> {
+export async function shareCardImage(file: File): Promise<SaveOutcome> {
   if (canShareFile(file)) {
     try {
-      await navigator.share({ files: [file], title });
+      await navigator.share({ files: [file] });
       return 'shared';
     } catch (error) {
       if (isAbort(error)) return 'cancelled';
