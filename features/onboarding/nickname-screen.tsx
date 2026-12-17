@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CtaButton } from '../../components/ui/cta-button';
 import { useProfileDraft } from './profile-draft-provider';
 import { NicknameField } from './nickname-field';
@@ -18,10 +18,14 @@ export function NicknameScreen() {
   const [serverStatus, setServerStatus] = useState<NicknameStatus | null>(null);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
+  const latestRequest = useRef(0);
   const status = serverStatus ?? validateNickname(nickname);
   const canContinue = status === 'valid' && !isComposing && !saving;
 
+  useEffect(() => () => { latestRequest.current += 1; }, []);
+
   async function save() {
+    const request = ++latestRequest.current;
     setSaving(true);
     setFailed(false);
     const response = await fetch('/api/members/me', {
@@ -30,6 +34,7 @@ export function NicknameScreen() {
       body: JSON.stringify({ nickname: nickname.normalize('NFC') }),
     }).catch(() => null);
     const body = await response?.json().catch(() => ({}));
+    if (request !== latestRequest.current) return;
     if (response?.ok) { router.push('/onboarding/profile-photo'); return; }
     setSaving(false);
     if (response?.status === 401) router.replace('/login');
