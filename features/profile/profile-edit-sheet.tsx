@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { CtaButton } from '../../components/ui/cta-button';
 import { NicknameField } from '../onboarding/nickname-field';
-import { nicknameMessages, nicknameStatus, type NicknameStatus } from '../onboarding/nickname-status';
+import { nicknameMessages, type NicknameStatus } from '../onboarding/nickname-status';
+import { validateNickname } from '../onboarding/nickname-validation';
 import { PhotoCropEditor, type PhotoCandidate } from '../onboarding/photo-crop-editor';
 import { loadPhoto } from '../onboarding/photo-crop';
 import { validatePhotoFile } from '../onboarding/photo-validation';
@@ -24,7 +25,7 @@ export function ProfileEditSheet({ nickname: current, avatarUrl, onClose }: { ni
   const [candidate, setCandidate] = useState<PhotoCandidate | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const status = nicknameStatus(nickname, current);
+  const status = validateNickname(nickname);
   const changes = profileChanges(current, nickname, avatar);
   const canSave = !isComposing && !busy && !!changes && (nickname === current || status === 'valid');
   const preview = avatar ?? avatarUrl;
@@ -90,7 +91,8 @@ export function ProfileEditSheet({ nickname: current, avatarUrl, onClose }: { ni
   return <dialog
     ref={dialog}
     className={`${styles.sheet} ${candidate ? styles.full : ''}`}
-    aria-labelledby="profile-edit-title"
+    aria-labelledby={candidate ? undefined : 'profile-edit-title'}
+    aria-label={candidate ? '사진 자르기' : undefined}
     onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}
     onClick={event => { if (event.target === event.currentTarget && !busy) onClose(); }}
   >
@@ -112,7 +114,7 @@ export function ProfileEditSheet({ nickname: current, avatarUrl, onClose }: { ni
         value={nickname}
         status={status}
         isComposing={isComposing}
-        onValueChange={value => { setNickname(value); setError(''); }}
+        onValueChange={value => { if (busy) return; setNickname(value); setError(''); }}
         onComposingChange={setIsComposing}
       />
 

@@ -7,7 +7,8 @@ import { useState } from 'react';
 import { CtaButton } from '../../components/ui/cta-button';
 import { useProfileDraft } from './profile-draft-provider';
 import { NicknameField } from './nickname-field';
-import { nicknameMessages, nicknameStatus, type NicknameStatus } from './nickname-status';
+import { nicknameMessages, type NicknameStatus } from './nickname-status';
+import { validateNickname } from './nickname-validation';
 import styles from './nickname.module.css';
 
 export function NicknameScreen() {
@@ -17,7 +18,7 @@ export function NicknameScreen() {
   const [serverStatus, setServerStatus] = useState<NicknameStatus | null>(null);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
-  const status = serverStatus ?? nicknameStatus(nickname);
+  const status = serverStatus ?? validateNickname(nickname);
   const canContinue = status === 'valid' && !isComposing && !saving;
 
   async function save() {
@@ -55,7 +56,7 @@ export function NicknameScreen() {
             value={nickname}
             status={status}
             isComposing={isComposing}
-            onValueChange={value => { setNickname(value); setServerStatus(null); setFailed(false); }}
+            onValueChange={value => { if (saving) return; setNickname(value); setServerStatus(null); setFailed(false); }}
             onComposingChange={setIsComposing}
           />
           {failed && <p className={` ${styles.error}`} role="alert">저장하지 못했어요. 잠시 후 다시 시도해 주세요</p>}
