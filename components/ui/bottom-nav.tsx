@@ -17,7 +17,7 @@ const tabs: {
   { id: 'map', label: '지도', href: '/map' },
   { id: 'ar', label: 'AR', href: '/ar' },
   { id: 'collection', label: '수집', href: '/collection' },
-  { id: 'profile', label: '프로필' },
+  { id: 'profile', label: '프로필', href: '/profile' },
 ];
 
 const icons = {
