@@ -1,7 +1,7 @@
 .main { display: grid; gap: 30px; }
 .main h1, .main h2, .main p { margin: 0; }
-.story { flex: 0 0 calc(100% - 32px); min-width: 0; scroll-snap-align: center; background: #fff; border: 1px solid #d7ddd9; border-radius: 20px; padding: 25px 21px 26px; color: #1f5a3a; }
-.story h1 { margin-left: 0; font-size: 46px; line-height: 1.04; font-weight: 800; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.story { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; background: #fff; border: 1px solid #d7ddd9; border-radius: 20px; padding: 25px 21px 26px; color: #1f5a3a; }
+.story h1 { margin-left: 0; font-size: 46px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .story h1 span { display: block; color: rgb(47 125 80 / 45%); }
 .story .distance { margin-top: 49px; font-weight: 600; font-size: 15px; text-align: right; color: #39815a; }
 .story .intro { margin: 22px 0; color: #4d5d53; font-size: 13px; line-height: 1.5; }
@@ -16,7 +16,8 @@
 .recommend span { margin-top: 8px; color: #3d5447; font-size: 13px; line-height: 1.4; }
 .recommend i { margin-top: auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: white; }
 .main > section { min-width: 0; }
-.gallery { margin-top: 10px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.gallery { margin-top: 10px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.gallery::-webkit-scrollbar { display: none; }
 .benefitCard { position: relative; flex: 0 0 128px; height: 177px; overflow: hidden; border-radius: 5px; scroll-snap-align: start; background: #315743; color: white; text-decoration: none; }
 .benefitCard img { width: 100%; height: 100%; object-fit: cover; }
 .benefitCard:focus-visible { outline: 3px solid #89e5ac; outline-offset: -3px; }
@@ -45,8 +46,6 @@
 }
 .badge[aria-pressed="true"] { background: #2e7d4f; color: white; }
 
-.records { display: flex; gap: 20px; overflow-x: auto; padding-block: 1px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.records::before, .records::after { content: ""; flex: 0 0 0; }
-.records { column-gap: 16px; }
+.records { display: flex; gap: 16px; overflow-x: auto; padding-block: 1px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .main .sectionTitle { font-size: 20px; line-height: 28px; margin-bottom: 14px; letter-spacing: -.035em; }
 .distance strong { font-size: 46px; line-height: 18px; }
