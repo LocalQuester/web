@@ -17,7 +17,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <Image src="/figma/google.png" alt="" width={24} height={24} unoptimized /><span>Google로 시작하기</span>
         </Link>
       </div>
-      {error && <p className="login-error" role="alert">로그인을 시작하거나 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>}
+      {error && <p className="login-error" role="alert">로그인을 시작하거나 완료하지 못했습니다.<br />잠시 후 다시 시도해 주세요.</p>}
       <p className="login-terms">회원가입 시 LOCAL QUESTER의<br />개인정보 처리방침 및 이용약관에 동의하게 됩니다</p>
     </section>
   </main>;
