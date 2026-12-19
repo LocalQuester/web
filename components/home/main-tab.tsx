@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import { usePassportStamps } from '../../features/collection/passport/passport-store';
 import benefits from './tour-benefits.json';
 import styles from './main-tab.module.css';
@@ -11,6 +11,10 @@ const filters = [
 ];
 export function MainTab({ name, records, previewRecords = false, onRecommend }: { name: string; records?: { receipts: number | null }; previewRecords?: boolean; onRecommend: (trigger: HTMLButtonElement) => void }) {
   const [filter, setFilter] = useState('인기');
+  const [dragging, setDragging] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number; active: boolean } | null>(null);
+  const suppressClickRef = useRef(false);
   const passport = usePassportStamps();
   const regions = records ? passport.length : undefined;
   const hasRecords = Boolean(records?.receipts || regions);
@@ -19,6 +23,37 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
     if (filter === '인기') return card.weeklyRank !== null;
     return card.category === filter;
   });
+  const scrollGallery = (direction: number) => {
+    const gallery = galleryRef.current;
+    if (gallery) gallery.scrollBy({ left: direction * gallery.clientWidth, behavior: 'smooth' });
+  };
+  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    dragRef.current = { pointerId: event.pointerId, startX: event.clientX, scrollLeft: event.currentTarget.scrollLeft, active: false };
+  };
+  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (!drag.active && Math.abs(event.clientX - drag.startX) < 5) return;
+    if (!drag.active) {
+      drag.active = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setDragging(true);
+    }
+    event.currentTarget.scrollLeft = drag.scrollLeft + drag.startX - event.clientX;
+    event.preventDefault();
+  };
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.active) {
+      suppressClickRef.current = true;
+      window.setTimeout(() => { suppressClickRef.current = false; }, 0);
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    dragRef.current = null;
+    setDragging(false);
+  };
 
   return (
     <div className={styles.main}>
@@ -43,7 +78,15 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
               onClick={() => setFilter(value)}>{label}</button>
           ))}
         </div>
-        <div key={filter} className={styles.gallery} role="region" aria-label="지역별 할인 혜택, 좌우로 넘기기" tabIndex={cards.length ? 0 : -1}>
+        <div className={styles.galleryControls} role="group" aria-label="혜택 카드 이동">
+          <button type="button" onClick={() => scrollGallery(-1)} aria-label="이전 혜택 카드">‹</button>
+          <button type="button" onClick={() => scrollGallery(1)} aria-label="다음 혜택 카드">›</button>
+        </div>
+        <div key={filter} ref={galleryRef} className={styles.gallery} data-dragging={dragging} role="region" aria-label="지역별 할인 혜택, 좌우로 넘기기" tabIndex={cards.length ? 0 : -1}
+          onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
+          onPointerLeave={event => { if (dragRef.current && !dragRef.current.active) endDrag(event); }}
+          onClickCapture={event => { if (suppressClickRef.current && event.detail !== 0) { event.preventDefault(); event.stopPropagation(); suppressClickRef.current = false; } }}
+          onDragStart={event => event.preventDefault()}>
           {cards.map(({ id, region, name, offer, photo }) => (
             <a key={id} className={styles.benefitCard} href={tourSite + '/biz/mbrb/mbrbPtcl.do?mbrbId=' + id}>
               <img src={tourSite + '/upload/mbrb/' + photo} alt="" loading="lazy" width="128" height="177"
