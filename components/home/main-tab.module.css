@@ -16,8 +16,7 @@
 .recommend span { margin-top: 8px; color: #3d5447; font-size: 13px; line-height: 1.4; }
 .recommend i { margin-top: auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: white; }
 .main > section { min-width: 0; }
-.gallery { margin-top: 10px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-.gallery::-webkit-scrollbar { display: none; }
+.gallery { margin-top: 10px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .benefitCard { position: relative; flex: 0 0 128px; height: 177px; overflow: hidden; border-radius: 5px; scroll-snap-align: start; background: #315743; color: white; text-decoration: none; }
 .benefitCard img { width: 100%; height: 100%; object-fit: cover; }
 .benefitCard:focus-visible { outline: 3px solid #89e5ac; outline-offset: -3px; }
