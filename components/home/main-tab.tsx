@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react';
+import Image from 'next/image';
 import { usePassportStamps } from '../../features/collection/passport/passport-store';
 import benefits from './tour-benefits.json';
 import styles from './main-tab.module.css';
@@ -59,8 +60,8 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
         <p className={styles.distance}>총 이동 {trip ? <strong>74.8</strong> : '-'} km</p>
         <p className={styles.intro}>{trip ? <>한반도섬을 포함해 총 7곳을 방문하셨네요!<br />지역 특산품 구매에 가장 많은 비용을 사용했어요.</> : hasRecords ? '여행 중 남긴 방문과 소비 기록이에요.' : unavailable ? '여행 기록을 모두 불러오지 못했어요.' : <>첫 방문 코스와 영수증으로 남긴 소비 기록이 모여<br />나만의 여행 이야기가 완성돼요.</>}</p>
         <div className={styles.stats}>
-          <article><h2>{records ? '방문 지역' : '방문 코스'}</h2><img src={assets + '/route.svg'} alt="" width="110" height="82" /><p>{trip ? '7곳' : regions !== undefined ? `${regions}곳` : '- 곳'}</p></article>
-          <article><h2>소비 기록</h2><img src={assets + '/spending.svg'} alt="" width="105" height="72" /><p>{trip ? '5건' : records?.receipts != null ? `${records.receipts}건` : '- 건'}</p></article>
+          <article><h2>{records ? '방문 지역' : '방문 코스'}</h2><Image src={assets + '/route.svg'} alt="" width={110} height={82} unoptimized /><p>{trip ? '7곳' : regions !== undefined ? `${regions}곳` : '- 곳'}</p></article>
+          <article><h2>소비 기록</h2><Image src={assets + '/spending.svg'} alt="" width={105} height={72} unoptimized /><p>{trip ? '5건' : records?.receipts != null ? `${records.receipts}건` : '- 건'}</p></article>
         </div>
       </section>
         ))}
@@ -80,7 +81,7 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
           onDragStart={event => event.preventDefault()}>
           {cards.map(({ id, region, name, offer, photo }) => (
             <a key={id} className={styles.benefitCard} href={tourSite + '/biz/mbrb/mbrbPtcl.do?mbrbId=' + id}>
-              <img src={tourSite + '/upload/mbrb/' + photo} alt="" loading="lazy" width="128" height="177"
+              <Image src={tourSite + '/upload/mbrb/' + photo} alt="" loading="lazy" width={128} height={177} unoptimized
                 onError={(event) => { event.currentTarget.hidden = true; }} />
               <span className={styles.caption}>
                 <small>{region}</small>
@@ -95,7 +96,7 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
       <button className={styles.recommend} onClick={event => onRecommend(event.currentTarget)} type="button">
         <strong>AI 코스 추천</strong>
         <span>어떤 여행을 원하세요?<br />취향에 맞는 곳을 추천해 드려요</span>
-        <i><img src={assets + '/arrow.svg'} width="16" height="16" alt="" /></i>
+        <i><Image src={assets + '/arrow.svg'} width={16} height={16} alt="" unoptimized /></i>
       </button>
       </section>
     </div>
