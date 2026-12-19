@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { BottomNav } from '../ui/bottom-nav';
 import { MainTab } from './main-tab';
@@ -10,12 +11,13 @@ type HomeTab = 'main' | 'ai' | 'notifications';
 
 type HomeScreenProps = {
   preview?: boolean;
+  previewRecommendationAvailable?: boolean;
   previewRecords?: boolean;
   records?: { receipts: number | null };
   displayName?: string | null;
 };
 
-export function HomeScreen({ preview = false, previewRecords, records, displayName }: HomeScreenProps) {
+export function HomeScreen({ preview = false, previewRecommendationAvailable = true, previewRecords, records, displayName }: HomeScreenProps) {
   const [tab, setTab] = useState<HomeTab>('main');
   const scrollArea = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -36,25 +38,26 @@ export function HomeScreen({ preview = false, previewRecords, records, displayNa
         <div className={styles.statusBar} aria-hidden="true">
           <span>9:41</span>
           <div className={styles.statusIcons}>
-            <img alt="" src="/figma/home/signal.svg" width="19.2" height="12.2" />
-            <img alt="" src="/figma/home/wifi.svg" width="17.14" height="12.33" />
+            <Image alt="" src="/figma/home/signal.svg" width={19.2} height={12.2} unoptimized />
+            <Image alt="" src="/figma/home/wifi.svg" width={17.14} height={12.33} unoptimized />
             <span className={styles.battery} />
           </div>
         </div>
       )}
 
       {tab === 'main' ? <header className={styles.brandBar}>
-        <img src="/figma/home/main/brand.svg" width="221" height="22" alt="LOCAL QUESTER" />
+        <Image src="/figma/home/main/brand.svg" width={221} height={22} alt="LOCAL QUESTER" unoptimized />
         <button type="button" className={styles.bellButton} aria-label="알림 열기" onClick={event => showTab('notifications', event.currentTarget)}>
-          <img src="/figma/home/main/bell.svg" width="18" height="22" alt="" />
+          <Image src="/figma/home/main/bell.svg" width={18} height={22} alt="" unoptimized />
         </button>
       </header> : <header className={styles.courseHeader}>
-        <button type="button" aria-label="홈으로" onClick={() => showTab('main')}><img src="/figma/terms/back.svg" alt="" width="24" height="24" /></button>
+        <button type="button" aria-label="홈으로" onClick={() => showTab('main')}><Image src="/figma/terms/back.svg" alt="" width={24} height={24} unoptimized /></button>
         <h1 ref={heading} tabIndex={-1}>{tab === 'ai' ? 'AI 코스 추천' : '알림'}</h1>
       </header>}
       <main ref={scrollArea} className={tab === 'main' ? styles.mainContent : styles.aiContent}>
         <div hidden={tab !== 'main'}>
-          <MainTab records={records} previewRecords={previewRecords} name={displayName || (preview ? '길동' : '여행자')} onRecommend={trigger => showTab('ai', trigger)} />
+          <MainTab records={records} preview={preview} previewRecords={previewRecords} name={displayName || (preview ? '길동' : '여행자')}
+            onRecommend={trigger => { if (!preview || previewRecommendationAvailable) showTab('ai', trigger); }} recommendationUnavailable={preview && !previewRecommendationAvailable} />
         </div>
         <div hidden={tab !== 'ai'}>
             <AiCourseTab preview={preview} />

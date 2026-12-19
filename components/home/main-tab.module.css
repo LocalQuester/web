@@ -15,6 +15,8 @@
 .recommend strong { font-size: 24px; font-weight: 600; }
 .recommend span { margin-top: 8px; color: #3d5447; font-size: 13px; line-height: 1.4; }
 .recommend i { margin-top: auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: white; }
+.recommend:disabled { cursor: default; }
+.recommend:disabled i { display: none; }
 .main > section { min-width: 0; }
 .gallery { margin-top: 10px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; user-select: none; }
 .gallery[data-dragging="true"] { cursor: grabbing; scroll-snap-type: none; }

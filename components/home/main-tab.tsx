@@ -10,12 +10,12 @@ const filters = [
   ['주간 TOP10', '인기'], ['즐거운 체험', '체험'],
   ['다양한 볼거리', '관람'], ['숙박 고민 끝!', '숙박'], ['식도락 여행', '음식'], ['특산물을 찾아서', '쇼핑'],
 ];
-export function MainTab({ name, records, previewRecords = false, onRecommend }: { name: string; records?: { receipts: number | null }; previewRecords?: boolean; onRecommend: (trigger: HTMLButtonElement) => void }) {
+export function MainTab({ name, records, preview = false, previewRecords = false, recommendationUnavailable = false, onRecommend }: { name: string; records?: { receipts: number | null }; preview?: boolean; previewRecords?: boolean; recommendationUnavailable?: boolean; onRecommend: (trigger: HTMLButtonElement) => void }) {
   const [filter, setFilter] = useState('인기');
   const [dragging, setDragging] = useState(false);
   const dragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number; active: boolean } | null>(null);
   const suppressClickRef = useRef(false);
-  const passport = usePassportStamps();
+  const passport = usePassportStamps(!preview);
   const regions = records ? passport.length : undefined;
   const hasRecords = Boolean(records?.receipts || regions);
   const unavailable = records?.receipts === null;
@@ -30,6 +30,7 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
   const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    if ((event.buttons & 1) === 0) { endDrag(event); return; }
     if (!drag.active && Math.abs(event.clientX - drag.startX) < 5) return;
     if (!drag.active) {
       drag.active = true;
@@ -71,7 +72,7 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
         <div className={styles.filters} role="group" aria-label="혜택 카테고리">
           {filters.map(([label, value]) => (
             <button key={value} type="button" className={styles.badge} aria-pressed={filter === value}
-              onClick={() => setFilter(value)}>{label}</button>
+              onClick={() => { dragRef.current = null; setDragging(false); setFilter(value); }}>{label}</button>
           ))}
         </div>
         <div key={filter} className={styles.gallery} data-dragging={dragging} role="region" aria-label="지역별 할인 혜택, 좌우로 넘기기" tabIndex={cards.length ? 0 : -1}
@@ -93,9 +94,9 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
         </div>
       </section>
       <section><h2 className={styles.sectionTitle}>이런 곳은 어때요?</h2>
-      <button className={styles.recommend} onClick={event => onRecommend(event.currentTarget)} type="button">
+      <button className={styles.recommend} onClick={event => onRecommend(event.currentTarget)} type="button" disabled={recommendationUnavailable}>
         <strong>AI 코스 추천</strong>
-        <span>어떤 여행을 원하세요?<br />취향에 맞는 곳을 추천해 드려요</span>
+        <span>{recommendationUnavailable ? <>미리보기에서는 AI 코스 추천을<br />사용할 수 없어요.</> : <>어떤 여행을 원하세요?<br />취향에 맞는 곳을 추천해 드려요</>}</span>
         <i><Image src={assets + '/arrow.svg'} width={16} height={16} alt="" unoptimized /></i>
       </button>
       </section>
