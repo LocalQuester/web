@@ -19,7 +19,8 @@
 .galleryControls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 .galleryControls button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid #d7ddd9; border-radius: 50%; background: #fff; color: #27312b; font: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
 .galleryControls button:focus-visible { outline: 3px solid #2e7d4f; outline-offset: 2px; }
-.gallery { margin-top: 6px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.gallery { margin-top: 6px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; user-select: none; }
+.gallery[data-dragging="true"] { cursor: grabbing; scroll-snap-type: none; }
 .gallery::-webkit-scrollbar { display: none; }
 .benefitCard { position: relative; flex: 0 0 128px; height: 177px; overflow: hidden; border-radius: 5px; scroll-snap-align: start; background: #315743; color: white; text-decoration: none; }
 .benefitCard img { width: 100%; height: 100%; object-fit: cover; }
