@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { usePassportStamps } from '../../features/collection/passport/passport-store';
 import benefits from './tour-benefits.json';
 import styles from './main-tab.module.css';
@@ -11,6 +11,7 @@ const filters = [
 ];
 export function MainTab({ name, records, previewRecords = false, onRecommend }: { name: string; records?: { receipts: number | null }; previewRecords?: boolean; onRecommend: (trigger: HTMLButtonElement) => void }) {
   const [filter, setFilter] = useState('인기');
+  const galleryRef = useRef<HTMLDivElement>(null);
   const passport = usePassportStamps();
   const regions = records ? passport.length : undefined;
   const hasRecords = Boolean(records?.receipts || regions);
@@ -19,6 +20,10 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
     if (filter === '인기') return card.weeklyRank !== null;
     return card.category === filter;
   });
+  const scrollGallery = (direction: number) => {
+    const gallery = galleryRef.current;
+    if (gallery) gallery.scrollBy({ left: direction * gallery.clientWidth, behavior: 'smooth' });
+  };
 
   return (
     <div className={styles.main}>
@@ -43,7 +48,11 @@ export function MainTab({ name, records, previewRecords = false, onRecommend }: 
               onClick={() => setFilter(value)}>{label}</button>
           ))}
         </div>
-        <div key={filter} className={styles.gallery} role="region" aria-label="지역별 할인 혜택, 좌우로 넘기기" tabIndex={cards.length ? 0 : -1}>
+        <div className={styles.galleryControls} role="group" aria-label="혜택 카드 이동">
+          <button type="button" onClick={() => scrollGallery(-1)} aria-label="이전 혜택 카드">‹</button>
+          <button type="button" onClick={() => scrollGallery(1)} aria-label="다음 혜택 카드">›</button>
+        </div>
+        <div key={filter} ref={galleryRef} className={styles.gallery} role="region" aria-label="지역별 할인 혜택, 좌우로 넘기기" tabIndex={cards.length ? 0 : -1}>
           {cards.map(({ id, region, name, offer, photo }) => (
             <a key={id} className={styles.benefitCard} href={tourSite + '/biz/mbrb/mbrbPtcl.do?mbrbId=' + id}>
               <img src={tourSite + '/upload/mbrb/' + photo} alt="" loading="lazy" width="128" height="177"
