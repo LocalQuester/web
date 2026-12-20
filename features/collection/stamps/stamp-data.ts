@@ -19,7 +19,7 @@ export const STAMP_SLOTS = [
 
 export function formatStampDate(date: string) {
   const [, month, day] = date.split('-');
-  return `${Number(month)}.${day}`;
+  return `${month.padStart(2, '0')}.${day}`;
 }
 
 export function stampCountMessage(count: number) {

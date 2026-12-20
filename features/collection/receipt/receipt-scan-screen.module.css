@@ -4,10 +4,13 @@
 .back:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
 .title { margin: 0; color: #27312b; font-size: 20px; font-weight: 500; line-height: 1.4; }
 
+.exit { position: absolute; top: calc(env(safe-area-inset-top) + 11px); right: 16px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.exit:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50%; }
+
 .fullScreen { background: #17201b; }
 .camera { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-.frame { position: absolute; top: calc(max(54px, env(safe-area-inset-top)) + 80px); left: 36px; right: 36px; bottom: calc(34.3px + env(safe-area-inset-bottom)); pointer-events: none; }
+.frame { position: absolute; top: calc(max(54px, env(safe-area-inset-top)) + 80px); left: 36px; right: 36px; bottom: calc(124.8px + env(safe-area-inset-bottom)); pointer-events: none; }
 
 .corner { position: absolute; width: 32px; height: 29.745px; }
 .corner img { position: absolute; left: -6.25%; top: -6.72%; width: 112.5%; height: 113.44%; }
@@ -17,9 +20,9 @@
 .bottomRight { right: 0; bottom: 0; transform: scaleY(-1); }
 
 .gallery, .shutter { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
-.gallery { left: 61px; bottom: calc(69.3px + env(safe-area-inset-bottom)); width: 39.216px; height: 39.216px; }
+.gallery { left: 61px; bottom: calc(42.8px + env(safe-area-inset-bottom)); width: 39.216px; height: 39.216px; }
 .gallery img { display: block; width: 100%; height: 100%; }
-.shutter { left: 50%; bottom: calc(59px + env(safe-area-inset-bottom)); width: 64px; height: 64px; transform: translateX(-50%); }
+.shutter { left: 50%; bottom: calc(30.4px + env(safe-area-inset-bottom)); width: 64px; height: 64px; transform: translateX(-50%); }
 .shutterOuter, .shutterInner { position: absolute; }
 .shutterOuter { left: 0; top: 0; width: 64px; height: 64px; }
 .shutterInner { left: 2.5px; top: 2.5px; width: 59px; height: 59px; }
