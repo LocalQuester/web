@@ -4,7 +4,7 @@
 .back:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
 .title { margin: 0; color: #27312b; font-size: 20px; font-weight: 500; line-height: 1.4; }
 
-.exit { position: absolute; top: calc(env(safe-area-inset-top) + 11px); right: 16px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.exit { position: absolute; top: calc(env(safe-area-inset-top) + 11px); right: 16px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(23, 32, 27, .45); cursor: pointer; }
 .exit:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50%; }
 
 .fullScreen { background: #17201b; }

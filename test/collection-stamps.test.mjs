@@ -10,6 +10,7 @@ test('스탬프 날짜는 월.일로 짧게 표시한다', () => {
   assert.equal(formatStampDate('2026-05-01'), '05.01');
   assert.equal(formatStampDate('2026-12-07'), '12.07');
   assert.equal(formatStampDate('2026-12-25'), '12.25');
+  assert.equal(formatStampDate('2026'), '2026');
 });
 
 test('모은 개수에 따라 안내 문구가 바뀐다', () => {
