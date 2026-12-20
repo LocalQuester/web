@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { HomeScreen } from '../../components/home/home-screen';
 
 export default async function HomePreviewPage({ searchParams }: { searchParams: Promise<{ records?: string }> }) {
-  // 로그인 없이 UI를 살펴보는 개발 전용 경로입니다.
-  if (process.env.NODE_ENV === 'production') notFound();
-  return <HomeScreen preview previewRecords={(await searchParams).records === 'sample'} />;
+  // 개발 서버와 Vercel 미리보기 배포에서만 샘플 UI를 보여줍니다.
+  if (process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview') notFound();
+  return <HomeScreen preview previewRecommendationAvailable={process.env.NODE_ENV !== 'production'} previewRecords={(await searchParams).records === 'sample'} />;
 }
