@@ -27,8 +27,8 @@ export function ResidentCardView({ entry, nickname, lastVisit, character, onEdit
 
     <h2 id={titleId} className={styles.title}>{region.name}<br />디지털 주민증</h2>
     <dl className={styles.info}>
-      <div><dt>이름</dt><dd>{nickname || '닉네임 없음'}</dd></div>
-      <div><dt>발급일</dt><dd>{card ? formatCardDate(card.issuedAt) : '아직 받지 않았어요'}</dd></div>
+      <div><dt>이름</dt><dd>{card ? nickname || '닉네임 없음' : '-'}</dd></div>
+      <div><dt>발급일</dt><dd>{card ? formatCardDate(card.issuedAt) : '-'}</dd></div>
       <div><dt>최근 방문일</dt><dd>{lastVisit ? formatCardDate(lastVisit) : '-'}</dd></div>
     </dl>
 

@@ -1,0 +1,24 @@
+.sheet { position: fixed; inset: auto 0 0; width: min(100%, 402px); max-width: 100%; max-height: 90dvh; margin: 0 auto; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: #fff; color: #27312b; font: inherit; box-shadow: 0 -3px 12px #17201b0f; overflow-y: auto; }
+.sheet.full { inset: 0; height: 100dvh; max-height: none; border-radius: 0; display: flex; flex-direction: column; padding-top: max(16px, env(safe-area-inset-top)); }
+.sheet[open] { animation: sheet-up .28s cubic-bezier(.2, .8, .3, 1) both; }
+.sheet::backdrop { background: rgb(23 32 27 / 40%); }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
+
+.body { display: flex; flex-direction: column; padding: 12px 16px max(24px, env(safe-area-inset-bottom)); }
+.handle { align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #dee7e1; }
+.title { margin: 20px 0 16px; color: #27312b; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.groupTitle { margin: 20px 0 10px; color: #27312b; font-size: 15px; font-weight: 600; line-height: 1.4; }
+
+.photoButton { align-self: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.photo { display: block; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; background: #eaf5ee; }
+.initial { display: flex; align-items: center; justify-content: center; width: 112px; height: 112px; border-radius: 50%; background: #eaf5ee; color: #2f7d50; font-size: 40px; font-weight: 600; }
+.change { align-self: center; margin-top: 12px; padding: 6px 14px; border: 0; border-radius: 999px; background: #eaf5ee; color: #2f7d50; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.photoButton:focus-visible, .change:focus-visible, .cancel:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.error { margin: 10px 0 0; color: #e45858; font-size: 14px; line-height: 1.4; }
+
+.actions { display: flex; gap: 10px; margin-top: 24px; }
+.cancel { flex: 1; min-height: 64px; border: 1px solid #dee7e1; border-radius: 16px; background: #fff; color: #526158; font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; }
+.cancel:disabled, .change:disabled, .photoButton:disabled { cursor: default; opacity: .6; }
+.save { flex: 2; }

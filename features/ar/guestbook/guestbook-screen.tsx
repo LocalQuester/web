@@ -386,7 +386,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
   const isCustomColor = !(PALETTE as readonly string[]).includes(color);
   const viewing = messages.find(message => message.id === viewingId);
 
-  return <main className={`mobile-shell ${styles.screen}`}>
+  return <main className={`mobile-shell ${styles.screen} ${canWrite ? '' : styles.browse}`}>
     <header className={styles.header}>
       <Link className={styles.back} href="/ar" aria-label="AR 메뉴로 돌아가기">
         <Image src="/figma/ar/back.svg" alt="" width={28} height={28} unoptimized />
@@ -495,7 +495,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
       <div className={styles.dialogContent}>
         <p id="nfc-title" className={styles.dialogTitle}>NFC 태깅</p>
         <p id="nfc-body" className={styles.dialogBody}>
-          {gate === 'ask' ? '방명록 NFC를 찾아 태깅해주세요!' : '방명록 표지판의 NFC에 휴대폰 뒷면을 대 주세요. 태깅하면 작성 화면이 열려요.'}
+          {gate === 'ask' ? '방명록 NFC를 찾아 태깅해주세요!' : '방명록 표지판의 NFC에 휴대폰 뒷면을\n대 주세요. 태깅하면 작성 화면이 열려요.'}
         </p>
       </div>
       <div className={styles.dialogActions}>
@@ -508,7 +508,7 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
       </div>
     </div>}
 
-    <div className={styles.palette} role="radiogroup" aria-label="말풍선 색">
+    {canWrite && <div className={styles.palette} role="radiogroup" aria-label="말풍선 색">
       {PALETTE.map(swatch => <button
         key={swatch}
         type="button"
@@ -530,6 +530,6 @@ export function GuestbookScreen({ spotId }: { spotId: string | null }) {
           aria-label="색 직접 고르기"
         />
       </label>
-    </div>
+    </div>}
   </main>;
 }

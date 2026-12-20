@@ -5,6 +5,8 @@ const STORAGE_KEY = 'lq:passport-stamps';
 const NUMBER_KEY = 'lq:passport-number';
 const CHANGE_EVENT = 'lq:passport-stamps-change';
 const EMPTY: PassportStamp[] = [];
+const emptyStamps = () => EMPTY;
+const subscribeNothing = () => () => {};
 
 let cachedRaw: string | null = null;
 let cached = EMPTY;
@@ -70,9 +72,9 @@ function subscribe(onChange: () => void) {
   };
 }
 
-export function usePassportStamps() {
-  useEffect(() => { void syncPassport(); }, []);
-  return useSyncExternalStore(subscribe, readPassportStamps, () => EMPTY);
+export function usePassportStamps(enabled = true) {
+  useEffect(() => { if (enabled) void syncPassport(); }, [enabled]);
+  return useSyncExternalStore(enabled ? subscribe : subscribeNothing, enabled ? readPassportStamps : emptyStamps, emptyStamps);
 }
 
 export function usePassportNumber() {

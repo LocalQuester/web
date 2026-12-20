@@ -8,6 +8,7 @@ import { captureFileName } from './capture';
 import { CutoutEditor } from './cutout-editor';
 import type { CutoutChoice } from './cutout-image';
 import styles from './camera.module.css';
+import { saveCardImage } from '../../collection/resident-card/resident-card-image';
 
 const ICONS = '/figma/ar/camera';
 type Capture = { url: string; file: File; video: boolean };
@@ -66,17 +67,14 @@ export function CameraScreen() {
 
   async function share() {
     try {
-      await navigator.share({ files: [capture!.file], title: '로컬 퀘스터 AR' });
+      await navigator.share({ files: [capture!.file] });
     } catch (error) {
       if (error instanceof Error && error.name !== 'AbortError') setStatus(`공유하지 못했어요: ${error.message}`);
     }
   }
 
   function save() {
-    const link = Object.assign(document.createElement('a'), { href: capture!.url, download: capture!.file.name });
-    document.body.append(link);
-    link.click();
-    link.remove();
+    void saveCardImage(capture!.file);
   }
 
   function finishCutout(choice: CutoutChoice | null) {

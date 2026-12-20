@@ -23,7 +23,6 @@
 .listHeader { flex-shrink: 0; display: flex; align-items: baseline; justify-content: space-between; width: 354px; margin: 30px auto 0; }
 .listTitle { margin: 0; color: #2f3a33; font-size: 18px; font-weight: 700; line-height: 21px; }
 .listCount { margin-left: 13px; color: #2f7d50; }
-.hint { margin: 0; color: #7a8a80; font-size: 12px; line-height: normal; }
 
 @media (max-width: 370px) {
   .plate, .actionArea, .listHeader { width: calc(100% - 16px); }

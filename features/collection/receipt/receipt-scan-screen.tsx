@@ -166,7 +166,7 @@ export function ReceiptScanScreen() {
     setExportNotice('');
     try {
       const file = prepared?.photo === photo && prepared.frame === frame ? prepared.file : await renderReceiptFile(receipt, photo, frame, paperRef.current);
-      const outcome = kind === 'save' ? await saveCardImage(file) : await shareCardImage(file, '영수증');
+      const outcome = kind === 'save' ? await saveCardImage(file) : await shareCardImage(file);
       if (outcome === 'downloaded') setExportNotice(kind === 'save' ? '영수증 이미지를 저장했어요.' : '이 브라우저는 이미지 공유를 지원하지 않아 이미지로 저장했어요.');
     } catch {
       setExportNotice(kind === 'save' ? '이미지를 저장하지 못했어요.' : '공유하지 못했어요.');
@@ -181,12 +181,14 @@ export function ReceiptScanScreen() {
     {phase === 'capture' && <video ref={videoRef} className={styles.camera} playsInline muted />}
     {phase === 'scanning' && image && <Image className={styles.camera} src={image.url} alt="" fill unoptimized />}
 
-    <header className={styles.header}>
+    {fullScreen ? <button type="button" className={styles.exit} onClick={() => router.replace('/collection/stamps')} aria-label="스캔 종료">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button> : <header className={styles.header}>
       <Link className={styles.back} href="/collection/stamps" replace aria-label="스탬프 화면으로 돌아가기">
         <Image src="/figma/collection/back.svg" alt="" width={28} height={28} unoptimized />
       </Link>
       <h1 className={styles.title}>영수증 스캔</h1>
-    </header>
+    </header>}
 
     {fullScreen && <div className={styles.frame}>
       <span className={`${styles.corner} ${styles.topLeft}`} aria-hidden="true"><Image src={`${ASSETS}/corner-left.svg`} alt="" width={36} height={33.7447} unoptimized /></span>

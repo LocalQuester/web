@@ -86,7 +86,7 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
     setNotice('');
     try {
       const file = prepared?.key === contentKey ? prepared.file : await renderCardFile(content, plateRef.current);
-      const outcome = kind === 'save' ? await saveCardImage(file) : await shareCardImage(file, '디지털 주민증');
+      const outcome = kind === 'save' ? await saveCardImage(file) : await shareCardImage(file);
       if (outcome === 'downloaded') {
         setNotice(kind === 'save' ? '주민증 이미지를 저장했어요.' : '이 브라우저는 이미지 공유를 지원하지 않아 이미지로 저장했어요.');
       }
@@ -140,7 +140,6 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
         <h2 id="resident-card-list" className={styles.listTitle}>
           모은 주민증 <span className={styles.listCount}>{issuedCount(entries)}개</span>
         </h2>
-        <p className={styles.hint} aria-hidden>좌우로 넘겨 보기 ↔</p>
       </div>
 
       <RegionWheel
