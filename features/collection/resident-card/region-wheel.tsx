@@ -206,7 +206,7 @@ export function RegionWheel({ entries, position, onPositionChange, labelledBy }:
         {isSelected ? (
           <span className={styles.selectedLabel} style={{ top: 50 * layout.scale + 6.5, opacity: layout.opacity }} aria-hidden>
             <span className={styles.selectedName}>{region.name}</span>
-            <span className={styles.selectedDate}>{card ? `${formatCardDate(card.issuedAt)} 발급` : '아직 받지 않았어요'}</span>
+            <span className={styles.selectedDate}>{card ? `${formatCardDate(card.issuedAt)} 발급` : '-'}</span>
           </span>
         ) : (
           <span

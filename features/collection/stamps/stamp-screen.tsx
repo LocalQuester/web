@@ -18,9 +18,9 @@ function CollectedStamp({ stamp }: { stamp: Stamp }) {
   const arcId = useId();
   return <>
     <Image className={styles.badge} src={`${ASSETS}/stamp-badge.svg`} alt="" width={70} height={69.9905} unoptimized />
-    <Image className={styles.star} src={`${ASSETS}/stamp-star.svg`} alt="" width={8} height={8} unoptimized />
     <Image className={styles.pinBody} src={`${ASSETS}/stamp-pin-body.svg`} alt="" width={27} height={37} unoptimized />
     <Image className={styles.pinDot} src={`${ASSETS}/stamp-pin-dot.svg`} alt="" width={19} height={19} unoptimized />
+    <Image className={styles.star} src={`${ASSETS}/stamp-star.svg`} alt="" width={8} height={8} unoptimized />
     <svg className={styles.date} viewBox="0 0 70 70" aria-hidden="true">
       <path id={arcId} d="M1.93 38A33 27.5 0 0 1 67.93 38" fill="none" />
       <text><textPath href={`#${arcId}`} startOffset="50%">{formatStampDate(stamp.date)}</textPath></text>

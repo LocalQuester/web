@@ -233,7 +233,7 @@ export function QuesterCreateScreen() {
 
     <div className={`${styles.tools} ${locked ? styles.faded : ''}`}>
       <button type="button" className={styles.iconButton} aria-label="대칭" aria-pressed={mirror} disabled={locked} onClick={() => setMirror(value => !value)}>{icon('mirror')}</button>
-      <button type="button" className={styles.iconButton} aria-label="모눈" aria-pressed={showGrid} disabled={locked} onClick={() => setShowGrid(value => !value)}>{icon('grid', 18)}</button>
+      <button type="button" className={styles.iconButton} aria-label="모눈" aria-pressed={showGrid} disabled={locked} onClick={() => setShowGrid(value => !value)}>{icon('grid')}</button>
       <span className={styles.divider} />
       <button
         type="button"

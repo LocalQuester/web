@@ -15,7 +15,7 @@
 .slot { position: absolute; width: 70px; height: 70px; }
 .slot > img, .slot > span, .slot > svg { position: absolute; }
 .badge { left: 0; top: 0; width: 70px; height: 69.9905px; }
-.star { left: 46.93px; top: 14px; width: 8px; height: 8px; }
+.star { left: 31.43px; top: 28.5px; width: 8px; height: 8px; }
 .pinBody { left: 21.93px; top: 19px; width: 27px; height: 37px; }
 .pinDot { left: 25.93px; top: 23px; width: 19px; height: 19px; }
 .date { left: 0; top: 0; width: 70px; height: 70px; overflow: visible; fill: #fff; font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }

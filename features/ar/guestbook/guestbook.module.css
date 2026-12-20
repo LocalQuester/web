@@ -4,6 +4,7 @@
   --palette-bottom: max(16.4px, env(safe-area-inset-bottom));
   --palette-space: calc(var(--palette-bottom) + 27.6px);
 }
+.browse { --palette-space: var(--palette-bottom); }
 .header { position: absolute; z-index: 1; top: var(--header-top); left: 0; right: 0; height: 60px; display: flex; justify-content: center; padding-top: 16px; pointer-events: none; }
 .back { position: absolute; top: 16px; left: 16px; display: inline-flex; width: 28px; height: 28px; pointer-events: auto; }
 .back:focus-visible, .swatch:focus-visible, .start:focus-visible { outline: 2px solid #2f7d50; outline-offset: 3px; }
@@ -22,7 +23,7 @@
 .starting { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; margin: 0; background: #fff; color: #000; font-size: 15px; font-weight: 600; }
 
 .align { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.align .start { position: static; transform: none; margin-top: 150px; }
+.align .start { top: min(calc(50% + 92px), calc(100% - 72px)); transform: translateX(-50%); }
 .crosshair { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; transform: translate(-50%, -50%); border: 2px dashed rgba(255, 255, 255, .85); border-radius: 12px; }
 .alignText { position: absolute; top: 18%; margin: 0; padding: 8px 14px; border-radius: 12px; background: rgba(23, 32, 27, .6); color: #fff; font-size: 13px; line-height: 1.5; text-align: center; }
 .recenter { position: absolute; top: calc(var(--header-top) + 16px); right: 16px; z-index: 20000; padding: 6px 11px; border: 0; border-radius: 999px; background: rgba(23, 32, 27, .55); color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
@@ -55,7 +56,7 @@
 .dialog { position: absolute; z-index: 50000; left: 50%; top: 50%; width: 270px; transform: translate(-50%, -50%); overflow: hidden; border-radius: 14px; background: rgba(242, 242, 242, .8); -webkit-backdrop-filter: blur(11px); backdrop-filter: blur(11px); }
 .dialogContent { display: flex; flex-direction: column; gap: 4px; padding: 16px; color: #000; text-align: center; }
 .dialogTitle { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.5; }
-.dialogBody { margin: 0; font-size: 13px; font-weight: 400; line-height: normal; }
+.dialogBody { margin: 0; white-space: pre-line; font-size: 13px; font-weight: 400; line-height: normal; }
 .dialogActions { display: flex; height: 44px; border-top: .5px solid rgba(84, 84, 88, .65); }
 .dialogAction { flex: 1; padding: 11px 0; border: 0; background: none; color: #0a84ff; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 17px; font-weight: 400; line-height: 22px; letter-spacing: -.408px; cursor: pointer; }
 .dialogStrong { font-weight: 600; }

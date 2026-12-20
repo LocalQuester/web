@@ -140,7 +140,6 @@ export function ResidentCardScreen({ regionId }: { regionId: string | null }) {
         <h2 id="resident-card-list" className={styles.listTitle}>
           모은 주민증 <span className={styles.listCount}>{issuedCount(entries)}개</span>
         </h2>
-        <p className={styles.hint} aria-hidden>좌우로 넘겨 보기 ↔</p>
       </div>
 
       <RegionWheel
